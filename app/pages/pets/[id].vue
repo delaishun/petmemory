@@ -1657,15 +1657,20 @@ useHead(() => {
           <!-- 内容包裹层 -->
           <div class="pet-hero__content">
             <h1 class="pet-hero__name">
-              {{ pet.name }}
-              <span
-                v-if="pet.status === 2"
-                class="pet-hero__hidden-tag pet-hero__hidden-tag--banned"
-              >
-                {{ t("pet_banned") }}
+              <span class="pet-hero__name-row">
+                {{ pet.name }}
+                <span
+                  v-if="pet.status === 2"
+                  class="pet-hero__hidden-tag pet-hero__hidden-tag--banned"
+                >
+                  {{ t("pet_banned") }}
+                </span>
+                <span v-else-if="pet.status === 0" class="pet-hero__hidden-tag">
+                  {{ t("pet_hidden") }}
+                </span>
               </span>
-              <span v-else-if="pet.status === 0" class="pet-hero__hidden-tag">
-                {{ t("pet_hidden") }}
+              <span class="pet-hero__subtitle">
+                {{ pet.species || "Pet" }} {{ t("seo_tag_memorial") }}
               </span>
             </h1>
 
@@ -2871,15 +2876,29 @@ useHead(() => {
   }
 
   &__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: @sp-1;
+    margin: @sp-4 0 0;
+  }
+
+  &__name-row {
     display: inline-flex;
     align-items: center;
     gap: @sp-2;
-    margin: @sp-4 0 0;
     font-family: @font-serif;
     font-size: @fs-2xl;
     font-weight: 700;
     color: @ink-1;
     line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: @fs-sm;
+    font-weight: 500;
+    color: @ink-3;
+    letter-spacing: 0.5px;
   }
 
   &__intro {
