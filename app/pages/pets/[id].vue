@@ -1494,39 +1494,91 @@ async function handleExportHtml() {
 }
 
 // ============================================================
-// 标题
+// SEO
 // ============================================================
 useSeoMeta({
-  title: () => `${pet.value?.name}'s Memorial`,
+  title: () =>
+    pet.value
+      ? `In Memory of ${pet.value.name} - ${pet.value.species || 'Pet'} Memorial | PetMemory`
+      : 'Pet Memorial Page | PetMemory',
   description: () =>
     pet.value
-      ? `A memorial page for ${pet.value.name} (${pet.value.species}). ${
-          pet.value.bio || "Remember and honor a beloved companion on PetMemory."
-        }`
-      : "A memorial page for a beloved pet on PetMemory.",
-  ogTitle: () => (pet.value ? `${pet.value.name} - PetMemory` : "Pet Memorial"),
+      ? `${pet.value.name}'s ${pet.value.species?.toLowerCase() || 'pet'} memorial page. Honor and remember ${pet.value.name} with photos, stories, and a loving tribute. ${pet.value.bio || 'Visit this beautiful memorial created with love.'}`
+      : 'A memorial page for a beloved pet on PetMemory.',
+  ogTitle: () =>
+    pet.value
+      ? `In Memory of ${pet.value.name} - Pet Memorial`
+      : 'Pet Memorial | PetMemory',
   ogDescription: () =>
     pet.value
-      ? `A memorial page for ${pet.value.name}.`
-      : "A memorial page for a beloved pet on PetMemory.",
-  ogImage: () => pet.value?.avatarUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
-  ogType: "profile",
+      ? `${pet.value.name}'s memorial page on PetMemory. Honor and remember a beloved ${pet.value.species?.toLowerCase() || 'companion'}.`
+      : 'A memorial page for a beloved pet on PetMemory.',
+  ogImage: () => pet.value?.avatarUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
+  ogType: 'profile',
   ogUrl: () => `https://www.petmemory.me/pets/${route.params.id}`,
-  twitterCard: "summary_large_image",
-  twitterTitle: () => (pet.value ? `${pet.value.name} - PetMemory` : "Pet Memorial"),
+  twitterCard: 'summary_large_image',
+  twitterTitle: () =>
+    pet.value
+      ? `In Memory of ${pet.value.name} - Pet Memorial`
+      : 'Pet Memorial | PetMemory',
   twitterDescription: () =>
     pet.value
-      ? `A memorial page for ${pet.value.name}.`
-      : "A memorial page for a beloved pet on PetMemory.",
-  twitterImage: () => pet.value?.avatarUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
+      ? `${pet.value.name}'s memorial page on PetMemory. Honor and remember a beloved ${pet.value.species?.toLowerCase() || 'companion'}.`
+      : 'A memorial page for a beloved pet on PetMemory.',
+  twitterImage: () => pet.value?.avatarUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
 });
 useHead(() => {
   let canonicalUrl = `https://www.petmemory.me/pets/${route.params.id}`;
   if (pet.value) {
     canonicalUrl = `https://www.petmemory.me${getPetUrl(pet.value)}`;
   }
+
+  const ldJson = pet.value
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Animal',
+            '@id': canonicalUrl,
+            name: pet.value.name,
+            species: pet.value.species || undefined,
+            description: pet.value.bio || undefined,
+            image: pet.value.avatarUrl || undefined,
+            url: canonicalUrl,
+            identifier: pet.value.slug || String(pet.value.id || ''),
+            category: 'memorial',
+            isPartOf: {
+              '@type': 'WebSite',
+              name: 'PetMemory',
+              url: 'https://www.petmemory.me',
+            },
+          },
+          {
+            '@type': 'WebPage',
+            name: `In Memory of ${pet.value.name} - ${pet.value.species || 'Pet'} Memorial`,
+            url: canonicalUrl,
+            description: `${pet.value.name}'s memorial page on PetMemory.`,
+            primaryImageOfPage: pet.value.avatarUrl || undefined,
+          },
+        ],
+      }
+    : null;
+
+  const petKeywords = pet.value
+    ? `${pet.value.name}, ${pet.value.species?.toLowerCase() || 'pet'} memorial, ${pet.value.name} memorial, in memory of ${pet.value.name}, ${pet.value.species?.toLowerCase() || 'pet'} tribute, pet remembrance, rainbow bridge`
+    : 'pet memorial, in memory of a pet, pet remembrance, rainbow bridge';
+
   return {
-    link: [{ rel: "canonical", href: canonicalUrl }],
+    link: [{ rel: 'canonical', href: canonicalUrl }],
+    meta: [{ name: 'keywords', content: petKeywords }],
+    script: ldJson
+      ? [
+          {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify(ldJson),
+          },
+        ]
+      : [],
   };
 });
 </script>
@@ -2108,7 +2160,7 @@ useHead(() => {
             crossorigin="anonymous"
             style="display: block"
           />
-          <h1 class="ex-name">{{ pet.name }}</h1>
+          <h3 class="ex-name">{{ pet.name }}</h3>
           <p class="ex-intro" v-if="introParts.length">
             {{ pet.name
             }}<span v-for="(part, i) in introParts" :key="i"

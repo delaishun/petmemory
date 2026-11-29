@@ -257,42 +257,99 @@ function stripMarkdown(md: string): string {
 
 const plainText = computed(() => stripMarkdown(article.value?.content || ""));
 
+const ARTICLE_KEYWORDS =
+  'pet memorial, rainbow bridge, rainbow bridge pet poem, crossing the rainbow bridge, pet loss support, coping with pet loss, how to honor a pet that passed away, pet tribute, remembering a pet, dog memorial, cat memorial, virtual pet memorial, free pet memorial';
+
 useSeoMeta({
-  title: () => article.value?.title || t("article_not_found"),
+  title: () =>
+    article.value
+      ? `${article.value.title} | PetMemory - Pet Memorial & Loss Support`
+      : t('article_not_found'),
   description: () =>
-    plainText.value.slice(0, 160) ||
-    (article.value
-      ? `${article.value.title} - PetMemory`
-      : "Read pet memorial articles on PetMemory."),
+    article.value
+      ? `${plainText.value.slice(0, 160)} Discover pet memorial ideas, rainbow bridge poems, pet loss support, and heartfelt ways to honor a pet that passed away.`
+      : 'Read pet memorial articles on PetMemory.',
   ogTitle: () =>
-    article.value ? `${article.value.title} - PetMemory` : "Article - PetMemory",
+    article.value ? `${article.value.title} | PetMemory` : 'Pet Memorial Articles | PetMemory',
   ogDescription: () =>
-    plainText.value.slice(0, 200) || "Read pet memorial articles on PetMemory.",
-  ogImage: () => article.value?.imageUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
+    article.value
+      ? plainText.value.slice(0, 200) ||
+        'Discover pet memorial ideas, rainbow bridge poems, and pet loss support on PetMemory.'
+      : 'Read pet memorial articles on PetMemory.',
+  ogImage: () => article.value?.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
-  ogType: "article",
+  ogType: 'article',
   ogUrl: () => `https://www.petmemory.me/articles/${articleSlug.value}`,
   articlePublishedTime: () => article.value?.createdAt,
   articleModifiedTime: () => article.value?.updatedAt,
-  twitterCard: "summary_large_image",
+  twitterCard: 'summary_large_image',
   twitterTitle: () =>
-    article.value ? `${article.value.title} - PetMemory` : "Article - PetMemory",
+    article.value ? `${article.value.title} | PetMemory` : 'Pet Memorial Articles | PetMemory',
   twitterDescription: () =>
-    plainText.value.slice(0, 200) || "Read pet memorial articles on PetMemory.",
+    article.value
+      ? plainText.value.slice(0, 200) ||
+        'Discover pet memorial ideas, rainbow bridge poems, and pet loss support on PetMemory.'
+      : 'Read pet memorial articles on PetMemory.',
   twitterImage: () =>
-    article.value?.imageUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
-  robots: () => (article.value ? "index, follow" : "noindex, nofollow"),
+    article.value?.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
+  robots: () => (article.value ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'),
 });
 
-useHead(() => ({
-  link: [
-    {
-      rel: "canonical",
-      href: `https://www.petmemory.me/articles/${articleSlug.value}`,
-    },
-  ],
-}));
+useHead(() => {
+  const canonicalUrl = `https://www.petmemory.me/articles/${articleSlug.value}`;
+
+  const articleSchema = article.value
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: article.value.title,
+        description: plainText.value.slice(0, 300),
+        image: article.value.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
+        url: canonicalUrl,
+        keywords: ARTICLE_KEYWORDS,
+        datePublished: article.value.createdAt,
+        dateModified: article.value.updatedAt || article.value.createdAt,
+        author: {
+          '@type': 'Organization',
+          name: 'PetMemory',
+          url: 'https://www.petmemory.me',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PetMemory',
+          url: 'https://www.petmemory.me',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
+            width: 1200,
+            height: 630,
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+      }
+    : null;
+
+  const metaKeywords = article.value
+    ? `${ARTICLE_KEYWORDS}, ${article.value.title.toLowerCase()}`
+    : ARTICLE_KEYWORDS;
+
+  return {
+    link: [{ rel: 'canonical', href: canonicalUrl }],
+    meta: [{ name: 'keywords', content: metaKeywords }],
+    script: articleSchema
+      ? [
+          {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify(articleSchema),
+          },
+        ]
+      : [],
+  };
+});
 
 // ============================================================
 // 日期格式化

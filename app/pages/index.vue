@@ -394,56 +394,87 @@ const SITE_URL = "https://www.petmemory.me";
 const PRIMARY_IMAGE = "https://img.petmemory.me/pet_bgs/og-cover.jpg";
 const BANNER_IMAGE = "https://img.petmemory.me/pet_bgs/banner.jpg";
 
+const HOME_DESCRIPTION =
+  'PetMemory is a free online pet memorial platform. Create a virtual pet memorial page, honor your beloved companion with a pet tribute wall, and find comfort in a community of pet lovers. Remembering a pet has never been easier.';
+
+const HOME_KEYWORDS =
+  'pet memorial, virtual pet memorial, online pet memorial, create a pet memorial page, free pet memorial, pet tribute wall, remembering a pet, pet memory, in memory of a pet, pet remembrance, rainbow bridge';
+
 useSeoMeta({
-  title: () => `${t("app_name")} - Pet Memorial | Virtual Pet Sanctuary`,
-  description: () => t("home_seo_desc"),
-  robots: "index, follow, max-image-preview:large",
-  ogTitle: () => `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
-  ogDescription: () => t("home_seo_desc"),
+  title: () => 'Pet Memorial & Online Pet Memorial | PetMemory',
+  description: () => HOME_DESCRIPTION,
+  robots: 'index, follow, max-image-preview:large',
+  ogTitle: () => 'PetMemory - Online Pet Memorial & Virtual Pet Sanctuary',
+  ogDescription: () => HOME_DESCRIPTION,
   ogImage: PRIMARY_IMAGE,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogType: "website",
-  ogUrl: SITE_URL + "/",
-  twitterCard: "summary_large_image",
-  twitterTitle: () => `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
-  twitterDescription: () => t("home_seo_desc"),
+  ogType: 'website',
+  ogUrl: SITE_URL + '/',
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => 'PetMemory - Online Pet Memorial & Virtual Pet Sanctuary',
+  twitterDescription: () => HOME_DESCRIPTION,
   twitterImage: PRIMARY_IMAGE,
 });
 
-useHead({
-  link: [{ rel: "canonical", href: SITE_URL + "/" }],
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
-        url: SITE_URL + "/",
-        description: t("home_seo_desc"),
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: PRIMARY_IMAGE,
-          width: 1200,
-          height: 630,
-        },
-        image: PRIMARY_IMAGE,
-        publisher: {
-          "@type": "Organization",
-          name: "Pet Memory",
-          url: SITE_URL,
-          logo: {
-            "@type": "ImageObject",
-            url: PRIMARY_IMAGE,
-            width: 1200,
-            height: 630,
-          },
-        },
-        inLanguage: locale.value,
-      }),
+useHead(() => {
+  const organizationSchema = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'Pet Memory',
+    alternateName: 'PetMemory',
+    url: SITE_URL,
+    logo: {
+      '@type': 'ImageObject',
+      url: PRIMARY_IMAGE,
+      width: 1200,
+      height: 630,
     },
-  ],
+    description: 'A virtual pet memorial platform for honoring beloved companions.',
+  };
+
+  const websiteSchema = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: 'PetMemory',
+    alternateName: 'Pet Memory',
+    url: SITE_URL,
+    description: HOME_DESCRIPTION,
+    inLanguage: locale.value,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  };
+
+  const webpageSchema = {
+    '@type': 'WebPage',
+    name: 'Pet Memorial & Online Pet Memorial | PetMemory',
+    url: SITE_URL + '/',
+    description: HOME_DESCRIPTION,
+    keywords: HOME_KEYWORDS,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: PRIMARY_IMAGE,
+      width: 1200,
+      height: 630,
+    },
+    image: PRIMARY_IMAGE,
+    inLanguage: locale.value,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+  };
+
+  return {
+    link: [{ rel: 'canonical', href: SITE_URL + '/' }],
+    meta: [{ name: 'keywords', content: HOME_KEYWORDS }],
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [organizationSchema, websiteSchema, webpageSchema],
+        }),
+      },
+    ],
+  };
 });
 </script>
 
