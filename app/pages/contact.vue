@@ -1,4 +1,4 @@
-<!-- app/pages/contact.vue -->
+﻿<!-- app/pages/contact.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 
@@ -10,7 +10,7 @@ useSeoMeta({
   description: () => t('contact_subtitle'),
   ogTitle: () => `${t('contact_title')} - PetMemory`,
   ogDescription: () => t('contact_subtitle'),
-  ogImage: 'https://music.petmemory.me/og-cover.jpg',
+  ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogType: 'website',
   ogUrl: 'https://www.petmemory.me/contact',
 })

@@ -1,4 +1,4 @@
-<!-- app/pages/pricing.vue -->
+﻿<!-- app/pages/pricing.vue -->
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from '~/composables/useI18n'
@@ -86,7 +86,7 @@ useSeoMeta({
     'Explore options for premium digital pet memorial spaces, virtual tributes, and custom pet portrait keepsakes to honor your beloved pet.',
   ogTitle: 'Pricing & Keepsakes - PetMemory',
   ogDescription: 'Premium digital memorial spaces and custom pet portrait keepsakes.',
-  ogImage: 'https://music.petmemory.me/og-cover.jpg',
+  ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
@@ -94,7 +94,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'Pricing & Keepsakes - PetMemory',
   twitterDescription: 'Premium digital memorial spaces and custom pet portrait keepsakes.',
-  twitterImage: 'https://music.petmemory.me/og-cover.jpg',
+  twitterImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
 })
 
 useHead({

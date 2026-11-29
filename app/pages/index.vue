@@ -390,24 +390,60 @@ function formatDate(iso: string) {
 // ============================================================
 // SEO（改为响应式，支持中英双语）
 // ============================================================
+const SITE_URL = "https://www.petmemory.me";
+const PRIMARY_IMAGE = "https://img.petmemory.me/pet_bgs/og-cover.jpg";
+const BANNER_IMAGE = "https://img.petmemory.me/pet_bgs/banner.jpg";
+
 useSeoMeta({
   title: () => `${t("app_name")} - Pet Memorial | Virtual Pet Sanctuary`,
   description: () => t("home_seo_desc"),
+  robots: "index, follow, max-image-preview:large",
   ogTitle: () => `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
   ogDescription: () => t("home_seo_desc"),
-  ogImage: "https://music.petmemory.me/og-cover.jpg",
+  ogImage: PRIMARY_IMAGE,
   ogImageWidth: 1200,
-  ogImageHeight: 600,
+  ogImageHeight: 630,
   ogType: "website",
-  ogUrl: "https://www.petmemory.me/",
+  ogUrl: SITE_URL + "/",
   twitterCard: "summary_large_image",
   twitterTitle: () => `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
   twitterDescription: () => t("home_seo_desc"),
-  twitterImage: "https://music.petmemory.me/og-cover.jpg",
+  twitterImage: PRIMARY_IMAGE,
 });
 
 useHead({
-  link: [{ rel: "canonical", href: "https://www.petmemory.me/" }],
+  link: [{ rel: "canonical", href: SITE_URL + "/" }],
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: `${t("app_name")} - Virtual Pet Memorial & Sanctuary`,
+        url: SITE_URL + "/",
+        description: t("home_seo_desc"),
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: PRIMARY_IMAGE,
+          width: 1200,
+          height: 630,
+        },
+        image: PRIMARY_IMAGE,
+        publisher: {
+          "@type": "Organization",
+          name: "Pet Memory",
+          url: SITE_URL,
+          logo: {
+            "@type": "ImageObject",
+            url: PRIMARY_IMAGE,
+            width: 1200,
+            height: 630,
+          },
+        },
+        inLanguage: locale.value,
+      }),
+    },
+  ],
 });
 </script>
 
@@ -416,6 +452,15 @@ useHead({
     <div class="container">
       <!-- 首屏欢迎语 (Banner) -->
       <header class="home-hero">
+        <img
+          :src="BANNER_IMAGE"
+          :alt="`${t('app_name')} - Virtual Pet Memorial and Online Sanctuary`"
+          width="1200"
+          height="630"
+          fetchpriority="high"
+          decoding="async"
+          class="home-hero__bg"
+        />
         <h1 class="home-hero__title">{{ t("app_name") }}</h1>
       </header>
 
@@ -946,10 +991,16 @@ useHead({
   align-items: center;
   overflow: hidden;
 
-  background-image: url("https://music.petmemory.me/banner.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center 80%;
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 80%;
+    z-index: 0;
+    pointer-events: none;
+  }
 
   &::after {
     content: "";
@@ -983,7 +1034,10 @@ useHead({
   @media (max-width: @bp-sm) {
     min-height: 320px;
     padding: @sp-6 @sp-4 100px;
-    background-position: center bottom;
+
+    .home-hero__bg {
+      object-position: center bottom;
+    }
   }
 }
 

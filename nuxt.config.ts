@@ -57,9 +57,9 @@ export default defineNuxtConfig({
           content:
             'A peaceful virtual sanctuary honoring beloved pets. Create a memorial page, share photos, leave messages, and keep their memory alive.',
         },
-        { property: 'og:image', content: 'https://music.petmemory.me/og-cover.jpg' },
+        { property: 'og:image', content: 'https://img.petmemory.me/pet_bgs/og-cover.jpg' },
         { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:height', content: '600' },
+        { property: 'og:image:height', content: '630' },
         { property: 'og:image:alt', content: 'PetMemory - Pet Memorial' },
         { property: 'og:locale', content: 'en_US' },
         { property: 'og:locale:alternate', content: 'zh_CN' },
@@ -75,7 +75,7 @@ export default defineNuxtConfig({
           content:
             'A peaceful virtual sanctuary honoring beloved pets. Create a memorial page, share photos, leave messages, and keep their memory alive.',
         },
-        { name: 'twitter:image', content: 'https://music.petmemory.me/og-cover.jpg' },
+        { name: 'twitter:image', content: 'https://img.petmemory.me/pet_bgs/og-cover.jpg' },
       ],
 
       // ---------- 4. Link 标签（包含全套图标） ----------

@@ -268,7 +268,7 @@ useSeoMeta({
     article.value ? `${article.value.title} - PetMemory` : "Article - PetMemory",
   ogDescription: () =>
     plainText.value.slice(0, 200) || "Read pet memorial articles on PetMemory.",
-  ogImage: () => article.value?.imageUrl || "https://music.petmemory.me/og-cover.jpg",
+  ogImage: () => article.value?.imageUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: "article",
@@ -281,7 +281,7 @@ useSeoMeta({
   twitterDescription: () =>
     plainText.value.slice(0, 200) || "Read pet memorial articles on PetMemory.",
   twitterImage: () =>
-    article.value?.imageUrl || "https://music.petmemory.me/og-cover.jpg",
+    article.value?.imageUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
   robots: () => (article.value ? "index, follow" : "noindex, nofollow"),
 });
 

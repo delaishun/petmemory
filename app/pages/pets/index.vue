@@ -1,4 +1,4 @@
-<!-- app/pages/pets/index.vue -->
+﻿<!-- app/pages/pets/index.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 
@@ -110,7 +110,7 @@ useSeoMeta({
     'Browse all beloved pets remembered on PetMemory. Visit their memorial pages, leave messages, and share in their memory.',
   ogTitle: 'All Pet Memorials - PetMemory',
   ogDescription: 'Browse all beloved pets remembered on PetMemory.',
-  ogImage: 'https://music.petmemory.me/og-cover.jpg',
+  ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
@@ -118,7 +118,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'All Pet Memorials - PetMemory',
   twitterDescription: 'Browse all beloved pets remembered on PetMemory.',
-  twitterImage: 'https://music.petmemory.me/og-cover.jpg',
+  twitterImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
 })
 useHead({
   link: [

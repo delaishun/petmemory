@@ -1,4 +1,4 @@
-<!-- app/pages/articles/index.vue -->
+﻿<!-- app/pages/articles/index.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 
@@ -98,7 +98,7 @@ useSeoMeta({
   ogTitle: 'Pet Memorial Articles & Guides - PetMemory',
   ogDescription:
     'Guides, stories, and resources about pet loss and remembrance.',
-  ogImage: 'https://music.petmemory.me/og-cover.jpg',
+  ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
@@ -108,7 +108,7 @@ useSeoMeta({
   twitterTitle: 'Pet Memorial Articles & Guides - PetMemory',
   twitterDescription:
     'Guides, stories, and resources about pet loss and remembrance.',
-  twitterImage: 'https://music.petmemory.me/og-cover.jpg',
+  twitterImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
 })
 useHead({
   link: [

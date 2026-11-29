@@ -10,7 +10,7 @@ useSeoMeta({
     'Learn about PetMemory — a peaceful virtual sanctuary created to honor beloved pets and support those who carry their memory.',
   ogTitle: 'About PetMemory',
   ogDescription: 'A peaceful virtual sanctuary for beloved pets.',
-  ogImage: 'https://music.petmemory.me/og-cover.jpg',
+  ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
@@ -18,7 +18,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterTitle: 'About PetMemory',
   twitterDescription: 'A peaceful virtual sanctuary for beloved pets.',
-  twitterImage: 'https://music.petmemory.me/og-cover.jpg',
+  twitterImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
 })
 
 useHead({

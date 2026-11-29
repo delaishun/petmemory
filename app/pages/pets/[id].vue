@@ -1509,7 +1509,7 @@ useSeoMeta({
     pet.value
       ? `A memorial page for ${pet.value.name}.`
       : "A memorial page for a beloved pet on PetMemory.",
-  ogImage: () => pet.value?.avatarUrl || "https://music.petmemory.me/og-cover.jpg",
+  ogImage: () => pet.value?.avatarUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
   ogType: "profile",
   ogUrl: () => `https://www.petmemory.me/pets/${route.params.id}`,
   twitterCard: "summary_large_image",
@@ -1518,7 +1518,7 @@ useSeoMeta({
     pet.value
       ? `A memorial page for ${pet.value.name}.`
       : "A memorial page for a beloved pet on PetMemory.",
-  twitterImage: () => pet.value?.avatarUrl || "https://music.petmemory.me/og-cover.jpg",
+  twitterImage: () => pet.value?.avatarUrl || "https://img.petmemory.me/pet_bgs/og-cover.jpg",
 });
 useHead(() => {
   let canonicalUrl = `https://www.petmemory.me/pets/${route.params.id}`;
