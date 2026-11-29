@@ -776,4 +776,6 @@ export default {
   tier_subscription_f3: '每月登录获赠随机礼物(价值$2-$7)',
   tier_subscription_f4: '赠送 10000 积分',
   tier_subscription_f5: '赠送 1 次视频生成',
+
+  home_hero_title:"宠物纪念馆"
 }

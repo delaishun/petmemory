@@ -461,7 +461,7 @@ useHead({
           decoding="async"
           class="home-hero__bg"
         />
-        <h1 class="home-hero__title">{{ t("app_name") }}</h1>
+        <h1 class="home-hero__title">{{ t("home_hero_title") }}</h1>
       </header>
 
       <!-- ============================================ -->

@@ -774,4 +774,6 @@ export default {
   tier_subscription_f3: 'Monthly login gift ($2–$7 value)',
   tier_subscription_f4: '10,000 bonus points included',
   tier_subscription_f5: '1 video credit included',
+
+  home_hero_title:"Pet Memorial"
 }
