@@ -21,14 +21,11 @@ const isAdmin = computed(() => !!user.value && user.value.isAdmin)
 const articleId = computed(() => Number(route.query.id) || null)
 const isEditing = computed(() => !!articleId.value)
 
-// SEO 后缀常量
-const SLUG_SUFFIX = '_pet_memorial'
-
 const form = reactive({
   title: '',
   imageUrl: '',
   content: '',
-  slug: '', // 只存主干，比如 my_dog
+  slug: '',
   isPublished: 1, // 1=发布 0=草稿
 })
 
@@ -55,13 +52,7 @@ onMounted(async () => {
       form.imageUrl = res.imageUrl
       form.content = res.content
       form.isPublished = res.isPublished
-      
-      // 回显时，把历史带有的后缀去掉，只保留主干展示给用户
-      if (res.slug.endsWith(SLUG_SUFFIX)) {
-        form.slug = res.slug.slice(0, -SLUG_SUFFIX.length)
-      } else {
-        form.slug = res.slug
-      }
+      form.slug = res.slug
     } catch (err: any) {
       showToast(err?.data?.error || '加载文章失败')
       router.push('/petadm')
@@ -94,16 +85,17 @@ async function handleUploadImg(
 // ============================================================
 // 提交保存
 // ============================================================
-// 👇 新增：复刻后端的根据标题生成 Slug 逻辑
 function generateSlugFromTitle(title: string): string {
   const baseSlug = title
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, '_')          // 空格转下划线
-    .replace(/[^a-z0-9_\-]/g, '')  // 去除中文和特殊字符
+    .replace(/[&]/g, ' and ')          // & 替换为 and
+    .replace(/[^a-z0-9\s\-]/g, '')     // 去除中文和特殊字符
+    .replace(/\s+/g, '-')              // 空格转连字符
+    .replace(/-+/g, '-')               // 多个连字符合并
+    .replace(/^-|-$/g, '')             // 去掉首尾连字符
   
-  // 如果标题全是中文，过滤后可能为空，此时用时间戳兜底
-  return baseSlug || `article_${Date.now()}`
+  return baseSlug || `article-${Date.now()}`
 }
 
 async function handleSubmit() {
@@ -120,24 +112,15 @@ async function handleSubmit() {
   try {
     let finalSlug = form.slug.trim()
     
-    // 双重保险：如果用户硬是复制粘贴了后缀，先剔除
-    if (finalSlug.endsWith(SLUG_SUFFIX)) {
-      finalSlug = finalSlug.replace(new RegExp(`${SLUG_SUFFIX}$`), '')
-    }
-    
-    // 👇 核心修改：如果用户没填，用前端生成的标题 Slug 兜底
     if (!finalSlug) {
       finalSlug = generateSlugFromTitle(form.title)
     }
-    
-    // 👇 无论如何，最终提交的 slug 强制带上后缀
-    const slugToSubmit = `${finalSlug}${SLUG_SUFFIX}`
 
     const payload = {
       title: form.title.trim(),
       imageUrl: form.imageUrl.trim(),
       content: form.content,
-      slug: slugToSubmit,
+      slug: finalSlug,
       isPublished: form.isPublished,
     }
 
@@ -225,18 +208,14 @@ useHead({
 
           <div class="field">
             <label class="field__label">URL Slug (可选)</label>
-            <!-- 👇 输入框与固定后缀的组合 -->
-            <div class="slug-input-wrapper">
-              <input
-                v-model="form.slug"
-                type="text"
-                class="input"
-                placeholder="例如: my_love_dog"
-                maxlength="80"
-              />
-              <span class="slug-suffix">{{ SLUG_SUFFIX }}</span>
-            </div>
-            <p class="field__hint">留空将根据标题自动生成。系统已自动为您添加 SEO 后缀。</p>
+            <input
+              v-model="form.slug"
+              type="text"
+              class="input"
+              placeholder="例如: my-love-dog"
+              maxlength="80"
+            />
+            <p class="field__hint">留空将根据标题自动生成，单词之间使用连字符 - 分隔。</p>
           </div>
 
           <div class="field">
@@ -395,47 +374,6 @@ useHead({
   }
 
   .required { color: @danger; }
-}
-
-/* 👇 输入框与后缀的组合样式 */
-.slug-input-wrapper {
-  display: flex;
-  align-items: stretch;
-  border: 1px solid @border-strong;
-  border-radius: @radius;
-  overflow: hidden;
-  background: @surface;
-  transition: border-color @dur-fast ease;
-
-  &:focus-within {
-    border-color: @accent;
-  }
-
-  .input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    border-radius: 0;
-    outline: none;
-    box-shadow: none;
-    
-    &:focus {
-      border-color: transparent;
-    }
-  }
-
-  .slug-suffix {
-    display: flex;
-    align-items: center;
-    padding: 0 10px;
-    background: @surface-2;
-    color: @ink-3;
-    font-size: @fs-xs;
-    font-family: @font-mono;
-    border-left: 1px solid @border;
-    white-space: nowrap;
-    user-select: none;
-  }
 }
 
 .cover-upload {
