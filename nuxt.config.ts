@@ -96,10 +96,10 @@ export default defineNuxtConfig({
         { rel: 'dns-prefetch', href: 'https://api.petmemory.me' },
         {
           rel: 'preconnect',
-          href: 'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com',
+          href: 'https://img.petmemory.me',
           crossorigin: '',
         },
-        { rel: 'dns-prefetch', href: 'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com' },
+        { rel: 'dns-prefetch', href: 'https://img.petmemory.me' },
         { rel: 'preconnect', href: 'https://accounts.google.com' },
       ],
 
@@ -173,7 +173,7 @@ export default defineNuxtConfig({
     public: {
       apiBase: 'https://api.petmemory.me',
       siteUrl: 'https://petmemory.me', // 确保与你的生产域名一致
-      ossBaseUrl: 'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com',
+      ossBaseUrl: 'https://img.petmemory.me',
       googleClientId:
         '120679372597-3gu57t735ah595vap1489hm975vq4uqe.apps.googleusercontent.com',
       // 注意：保留了你当前使用的 live 生产环境 token

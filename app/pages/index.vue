@@ -541,7 +541,7 @@ useHead({
         <div class="home-about">
           <div class="home-about__image-wrap">
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/cat128.gif"
+              src="https://img.petmemory.me/pet_bgs/cat128.gif"
               alt="Cat icon"
               :width="128"
               :height="128"

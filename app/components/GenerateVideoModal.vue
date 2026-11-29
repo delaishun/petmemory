@@ -266,7 +266,7 @@ async function handleAbandon() {
 }
 
 // 暴露给模板使用
-const bgImgUrl = (code: string) => `https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/bg_${code}.jpg`
+const bgImgUrl = (code: string) => `https://img.petmemory.me/pet_bgs/bg_${code}.jpg`
 
 onBeforeUnmount(() => stopPolling())
 </script>

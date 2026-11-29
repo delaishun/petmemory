@@ -633,7 +633,7 @@ async function copyShareLink() {
             @click="shareToX"
           >
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/street/x-50.png"
+              src="https://img.petmemory.me/street/x-50.png"
               alt="X"
               :width="52"
               :height="52"
@@ -646,7 +646,7 @@ async function copyShareLink() {
             @click="shareToFacebook"
           >
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/street/facebook-50.png"
+              src="https://img.petmemory.me/street/facebook-50.png"
               alt="Facebook"
               :width="52"
               :height="52"
@@ -659,7 +659,7 @@ async function copyShareLink() {
             @click="shareToReddit"
           >
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/street/reddit-50.png"
+              src="https://img.petmemory.me/street/reddit-50.png"
               alt="Reddit"
               :width="52"
               :height="52"
@@ -672,7 +672,7 @@ async function copyShareLink() {
             @click="shareToPinterest"
           >
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/street/pinterest-50.png"
+              src="https://img.petmemory.me/street/pinterest-50.png"
               alt="Pinterest"
               :width="52"
               :height="52"
@@ -685,7 +685,7 @@ async function copyShareLink() {
             @click="shareToTelegram"
           >
             <OssImg
-              src="https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/street/telegram-50.png"
+              src="https://img.petmemory.me/street/telegram-50.png"
               alt="Telegram"
               :width="52"
               :height="52"

@@ -3,17 +3,17 @@
 export const useEffectBackgrounds = () => {
   // 集中管理特效背景图数组 (索引 0-10)
   const EFFECT_BACKGROUNDS = [
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Heaven.jpg',       // 0: 天堂 (默认)
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Christmas.jpg',    // 1: 圣诞
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Halloween.jpg',    // 2: 万圣节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Valentine.jpg',    // 3: 情人节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Spring.jpg',       // 4: 春节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Easter.jpg',       // 5: 复活节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/Thanksgiving.jpg', // 6: 感恩节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/DoubleNinth.jpg',  // 7: 重阳节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/TombSweeping.jpg', // 8: 清明节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/LoongBoat.jpg',    // 9: 端午节
-    'https://cc-ukbucket.oss-eu-west-1.aliyuncs.com/pet_bgs/MidAutumn.jpg'     // 10: 中秋节
+    'https://img.petmemory.me/pet_bgs/Heaven.jpg',       // 0: 天堂 (默认)
+    'https://img.petmemory.me/pet_bgs/Christmas.jpg',    // 1: 圣诞
+    'https://img.petmemory.me/pet_bgs/Halloween.jpg',    // 2: 万圣节
+    'https://img.petmemory.me/pet_bgs/Valentine.jpg',    // 3: 情人节
+    'https://img.petmemory.me/pet_bgs/Spring.jpg',       // 4: 春节
+    'https://img.petmemory.me/pet_bgs/Easter.jpg',       // 5: 复活节
+    'https://img.petmemory.me/pet_bgs/Thanksgiving.jpg', // 6: 感恩节
+    'https://img.petmemory.me/pet_bgs/DoubleNinth.jpg',  // 7: 重阳节
+    'https://img.petmemory.me/pet_bgs/TombSweeping.jpg', // 8: 清明节
+    'https://img.petmemory.me/pet_bgs/LoongBoat.jpg',    // 9: 端午节
+    'https://img.petmemory.me/pet_bgs/MidAutumn.jpg'     // 10: 中秋节
   ]
 
   // 对应的 CSS 类名
