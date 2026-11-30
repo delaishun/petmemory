@@ -499,9 +499,6 @@ useHead(() => {
       <!-- 物种纪念馆导航条                               -->
       <!-- ============================================ -->
       <nav class="species-nav" aria-label="Memorial navigation">
-        <div class="species-nav__title">
-          <h2>{{ t('home_species_nav_title') }}</h2>
-        </div>
         <div class="species-nav__list">
           <NuxtLink
             to="/dog-memorial"
