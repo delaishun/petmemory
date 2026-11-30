@@ -775,5 +775,22 @@ export default {
   tier_subscription_f4: '10,000 bonus points included',
   tier_subscription_f5: '1 video credit included',
 
-  home_hero_title:"Pet Memorial"
+  home_hero_title:"Pet Memorial",
+
+  // --- Dog Memorial Page ---
+  dog_memorial_h1: 'Dog Memorial: Forever in Our Hearts',
+  dog_memorial_subtitle: 'A peaceful online dog heaven and memorial sanctuary to honor, celebrate, and remember the dogs who changed our lives.',
+  dog_memorial_bottom_h2: 'A Peaceful Dog Heaven & Memorial for Beloved Companions',
+  dog_memorial_loading: 'Loading dogs...',
+  dog_memorial_empty: 'No dogs yet in the memorial',
+  dog_memorial_load_more: 'Load More',
+  dog_memorial_no_more: 'You have reached the end',
+  dog_memorial_cta: 'Let Your Dog Move In',
+  dog_memorial_cta_desc: 'Create a memorial page for your beloved dog and cherish every warm moment together.',
+  dog_memorial_cta_btn: 'Dog Check-in',
+
+  // 首页 - 物种纪念馆导航
+  home_species_nav_title: 'Explore Memorials',
+  home_species_nav_dog: 'Dog Memorial',
+  home_species_nav_dog_desc: 'A peaceful heaven for your beloved dogs',
 }

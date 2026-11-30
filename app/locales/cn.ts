@@ -777,5 +777,22 @@ export default {
   tier_subscription_f4: '赠送 10000 积分',
   tier_subscription_f5: '赠送 1 次视频生成',
 
-  home_hero_title:"宠物纪念馆"
+  home_hero_title:"宠物纪念馆",
+
+  // --- 狗狗纪念馆页面 ---
+  dog_memorial_h1: '狗狗纪念馆：永远在我们心中',
+  dog_memorial_subtitle: '一个宁静的线上狗狗天堂与纪念圣殿，用来致敬、庆祝并铭记那些改变了我们生命的狗狗们。',
+  dog_memorial_bottom_h2: '给爱犬一份永恒的温柔陪伴',
+  dog_memorial_loading: '正在加载狗狗...',
+  dog_memorial_empty: '纪念馆里还没有狗狗入住',
+  dog_memorial_load_more: '加载更多',
+  dog_memorial_no_more: '已经到底啦',
+  dog_memorial_cta: '让它住进狗狗纪念馆',
+  dog_memorial_cta_desc: '为心爱的狗狗创建专属纪念馆，记录你们一起走过的每一段温暖时光。',
+  dog_memorial_cta_btn: '狗狗入住',
+
+  // 首页 - 物种纪念馆导航
+  home_species_nav_title: '走进纪念馆',
+  home_species_nav_dog: '狗狗纪念馆',
+  home_species_nav_dog_desc: '为心爱的狗狗留一片温柔的天堂',
 }

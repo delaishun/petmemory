@@ -496,6 +496,28 @@ useHead(() => {
       </header>
 
       <!-- ============================================ -->
+      <!-- 物种纪念馆导航条                               -->
+      <!-- ============================================ -->
+      <nav class="species-nav" aria-label="Memorial navigation">
+        <div class="species-nav__title">
+          <h2>{{ t('home_species_nav_title') }}</h2>
+        </div>
+        <div class="species-nav__list">
+          <NuxtLink
+            to="/dog-memorial"
+            class="species-nav__card species-nav__card--dog"
+          >
+            <span class="species-nav__emoji">🐶</span>
+            <span class="species-nav__info">
+              <span class="species-nav__name">{{ t('home_species_nav_dog') }}</span>
+              <span class="species-nav__desc">{{ t('home_species_nav_dog_desc') }}</span>
+            </span>
+            <van-icon name="arrow" class="species-nav__arrow" />
+          </NuxtLink>
+        </div>
+      </nav>
+
+      <!-- ============================================ -->
       <!-- 1. 最近更新的宠物 (已上移)                    -->
       <!-- ============================================ -->
       <section class="home-section">
@@ -1068,6 +1090,109 @@ useHead(() => {
 
     .home-hero__bg {
       object-position: center bottom;
+    }
+  }
+}
+
+// ============================================================
+// 物种纪念馆导航条
+// ============================================================
+.species-nav {
+  margin-top: -@sp-4;
+  margin-bottom: @sp-2;
+
+  &__title {
+    margin-bottom: @sp-3;
+
+    h2 {
+      margin: 0;
+      font-size: @fs-lg;
+      font-weight: 700;
+      color: @ink-1;
+      text-align: center;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: @sp-3;
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: @sp-3;
+    padding: @sp-3 @sp-5;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: @radius-lg;
+    text-decoration: none;
+    color: @ink-1;
+    transition: transform @dur-fast ease, box-shadow @dur-fast ease,
+      border-color @dur-fast ease;
+
+    &:hover {
+      border-color: @accent;
+      box-shadow: @shadow-1;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0) scale(0.98);
+    }
+  }
+
+  &__card--dog {
+    background: linear-gradient(135deg, #FFF5EB 0%, @surface 60%);
+    border-color: #F5D7B8;
+  }
+
+  &__emoji {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: @fs-base;
+    font-weight: 700;
+    color: @ink-1;
+  }
+
+  &__desc {
+    font-size: @fs-xs;
+    color: @ink-3;
+  }
+
+  &__arrow {
+    color: @ink-3;
+    font-size: 16px;
+    margin-left: @sp-1;
+  }
+
+  @media (max-width: @bp-sm) {
+    &__title h2 {
+      font-size: @fs-base;
+    }
+
+    &__list {
+      gap: @sp-2;
+    }
+
+    &__card {
+      width: 100%;
+      padding: @sp-3 @sp-4;
+    }
+
+    &__desc {
+      display: none;
     }
   }
 }
