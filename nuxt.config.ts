@@ -171,6 +171,21 @@ export default defineNuxtConfig({
       '/users',
       '/users/**'
     ],
+    // 手动指定 memorial 页面的 image:image（模块自动扫描不到动态 og:image）
+    routes: [
+      {
+        loc: '/dog-memorial',
+        images: [{ loc: 'https://img.petmemory.me/pet_bgs/og-cover.jpg' }],
+      },
+      {
+        loc: '/cat-memorial',
+        images: [{ loc: 'https://img.petmemory.me/pet_bgs/og-cover.jpg' }],
+      },
+      {
+        loc: '/bird-memorial',
+        images: [{ loc: 'https://img.petmemory.me/pet_bgs/og-cover.jpg' }],
+      },
+    ],
     // 注册动态数据源（获取宠物和文章详情页）
     sources: ['/api/__sitemap__/urls'], 
   },
@@ -178,7 +193,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: 'https://api.petmemory.me',
-      siteUrl: 'https://petmemory.me', // 确保与你的生产域名一致
+      siteUrl: 'https://www.petmemory.me', // 与 canonical / sitemap.siteUrl 保持一致（带 www）
       ossBaseUrl: 'https://img.petmemory.me',
       googleClientId:
         '120679372597-3gu57t735ah595vap1489hm975vq4uqe.apps.googleusercontent.com',
