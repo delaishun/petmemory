@@ -789,8 +789,36 @@ export default {
   dog_memorial_cta_desc: 'Create a memorial page for your beloved dog and cherish every warm moment together.',
   dog_memorial_cta_btn: 'Dog Check-in',
 
+  // --- Cat Memorial Page ---
+  cat_memorial_h1: 'Cat Memorial: Forever in Our Hearts',
+  cat_memorial_subtitle: 'A peaceful online cat heaven and memorial sanctuary to honor, celebrate, and remember the cats who changed our lives.',
+  cat_memorial_bottom_h2: 'A Peaceful Cat Heaven & Memorial for Beloved Companions',
+  cat_memorial_loading: 'Loading cats...',
+  cat_memorial_empty: 'No cats yet in the memorial',
+  cat_memorial_load_more: 'Load More',
+  cat_memorial_no_more: 'You have reached the end',
+  cat_memorial_cta: 'Let Your Cat Move In',
+  cat_memorial_cta_desc: 'Create a memorial page for your beloved cat and cherish every warm moment together.',
+  cat_memorial_cta_btn: 'Cat Check-in',
+
+  // --- Bird Memorial Page ---
+  bird_memorial_h1: 'Bird Memorial: Forever in Our Hearts',
+  bird_memorial_subtitle: 'A peaceful online bird heaven and memorial sanctuary to honor, celebrate, and remember the birds who changed our lives.',
+  bird_memorial_bottom_h2: 'A Peaceful Bird Heaven & Memorial for Beloved Companions',
+  bird_memorial_loading: 'Loading birds...',
+  bird_memorial_empty: 'No birds yet in the memorial',
+  bird_memorial_load_more: 'Load More',
+  bird_memorial_no_more: 'You have reached the end',
+  bird_memorial_cta: 'Let Your Bird Move In',
+  bird_memorial_cta_desc: 'Create a memorial page for your beloved bird and cherish every warm moment together.',
+  bird_memorial_cta_btn: 'Bird Check-in',
+
   // 首页 - 物种纪念馆导航
   home_species_nav_title: 'Explore Memorials',
   home_species_nav_dog: 'Dog Memorial',
   home_species_nav_dog_desc: 'A peaceful heaven for your beloved dogs',
+  home_species_nav_cat: 'Cat Memorial',
+  home_species_nav_cat_desc: 'A peaceful heaven for your beloved cats',
+  home_species_nav_bird: 'Bird Memorial',
+  home_species_nav_bird_desc: 'A peaceful heaven for your beloved birds',
 }

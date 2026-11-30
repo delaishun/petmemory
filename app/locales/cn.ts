@@ -791,8 +791,36 @@ export default {
   dog_memorial_cta_desc: '为心爱的狗狗创建专属纪念馆，记录你们一起走过的每一段温暖时光。',
   dog_memorial_cta_btn: '狗狗入住',
 
+  // --- 猫咪纪念馆页面 ---
+  cat_memorial_h1: '猫咪纪念馆：永远在我们心中',
+  cat_memorial_subtitle: '一个宁静的线上猫咪天堂与纪念圣殿，用来致敬、庆祝并铭记那些改变了我们生命的猫咪们。',
+  cat_memorial_bottom_h2: '给爱猫一份永恒的温柔陪伴',
+  cat_memorial_loading: '正在加载猫咪...',
+  cat_memorial_empty: '纪念馆里还没有猫咪入住',
+  cat_memorial_load_more: '加载更多',
+  cat_memorial_no_more: '已经到底啦',
+  cat_memorial_cta: '让它住进猫咪纪念馆',
+  cat_memorial_cta_desc: '为心爱的猫咪创建专属纪念馆，记录你们一起走过的每一段温暖时光。',
+  cat_memorial_cta_btn: '猫猫入住',
+
+  // --- 小鸟纪念馆页面 ---
+  bird_memorial_h1: '小鸟纪念馆：永远在我们心中',
+  bird_memorial_subtitle: '一个宁静的线上小鸟天堂与纪念圣殿，用来致敬、庆祝并铭记那些改变了我们生命的小鸟们。',
+  bird_memorial_bottom_h2: '给爱鸟一份永恒的温柔陪伴',
+  bird_memorial_loading: '正在加载小鸟...',
+  bird_memorial_empty: '纪念馆里还没有小鸟入住',
+  bird_memorial_load_more: '加载更多',
+  bird_memorial_no_more: '已经到底啦',
+  bird_memorial_cta: '让它住进小鸟纪念馆',
+  bird_memorial_cta_desc: '为心爱的小鸟创建专属纪念馆，记录你们一起走过的每一段温暖时光。',
+  bird_memorial_cta_btn: '小鸟入住',
+
   // 首页 - 物种纪念馆导航
   home_species_nav_title: '走进纪念馆',
   home_species_nav_dog: '狗狗纪念馆',
   home_species_nav_dog_desc: '为心爱的狗狗留一片温柔的天堂',
+  home_species_nav_cat: '猫猫纪念馆',
+  home_species_nav_cat_desc: '为心爱的猫咪留一片温柔的天堂',
+  home_species_nav_bird: '小鸟纪念馆',
+  home_species_nav_bird_desc: '为心爱的小鸟留一片温柔的天堂',
 }

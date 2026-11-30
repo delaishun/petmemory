@@ -511,6 +511,30 @@ useHead(() => {
             </span>
             <van-icon name="arrow" class="species-nav__arrow" />
           </NuxtLink>
+
+          <NuxtLink
+            to="/cat-memorial"
+            class="species-nav__card species-nav__card--cat"
+          >
+            <span class="species-nav__emoji">🐱</span>
+            <span class="species-nav__info">
+              <span class="species-nav__name">{{ t('home_species_nav_cat') }}</span>
+              <span class="species-nav__desc">{{ t('home_species_nav_cat_desc') }}</span>
+            </span>
+            <van-icon name="arrow" class="species-nav__arrow" />
+          </NuxtLink>
+
+          <NuxtLink
+            to="/bird-memorial"
+            class="species-nav__card species-nav__card--bird"
+          >
+            <span class="species-nav__emoji">🐦</span>
+            <span class="species-nav__info">
+              <span class="species-nav__name">{{ t('home_species_nav_bird') }}</span>
+              <span class="species-nav__desc">{{ t('home_species_nav_bird_desc') }}</span>
+            </span>
+            <van-icon name="arrow" class="species-nav__arrow" />
+          </NuxtLink>
         </div>
       </nav>
 
@@ -1144,6 +1168,16 @@ useHead(() => {
   &__card--dog {
     background: linear-gradient(135deg, #FFF5EB 0%, @surface 60%);
     border-color: #F5D7B8;
+  }
+
+  &__card--cat {
+    background: linear-gradient(135deg, #FCEFF9 0%, @surface 60%);
+    border-color: #E9C5DE;
+  }
+
+  &__card--bird {
+    background: linear-gradient(135deg, #EAF4FF 0%, @surface 60%);
+    border-color: #B8D4EC;
   }
 
   &__emoji {
