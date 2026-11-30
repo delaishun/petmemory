@@ -143,13 +143,18 @@ export default defineNuxtConfig({
     // 👇 精确匹配 /pets 列表页，缓存 30 分钟 (1800秒)
     '/pets': { isr: 1800 }, 
     // 👇 匹配 /pets/xxx 详情页，取消 ISR 缓存，保证送礼、留言实时生效
-    '/pets/**': { isr: false }, 
+    '/pets/**': { isr: false },
 
-    // 4. 文章模块
+    // 4. 物种纪念馆（内容变动不频繁，缓存 30 分钟）
+    '/dog-memorial': { isr: 1800 },
+    '/cat-memorial': { isr: 1800 },
+    '/bird-memorial': { isr: 1800 }, 
+
+    // 5. 文章模块
     '/articles': { isr: 3600 },
     '/articles/**': { isr: 3600 },
 
-    // 5. 用户私有页面与管理后台：禁用 ISR 缓存，防止数据泄露或串号
+    // 6. 用户私有页面与管理后台：禁用 ISR 缓存，防止数据泄露或串号
     '/users/**': { isr: false },
     '/petadm/**': { isr: false },
   },
@@ -158,6 +163,7 @@ export default defineNuxtConfig({
   // 👇 Sitemap 配置
   // ============================================================
   sitemap: {
+    siteUrl: 'https://www.petmemory.me',
     // 排除不需要被搜索引擎抓取的页面（后台、私有页面）
     exclude: [
       '/petadm',

@@ -1119,7 +1119,7 @@ useHead(() => {
 // 物种纪念馆导航条
 // ============================================================
 .species-nav {
-  margin-top: -@sp-4;
+  margin-top: 10px;
   margin-bottom: @sp-2;
 
   &__title {
@@ -1136,12 +1136,18 @@ useHead(() => {
 
   &__list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
     gap: @sp-3;
+
+    @media (max-width: @bp-sm) {
+      flex-wrap: wrap;
+      gap: @sp-2;
+    }
   }
 
   &__card {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: @sp-3;
@@ -1218,6 +1224,7 @@ useHead(() => {
     }
 
     &__card {
+      flex: none;
       width: 100%;
       padding: @sp-3 @sp-4;
     }
