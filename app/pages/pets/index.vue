@@ -39,6 +39,31 @@ interface PetListPage {
 }
 
 // ============================================================
+// 搜索状态
+// ============================================================
+const searchInput = ref('')          // 搜索框实时输入
+const searchQuery = ref('')          // 实际生效的搜索词（触发请求）
+
+// 防抖：停止输入 400ms 后触发
+let debounceTimer: ReturnType<typeof setTimeout> | null = null
+function onSearchInput(e: Event) {
+  const val = (e.target as HTMLInputElement).value.trim()
+  searchInput.value = val
+  if (debounceTimer) clearTimeout(debounceTimer)
+  debounceTimer = setTimeout(() => {
+    if (val !== searchQuery.value) {
+      searchQuery.value = val
+    }
+  }, 400)
+}
+
+function clearSearch() {
+  searchInput.value = ''
+  searchQuery.value = ''
+  if (debounceTimer) clearTimeout(debounceTimer)
+}
+
+// ============================================================
 // 数据获取与分页逻辑
 // ============================================================
 
@@ -46,15 +71,29 @@ const { $api } = useNuxtApp()
 
 const PAGE_SIZE = 20
 
-// 1. 使用 useAsyncData 获取首屏数据，直接解构出 pending 和 error
+// 构建带搜索参数的 query string
+function buildQuery(offset: number): string {
+  const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset) })
+  if (searchQuery.value) params.set('name', searchQuery.value)
+  return `/api/pets?${params.toString()}`
+}
+
+// 1. 使用 useAsyncData 获取首屏数据（searchQuery 变化自动重请求）
 const { data: firstPage, pending, error: fetchError } = await useAsyncData<PetListPage>(
-  'pets:list:first',
-  () => $api<PetListPage>(`/api/pets?limit=${PAGE_SIZE}&offset=0`)
+  () => `pets:list:first:${searchQuery.value}`,
+  () => $api<PetListPage>(buildQuery(0)),
+  { watch: [searchQuery] }
 )
 
-// 2. 用于存放“加载更多”的额外数据
+// 2. 用于存放"加载更多"的额外数据
 const extraPets = ref<PetListItem[]>([])
 const extraTotal = ref(0)
+
+// 当 searchQuery 变化时，清空 extra 数据（useAsyncData 自动重请求）
+watch(searchQuery, () => {
+  extraPets.value = []
+  extraTotal.value = 0
+})
 
 // 3. 组合所有宠物列表
 const pets = computed(() => {
@@ -83,10 +122,7 @@ async function loadMore() {
   loadMoreError.value = ''
 
   try {
-    const res = await $api<PetListPage>(
-      `/api/pets?limit=${PAGE_SIZE}&offset=${pets.value.length}`,
-    )
-    // 追加数据
+    const res = await $api<PetListPage>(buildQuery(pets.value.length))
     extraPets.value = [...extraPets.value, ...res.items]
     extraTotal.value = res.total
   } catch (err: any) {
@@ -134,8 +170,10 @@ useHead({
       <header class="pets-header">
         <h1 class="pets-header__title serif">{{ t('pets_title') }}</h1>
         <p class="pets-header__subtitle">
-          <!-- 👇 用 pending 替代 initialLoading -->
-          <template v-if="!pending && total > 0">
+          <template v-if="!pending && searchQuery">
+            '{{ searchQuery }}' — {{ t('pets_count_pre') }} <strong>{{ total }}</strong> {{ t('pets_count_suf') }}
+          </template>
+          <template v-else-if="!pending && total > 0">
             {{ t('pets_count_pre') }} <strong>{{ total }}</strong> {{ t('pets_count_suf') }}
           </template>
           <template v-else-if="!pending">
@@ -144,6 +182,30 @@ useHead({
           <template v-else>&nbsp;</template>
         </p>
       </header>
+
+      <!-- 搜索框 -->
+      <div class="pets-search">
+        <div class="pets-search__inner">
+          <van-icon name="search" class="pets-search__icon" />
+          <input
+            type="search"
+            class="pets-search__input"
+            :value="searchInput"
+            @input="onSearchInput"
+            placeholder="Search pet names..."
+            maxlength="50"
+          />
+          <button
+            v-if="searchInput"
+            type="button"
+            class="pets-search__clear"
+            @click="clearSearch"
+            aria-label="Clear search"
+          >
+            <van-icon name="clear" />
+          </button>
+        </div>
+      </div>
 
       <!-- 加载失败（首屏） -->
       <div v-if="fetchError" class="empty">
@@ -163,7 +225,13 @@ useHead({
         </div>
       </div>
 
-      <!-- 空状态 -->
+      <!-- 空状态（搜索无结果） -->
+      <div v-else-if="searchQuery && pets.length === 0" class="empty">
+        <p class="empty__title">No pets found for "{{ searchQuery }}"</p>
+        <p class="empty__desc">Try a different name or <button type="button" class="pets-search__link" @click="clearSearch">clear search</button></p>
+      </div>
+
+      <!-- 空状态（全站无数据） -->
       <div v-else-if="pets.length === 0" class="empty">
         <p class="empty__title">{{ t('pets_empty') }}</p>
         <p class="empty__desc">{{ t('pets_empty_desc') }}</p>
@@ -284,6 +352,80 @@ useHead({
     width: 60%;
     height: 20px;
     border-radius: @radius-sm;
+  }
+}
+
+// ============================================================
+// 搜索框
+// ============================================================
+.pets-search {
+  max-width: 480px;
+  margin: 0 auto @sp-5;
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: @surface;
+    border: 1px solid @border-strong;
+    border-radius: @radius-lg;
+    padding: 0 @sp-4;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:focus-within {
+      border-color: @accent;
+      box-shadow: 0 0 0 3px @accent-soft;
+    }
+  }
+
+  &__icon {
+    color: @ink-3;
+    font-size: 18px;
+    margin-right: @sp-2;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 0;
+    font-size: @fs-sm;
+    color: @ink-1;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder { color: @ink-3; }
+  }
+
+  &__clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: @surface-2;
+    border: none;
+    border-radius: 50%;
+    color: @ink-3;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color .15s ease, background .15s ease;
+
+    &:hover { color: @ink-1; background: @border-strong; }
+  }
+
+  &__link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: @link;
+    cursor: pointer;
+    text-decoration: underline;
+    font: inherit;
+
+    &:hover { color: @accent; }
   }
 }
 

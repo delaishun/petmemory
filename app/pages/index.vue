@@ -1207,15 +1207,15 @@ useHead(() => {
   &__subtitle {
     position: relative;
     z-index: 1;
-    margin: @sp-4 auto 0;
+    margin: @sp-2 auto 0;
     max-width: 620px;
-    font-size: @fs-lg;
-    color: @ink-2;
+    font-size: @fs-sm;
+    color: @ink-3;
     line-height: 1.6;
     text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
 
     @media (max-width: @bp-sm) {
-      font-size: @fs-base;
+      font-size: @fs-xs;
       padding: 0 @sp-4;
     }
   }
