@@ -1,4 +1,4 @@
-// app/locales/cn.ts
+﻿// app/locales/cn.ts
 export default {
   // 全局
   app_name: '宠忆',
@@ -12,10 +12,12 @@ export default {
 
   // 首页
   home_slogan: '为每一份陪伴，留一个温柔的位置。',
-  home_recent_pets: '最近访问',
+  home_hero_subtitle: '免费创建宠物纪念主页，在宠物纪念馆分享照片，永远怀念你爱的毛孩子。',
+  home_recent_pets: '最近访问的宠物纪念馆',
   home_all_pets: '全部宠物',
   home_recent_gifts: '最近礼物',
   home_recent_messages: '最近留言',
+  home_tribute_wall_title: '宠物纪念馆留言墙',
   home_empty_pets: '还没有宠物入住',
   home_add_pet_title: '让它住进宠忆',
   home_add_pet_desc: '为它创建专属纪念馆，记录你们的每一段温暖时光。',
@@ -336,7 +338,7 @@ export default {
   // 隐私政策页面
   privacy_title: '隐私政策',
   privacy_last_updated: '最后更新日期',
-  privacy_intro: '“宠忆”（Pet Memories，以下简称“我们”或“本平台”）深知个人信息对您的重要性，并会尽全力保护您的个人信息安全可靠。本隐私政策旨在向您说明，当您访问和使用我们的网站（https://www.petmemory.me）及相关服务时，我们如何收集、使用、共享、存储和保护您的个人信息。请在使用本服务前仔细阅读。',
+  privacy_intro: '“宠忆”（Pet Memories，以下简称“我们”或“本平台”）深知个人信息对您的重要性，并会尽全力保护您的个人信息安全可靠。本隐私政策旨在向您说明，当您访问和使用我们的网站（https://petmemory.me）及相关服务时，我们如何收集、使用、共享、存储和保护您的个人信息。请在使用本服务前仔细阅读。',
   privacy_sec1_title: '1. 我们收集的信息',
   privacy_sec1_desc: '为了向您提供完整服务，我们会收集以下类型的信息：\n\n- 账号与身份信息：当您使用邮箱注册时，我们会收集您的邮箱和密码（加密存储）。当您选择使用第三方服务（如 Google OAuth）登录时，我们会收集您授权提供的 Google 账号基本信息，包括：您的电子邮箱地址、公开姓名（昵称）以及头像 URL。\n- 宠物信息：您在平台创建的宠物档案，包括名字、物种、生日、简介以及宠物照片。\n- 互动信息：您在使用过程中留下的留言、赠送礼物的记录、积分变动记录。\n- 互动内容：您与虚拟伴侣功能之间的互动文本，用于维持上下文和生成回复。',
   privacy_sec2_title: '2. 我们如何使用您的信息',
@@ -363,7 +365,7 @@ export default {
   // 服务条款页面
   terms_title: '服务条款',
   terms_last_updated: '最后更新日期',
-  terms_intro: '欢迎使用“宠忆”（Pet Memories）。本服务条款（以下简称“条款”）是您与“宠忆”之间就访问和使用我们的网站（https://www.petmemory.me）及相关服务所订立的具有法律约束力的协议。请在使用本服务前仔细阅读。您访问或使用本服务，即表示您同意接受本条款的所有内容。',
+  terms_intro: '欢迎使用“宠忆”（Pet Memories）。本服务条款（以下简称“条款”）是您与“宠忆”之间就访问和使用我们的网站（https://petmemory.me）及相关服务所订立的具有法律约束力的协议。请在使用本服务前仔细阅读。您访问或使用本服务，即表示您同意接受本条款的所有内容。',
   terms_sec1_title: '1. 账号注册与安全',
   terms_sec1_desc: '为了使用部分功能，您需要注册一个账号。您可以通过提供邮箱密码，或使用第三方服务（如 Google 账号）进行授权登录。\n您承诺提供真实、准确的信息，并妥善保管您的账号凭证。您对您账号下发生的所有活动负全部责任。若发现任何未经授权使用您账号的情况，请立即通知我们。',
   terms_sec2_title: '2. 用户行为规范',
@@ -484,7 +486,26 @@ export default {
   admin_status_draft: '草稿',
 
   home_articles_title: '宠物文章',
+  home_pet_loss_support_title: '宠物失亲支持 & 纪念指南',
   home_articles_more: '查看更多',
+
+  home_how_it_works_title: '免费在线宠物纪念馆使用指南',
+  home_how_step1_title: '免费创建纪念主页',
+  home_how_step1_desc: '几秒钟注册，填入爱宠名字和照片，专属在线宠物纪念馆即刻上线。无需信用卡，完全免费。',
+  home_how_step2_title: '分享照片，建造留言墙',
+  home_how_step2_desc: '上传珍贵相册，让亲友随时可以来宠物纪念馆留言、送礼物，一起回忆你们的美好时光。',
+  home_how_step3_title: '一键生成纪念视频',
+  home_how_step3_desc: '把相册照片一键生成唯美纪念视频，我们为你免费送上这份礼物，永远记住你的毛孩子。',
+
+  home_faq_title: '常见问题',
+  home_faq_q1: '创建宠物纪念主页收费吗？',
+  home_faq_a1: '完全免费。在宠忆创建宠物纪念主页、上传照片、留言、收赠礼物全部不收费。',
+  home_faq_q2: '如何创建在线宠物纪念馆？',
+  home_faq_a2: '注册免费账号后，点击"宠物入住"，填入爱宠的名字、物种和照片，几秒钟就能上线专属宠物纪念馆。',
+  home_faq_q3: '朋友可以在宠物纪念馆留言吗？',
+  home_faq_a3: '当然可以。任何人都可以访问你宠物的纪念主页，在留言墙上写下心里话、送上虚拟礼物、分享回忆。',
+  home_faq_q4: '可以免费制作宠物纪念视频吗？',
+  home_faq_a4: '可以！宠忆提供免费纪念视频生成功能。在宠物相册中上传至少一张照片，系统会自动为你生成唯美的纪念视频。',
 
   pet_banned: '已封禁',
 

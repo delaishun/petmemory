@@ -1,4 +1,4 @@
-<!-- app/components/PetCard.vue -->
+﻿<!-- app/components/PetCard.vue -->
 <script setup lang="ts">
 import { useEffectBackgrounds } from '~/composables/usePetEffect'
 import { getPetUrl } from '~/utils/petUrl'
@@ -153,7 +153,7 @@ watch(
       <OssImg
         class="pet-card__avatar"
         :src="pet.avatarUrl || defaultPetAvatar"
-        :alt="pet.name"
+        :alt="`${pet.name} - online pet memorial`"
         :width="80"
         :height="80"
       />

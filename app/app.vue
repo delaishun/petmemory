@@ -1,4 +1,4 @@
-<!-- app/app.vue -->
+﻿<!-- app/app.vue -->
 <script setup lang="ts">
 import { DodoPayments } from 'dodopayments-checkout'
 

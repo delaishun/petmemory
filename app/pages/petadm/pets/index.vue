@@ -1,4 +1,4 @@
-<!-- app/pages/petadm/pets/index.vue -->
+﻿<!-- app/pages/petadm/pets/index.vue -->
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { showToast } from 'vant'

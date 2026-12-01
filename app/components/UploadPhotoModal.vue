@@ -1,4 +1,4 @@
-<!-- app/components/UploadPhotoModal.vue -->
+﻿<!-- app/components/UploadPhotoModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { processPhoto, ImageProcessError } from '~/utils/image-process'

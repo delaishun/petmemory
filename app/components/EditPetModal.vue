@@ -1,4 +1,4 @@
-<!-- app/components/EditPetModal.vue -->
+﻿<!-- app/components/EditPetModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { useI18n } from '~/composables/useI18n'

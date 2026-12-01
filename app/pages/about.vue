@@ -14,7 +14,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
-  ogUrl: 'https://www.petmemory.me/about',
+  ogUrl: 'https://petmemory.me/about',
   twitterCard: 'summary_large_image',
   twitterTitle: 'About PetMemory',
   twitterDescription: 'A peaceful virtual sanctuary for beloved pets.',
@@ -22,7 +22,7 @@ useSeoMeta({
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://www.petmemory.me/about' }]
+  link: [{ rel: 'canonical', href: 'https://petmemory.me/about' }]
 })
 
 // 👇 权益列表动态渲染

@@ -114,7 +114,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
-  ogUrl: 'https://www.petmemory.me/pets',
+  ogUrl: 'https://petmemory.me/pets',
   twitterCard: 'summary_large_image',
   twitterTitle: 'All Pet Memorials - PetMemory',
   twitterDescription: 'Browse all beloved pets remembered on PetMemory.',
@@ -122,7 +122,7 @@ useSeoMeta({
 })
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://www.petmemory.me/pets' }
+    { rel: 'canonical', href: 'https://petmemory.me/pets' }
   ]
 })
 </script>

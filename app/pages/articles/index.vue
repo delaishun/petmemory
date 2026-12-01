@@ -102,7 +102,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
-  ogUrl: 'https://www.petmemory.me/articles',
+  ogUrl: 'https://petmemory.me/articles',
 
   twitterCard: 'summary_large_image',
   twitterTitle: 'Pet Memorial Articles & Guides - PetMemory',
@@ -112,7 +112,7 @@ useSeoMeta({
 })
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://www.petmemory.me/articles' }
+    { rel: 'canonical', href: 'https://petmemory.me/articles' }
   ]
 })
 </script>

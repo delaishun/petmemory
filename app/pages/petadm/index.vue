@@ -1,4 +1,4 @@
-<!-- app/pages/petadm/index.vue -->
+﻿<!-- app/pages/petadm/index.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import type { AuthUser } from '~/types/auth'

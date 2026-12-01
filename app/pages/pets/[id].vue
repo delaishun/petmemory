@@ -1106,6 +1106,17 @@ const defaultOwnerAvatar =
   );
 
 // ============================================================
+// 物种聚合页链接（用于空 bio 时的内部链接）
+// ============================================================
+const speciesMemorialLink = computed(() => {
+  const s = pet.value?.species?.toLowerCase() || '';
+  if (s === 'dog') return '/dog-memorial';
+  if (s === 'cat') return '/cat-memorial';
+  if (['bird', 'rabbit', 'hamster', 'fish'].includes(s)) return '/bird-memorial';
+  return '';
+});
+
+// ============================================================
 // 简介拼接
 // ============================================================
 const genderText = computed(() => {
@@ -1153,7 +1164,7 @@ const shareModalVisible = ref(false);
 
 const shareUrl = computed(() => {
   if (!pet.value) return "";
-  return `https://www.petmemory.me/pets/${getPetUrl(pet.value)}`;
+  return `https://petmemory.me${getPetUrl(pet.value)}`;
 });
 
 const shareText = computed(() => {
@@ -1515,7 +1526,7 @@ useSeoMeta({
       : 'A memorial page for a beloved pet on PetMemory.',
   ogImage: () => pet.value?.avatarUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogType: 'profile',
-  ogUrl: () => `https://www.petmemory.me/pets/${route.params.id}`,
+  ogUrl: () => `https://petmemory.me/pets/${route.params.id}`,
   twitterCard: 'summary_large_image',
   twitterTitle: () =>
     pet.value
@@ -1526,11 +1537,16 @@ useSeoMeta({
       ? `${pet.value.name}'s memorial page on PetMemory. Honor and remember a beloved ${pet.value.species?.toLowerCase() || 'companion'}.`
       : 'A memorial page for a beloved pet on PetMemory.',
   twitterImage: () => pet.value?.avatarUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
+  robots: () => {
+    const s = pet.value?.status;
+    if (s === 0 || s === 2) return 'noindex, nofollow';
+    return 'index, follow, max-image-preview:large';
+  },
 });
 useHead(() => {
-  let canonicalUrl = `https://www.petmemory.me/pets/${route.params.id}`;
+  let canonicalUrl = `https://petmemory.me/pets/${route.params.id}`;
   if (pet.value) {
-    canonicalUrl = `https://www.petmemory.me${getPetUrl(pet.value)}`;
+    canonicalUrl = `https://petmemory.me${getPetUrl(pet.value)}`;
   }
 
   const ldJson = pet.value
@@ -1543,34 +1559,37 @@ useHead(() => {
             name: pet.value.name,
             species: pet.value.species || undefined,
             description: pet.value.bio || undefined,
-            image: pet.value.avatarUrl || undefined,
+            image: pet.value.avatarUrl
+              ? { '@type': 'ImageObject', url: pet.value.avatarUrl }
+              : undefined,
             url: canonicalUrl,
             identifier: pet.value.slug || String(pet.value.id || ''),
             category: 'memorial',
             isPartOf: {
               '@type': 'WebSite',
               name: 'PetMemory',
-              url: 'https://www.petmemory.me',
+              url: 'https://petmemory.me',
             },
           },
           {
             '@type': 'WebPage',
             name: `In Memory of ${pet.value.name} - ${pet.value.species || 'Pet'} Memorial`,
             url: canonicalUrl,
-            description: `${pet.value.name}'s memorial page on PetMemory.`,
+            description: `${pet.value.name}'s memorial page on PetMemory. Honor and remember a beloved ${(pet.value.species || 'pet').toLowerCase()}.`,
             primaryImageOfPage: pet.value.avatarUrl || undefined,
+            datePublished: pet.value.createdAt || undefined,
+            about: {
+              '@type': 'Animal',
+              name: pet.value.name,
+              species: pet.value.species || undefined,
+            },
           },
         ],
       }
     : null;
 
-  const petKeywords = pet.value
-    ? `${pet.value.name}, ${pet.value.species?.toLowerCase() || 'pet'} memorial, ${pet.value.name} memorial, in memory of ${pet.value.name}, ${pet.value.species?.toLowerCase() || 'pet'} tribute, pet remembrance, rainbow bridge`
-    : 'pet memorial, in memory of a pet, pet remembrance, rainbow bridge';
-
   return {
     link: [{ rel: 'canonical', href: canonicalUrl }],
-    meta: [{ name: 'keywords', content: petKeywords }],
     script: ldJson
       ? [
           {
@@ -1648,7 +1667,7 @@ useHead(() => {
             <OssImg
               class="pet-hero__avatar"
               :src="pet.avatarUrl || defaultPetAvatar"
-              :alt="pet.name"
+              :alt="`${pet.name} - in memory of ${pet.species || 'pet'} memorial`"
               :width="140"
               :height="140"
             />
@@ -1670,7 +1689,7 @@ useHead(() => {
                 </span>
               </span>
               <span class="pet-hero__subtitle">
-                {{ pet.species || "Pet" }} {{ t("seo_tag_memorial") }}
+                In Memory of {{ pet.name }} — {{ pet.species || "Pet" }} Memorial & Tribute
               </span>
             </h1>
 
@@ -1695,7 +1714,16 @@ useHead(() => {
               >{{ locale === "en" ? "." : "。" }}
             </p>
             <p v-else class="pet-hero__intro pet-hero__intro--empty">
-              {{ t("pet_no_bio") }}
+              {{ locale === 'en'
+                ? `${pet.name} was a beloved ${(pet.species || 'pet').toLowerCase()} who brought joy and warmth to every heart around them. Their memory lives on forever in this quiet, loving memorial space.`
+                : `${pet.name} 是一只可爱的${pet.species || '宠物'}，曾给身边的人带来无数温暖与欢乐。愿这份温柔的回忆，在此永远被珍藏。` }}
+              <NuxtLink
+                v-if="speciesMemorialLink"
+                :to="speciesMemorialLink"
+                class="pet-hero__intro-link"
+              >
+                {{ locale === 'en' ? `More ${pet.species || 'Pet'} Memorials →` : `更多${pet.species || '宠物'}纪念馆 →` }}
+              </NuxtLink>
             </p>
 
             <!-- 性格爱好 -->
@@ -1783,7 +1811,7 @@ useHead(() => {
             >
               <OssImg
                 :src="photo.imageUrl"
-                :alt="photo.caption || pet.name"
+                :alt="photo.caption ? `${photo.caption} - ${pet.name} memorial photo` : `${pet.name} memorial photo`"
                 :width="300"
                 aspect-ratio="1/1"
               />
@@ -1968,7 +1996,7 @@ useHead(() => {
                 v-if="msg.role === 'assistant'"
                 class="chat-msg__avatar"
                 :src="pet.avatarUrl || defaultPetAvatar"
-                :alt="pet.name"
+                :alt="`${pet.name} (AI memorial companion)`"
                 :width="32"
                 :height="32"
               />
@@ -2912,6 +2940,20 @@ useHead(() => {
       color: @ink-3;
       font-style: italic;
     }
+  }
+
+  &__intro-link {
+    display: inline-block;
+    margin-top: @sp-2;
+    margin-left: @sp-2;
+    font-style: normal;
+    font-size: @fs-sm;
+    color: @accent;
+    text-decoration: none;
+    border-bottom: 1px dashed @accent;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.7; }
   }
 
   &__personality {

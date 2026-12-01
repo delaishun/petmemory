@@ -1,4 +1,4 @@
-<!-- app/pages/petadm/promo.vue -->
+﻿<!-- app/pages/petadm/promo.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 

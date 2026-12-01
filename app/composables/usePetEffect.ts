@@ -1,4 +1,4 @@
-// app/composables/usePetEffect.ts
+﻿// app/composables/usePetEffect.ts
 
 export const useEffectBackgrounds = () => {
   // 集中管理特效背景图数组 (索引 0-10)

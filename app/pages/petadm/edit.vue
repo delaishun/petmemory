@@ -1,4 +1,4 @@
-<!-- app/pages/petadm/edit.vue -->
+﻿<!-- app/pages/petadm/edit.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { MdEditor } from 'md-editor-v3'

@@ -1,4 +1,4 @@
-// app/locales/en.ts
+﻿// app/locales/en.ts
 export default {
   // 全局
   app_name: 'Pet Memory',
@@ -12,10 +12,12 @@ export default {
 
   // 首页
   home_slogan: 'Leaving a gentle place for every companionship.',
-  home_recent_pets: 'Recently Visited',
+  home_hero_subtitle: 'Create a free pet memorial page, share photos on our pet tribute wall, and keep remembering a pet you love forever.',
+  home_recent_pets: 'Recently Visited Pet Memorials',
   home_all_pets: 'All Pets',
   home_recent_gifts: 'Recent Gifts',
   home_recent_messages: 'Recent Messages',
+  home_tribute_wall_title: 'Pet Tribute Wall & Recent Messages',
   home_empty_pets: 'No pets yet',
   home_add_pet_title: 'Let your pet move in',
   home_add_pet_desc: 'Create a memorial page for them, cherish every warm moment together.',
@@ -336,7 +338,7 @@ export default {
   // Privacy Policy Page
   privacy_title: 'Privacy Policy',
   privacy_last_updated: 'Last Updated',
-  privacy_intro: 'Pet Memory ("we", "us", or "our") fully understands the importance of personal information to you and will do our utmost to protect the security and reliability of your personal information. This Privacy Policy is designed to explain how we collect, use, share, store, and protect your information when you visit and use our website (https://www.petmemory.me) and related services. Please read this carefully before using our services.',
+  privacy_intro: 'Pet Memory ("we", "us", or "our") fully understands the importance of personal information to you and will do our utmost to protect the security and reliability of your personal information. This Privacy Policy is designed to explain how we collect, use, share, store, and protect your information when you visit and use our website (https://petmemory.me) and related services. Please read this carefully before using our services.',
   privacy_sec1_title: '1. Information We Collect',
   privacy_sec1_desc: 'To provide you with complete services, we collect the following types of information:\n\n- Account & Identity Information: When you register with an email, we collect your email and password (encrypted). When you choose to log in using third-party services (like Google OAuth), we collect basic information authorized by your Google account, including: your email address, public name (nickname), and profile picture URL.\n- Pet Information: Pet profiles you create on the platform, including name, species, birthday, bio, and pet photos.\n- Interaction Information: Messages you leave, gift sending records, and point change records.\n- Interaction Content: The text of your interactions with the Virtual Companion feature, used to maintain context and generate replies.',
   privacy_sec2_title: '2. How We Use Your Information',
@@ -363,7 +365,7 @@ export default {
   // Terms of Service Page
   terms_title: 'Terms of Service',
   terms_last_updated: 'Last Updated',
-  terms_intro: 'Welcome to Pet Memory. These Terms of Service ("Terms") constitute a legally binding agreement between you and Pet Memory regarding your access to and use of our website (https://www.petmemory.me) and related services. Please read these Terms carefully before using our services. By accessing or using the service, you agree to be bound by all these Terms.',
+  terms_intro: 'Welcome to Pet Memory. These Terms of Service ("Terms") constitute a legally binding agreement between you and Pet Memory regarding your access to and use of our website (https://petmemory.me) and related services. Please read these Terms carefully before using our services. By accessing or using the service, you agree to be bound by all these Terms.',
   terms_sec1_title: '1. Account Registration and Security',
   terms_sec1_desc: 'To use certain features, you need to register an account. You can register by providing an email and password, or by authorizing through third-party services (such as a Google account). \nYou agree to provide true, accurate information and to safeguard your account credentials. You are entirely responsible for all activities that occur under your account. If you notice any unauthorized use of your account, please notify us immediately.',
   terms_sec2_title: '2. User Conduct',
@@ -484,7 +486,26 @@ export default {
   admin_status_draft: 'Draft',
 
   home_articles_title: 'Pet Articles',
+  home_pet_loss_support_title: 'Pet Loss Support & Memorial Guides',
   home_articles_more: 'View More',
+
+  home_how_it_works_title: 'How Our Free Online Pet Memorial Works',
+  home_how_step1_title: 'Create a Free Memorial Page',
+  home_how_step1_desc: 'Sign up in seconds, add your pet\'s name and photo, and your online pet memorial page is ready. No credit card required, no hidden fees.',
+  home_how_step2_title: 'Share Photos & Build Their Tribute Wall',
+  home_how_step2_desc: 'Upload photos to capture every precious moment. Friends and family can visit your pet tribute wall to leave heartfelt messages and virtual gifts anytime.',
+  home_how_step3_title: 'Generate a Free Memorial Video',
+  home_how_step3_desc: 'Turn your photo album into a beautiful memorial video with one click. It\'s our gift to help you remember and celebrate your beloved companion forever.',
+
+  home_faq_title: 'Frequently Asked Questions',
+  home_faq_q1: 'Is creating a pet memorial page free?',
+  home_faq_a1: 'Yes, creating a pet memorial page on Pet Memory is completely free. You can create a tribute page, upload photos, leave messages, and send virtual gifts at no cost.',
+  home_faq_q2: 'How do I create an online pet memorial?',
+  home_faq_a2: 'Simply sign up for a free account, click "Add a Pet", and fill in your beloved companion\'s name, species, and a photo. Your free online pet memorial page will be ready instantly.',
+  home_faq_q3: 'Can friends leave messages on the pet tribute wall?',
+  home_faq_a3: 'Absolutely. Anyone can visit your pet\'s memorial page and leave heartfelt messages on the pet tribute wall, send virtual gifts, and share their memories.',
+  home_faq_q4: 'Can I make a free memorial video for my pet?',
+  home_faq_a4: 'Yes! Pet Memory offers a free memorial video generation feature. Upload at least one photo to your pet\'s album, and we will create a beautiful tribute video automatically.',
 
   pet_banned: 'Banned',
   message_muted_placeholder: 'You are currently unable to leave a message',

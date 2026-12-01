@@ -1,4 +1,4 @@
-// app/plugins/api.ts
+﻿// app/plugins/api.ts
 import type { AuthUser } from '~/types/auth'
 
 export default defineNuxtPlugin(() => {

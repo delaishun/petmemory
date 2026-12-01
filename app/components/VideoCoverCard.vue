@@ -1,4 +1,4 @@
-<!-- app/components/VideoCoverCard.vue -->
+﻿<!-- app/components/VideoCoverCard.vue -->
 <script setup lang="ts">
 // 👇 检查这里：绝对不能有 modelValue！
 interface Props {

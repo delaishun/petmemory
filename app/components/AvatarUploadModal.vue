@@ -1,4 +1,4 @@
-<!-- app/components/AvatarUploadModal.vue -->
+﻿<!-- app/components/AvatarUploadModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { processAvatar, ImageProcessError } from '~/utils/image-process'

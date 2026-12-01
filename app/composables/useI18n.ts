@@ -1,4 +1,4 @@
-// app/composables/useI18n.ts
+﻿// app/composables/useI18n.ts
 import en from '~/locales/en'
 import cn from '~/locales/cn'
 

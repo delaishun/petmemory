@@ -1,4 +1,4 @@
-<!-- app/pages/refund.vue -->
+﻿<!-- app/pages/refund.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 
@@ -65,7 +65,7 @@ useHead({ meta: [{ name: 'robots', content: 'noindex, nofollow' }] })
       <h2>{{ t('refund_sec6_title') }}</h2>
       <p>{{ t('refund_sec6_desc') }}</p>
       <ul>
-        <li><strong>Website</strong>: <a href="https://www.petmemory.me" target="_blank">https://www.petmemory.me</a></li>
+        <li><strong>Website</strong>: <a href="https://petmemory.me" target="_blank">https://petmemory.me</a></li>
         <li><strong>Email</strong>: fczx1999@gmail.com</li>
       </ul>
     </div>

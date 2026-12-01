@@ -163,7 +163,7 @@ export default defineNuxtConfig({
   // 👇 Sitemap 配置
   // ============================================================
   sitemap: {
-    siteUrl: 'https://www.petmemory.me',
+    siteUrl: 'https://petmemory.me',
     // 排除不需要被搜索引擎抓取的页面（后台、私有页面）
     exclude: [
       '/petadm',
@@ -193,7 +193,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBase: 'https://api.petmemory.me',
-      siteUrl: 'https://www.petmemory.me', // 与 canonical / sitemap.siteUrl 保持一致（带 www）
+      siteUrl: 'https://petmemory.me', // 与 canonical / sitemap.siteUrl 保持一致（无 www）
       ossBaseUrl: 'https://img.petmemory.me',
       googleClientId:
         '120679372597-3gu57t735ah595vap1489hm975vq4uqe.apps.googleusercontent.com',

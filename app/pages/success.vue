@@ -1,4 +1,4 @@
-<!-- app/pages/success.vue -->
+﻿<!-- app/pages/success.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 import type { AuthUser } from '~/types/auth'

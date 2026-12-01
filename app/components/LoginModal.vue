@@ -1,4 +1,4 @@
-<!-- app/components/LoginModal.vue -->
+﻿<!-- app/components/LoginModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import type { AuthUser, AuthResponse } from '~/types/auth'

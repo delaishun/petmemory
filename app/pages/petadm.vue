@@ -1,4 +1,4 @@
-<!-- app/pages/petadm.vue -->
+﻿<!-- app/pages/petadm.vue -->
 <script setup lang="ts">
 import type { AuthUser } from '~/types/auth'
 import { useI18n } from '~/composables/useI18n'

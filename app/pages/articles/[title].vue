@@ -71,6 +71,13 @@ const { data: article, pending, error } = await useAsyncData<ArticleDetail>(
   { watch: [articleSlug] }
 );
 
+// 文章不存在时返回 404，避免无效 slug 被当作 200 收录
+watch([error, article], ([e, a]) => {
+  if (e || !a) {
+    try { setResponseStatus(404); } catch { /* client-side 忽略 */ }
+  }
+}, { immediate: true });
+
 // ============================================================
 // 点赞逻辑
 // ============================================================
@@ -257,9 +264,6 @@ function stripMarkdown(md: string): string {
 
 const plainText = computed(() => stripMarkdown(article.value?.content || ""));
 
-const ARTICLE_KEYWORDS =
-  'pet memorial, rainbow bridge, rainbow bridge pet poem, crossing the rainbow bridge, pet loss support, coping with pet loss, how to honor a pet that passed away, pet tribute, remembering a pet, dog memorial, cat memorial, virtual pet memorial, free pet memorial';
-
 useSeoMeta({
   title: () =>
     article.value
@@ -267,20 +271,19 @@ useSeoMeta({
       : t('article_not_found'),
   description: () =>
     article.value
-      ? `${plainText.value.slice(0, 160)} Discover pet memorial ideas, rainbow bridge poems, pet loss support, and heartfelt ways to honor a pet that passed away.`
+      ? plainText.value.slice(0, 155) + (plainText.value.length > 155 ? '...' : '')
       : 'Read pet memorial articles on PetMemory.',
   ogTitle: () =>
     article.value ? `${article.value.title} | PetMemory` : 'Pet Memorial Articles | PetMemory',
   ogDescription: () =>
     article.value
-      ? plainText.value.slice(0, 200) ||
-        'Discover pet memorial ideas, rainbow bridge poems, and pet loss support on PetMemory.'
+      ? plainText.value.slice(0, 200) + (plainText.value.length > 200 ? '...' : '')
       : 'Read pet memorial articles on PetMemory.',
   ogImage: () => article.value?.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'article',
-  ogUrl: () => `https://www.petmemory.me/articles/${articleSlug.value}`,
+  ogUrl: () => `https://petmemory.me/articles/${articleSlug.value}`,
   articlePublishedTime: () => article.value?.createdAt,
   articleModifiedTime: () => article.value?.updatedAt,
   twitterCard: 'summary_large_image',
@@ -288,8 +291,7 @@ useSeoMeta({
     article.value ? `${article.value.title} | PetMemory` : 'Pet Memorial Articles | PetMemory',
   twitterDescription: () =>
     article.value
-      ? plainText.value.slice(0, 200) ||
-        'Discover pet memorial ideas, rainbow bridge poems, and pet loss support on PetMemory.'
+      ? plainText.value.slice(0, 200) + (plainText.value.length > 200 ? '...' : '')
       : 'Read pet memorial articles on PetMemory.',
   twitterImage: () =>
     article.value?.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
@@ -297,28 +299,28 @@ useSeoMeta({
 });
 
 useHead(() => {
-  const canonicalUrl = `https://www.petmemory.me/articles/${articleSlug.value}`;
+  const canonicalUrl = `https://petmemory.me/articles/${articleSlug.value}`;
 
   const articleSchema = article.value
     ? {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: article.value.title,
-        description: plainText.value.slice(0, 300),
+        description: plainText.value.slice(0, 280) + (plainText.value.length > 280 ? '...' : ''),
         image: article.value.imageUrl || 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
         url: canonicalUrl,
-        keywords: ARTICLE_KEYWORDS,
+        inLanguage: 'en',
         datePublished: article.value.createdAt,
         dateModified: article.value.updatedAt || article.value.createdAt,
         author: {
           '@type': 'Organization',
           name: 'PetMemory',
-          url: 'https://www.petmemory.me',
+          url: 'https://petmemory.me',
         },
         publisher: {
           '@type': 'Organization',
           name: 'PetMemory',
-          url: 'https://www.petmemory.me',
+          url: 'https://petmemory.me',
           logo: {
             '@type': 'ImageObject',
             url: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
@@ -333,13 +335,8 @@ useHead(() => {
       }
     : null;
 
-  const metaKeywords = article.value
-    ? `${ARTICLE_KEYWORDS}, ${article.value.title.toLowerCase()}`
-    : ARTICLE_KEYWORDS;
-
   return {
     link: [{ rel: 'canonical', href: canonicalUrl }],
-    meta: [{ name: 'keywords', content: metaKeywords }],
     script: articleSchema
       ? [
           {
@@ -369,7 +366,7 @@ const shareModalVisible = ref(false);
 
 const shareUrl = computed(() => {
   if (!articleSlug.value) return "";
-  return `https://www.petmemory.me/articles/${articleSlug.value}`;
+  return `https://petmemory.me/articles/${articleSlug.value}`;
 });
 
 const shareText = computed(() => {
@@ -495,7 +492,7 @@ async function copyShareLink() {
 
       <!-- 封面图 -->
       <div class="article-cover" v-if="article.imageUrl">
-        <OssImg :src="article.imageUrl" :alt="article.title" :width="800" />
+        <OssImg :src="article.imageUrl" :alt="`${article.title} - pet memorial & remembrance`" :width="800" />
       </div>
 
       <!-- 正文内容区 -->
@@ -513,6 +510,14 @@ async function copyShareLink() {
           <span v-for="(tag, index) in seoTags" :key="index" class="tag">
             {{ tag }}
           </span>
+        </div>
+
+        <!-- 物种纪念馆内链：把文章流量导流到纪念馆页 -->
+        <div class="article-species-links">
+          <span class="article-species-links__label">Explore memorial pages:</span>
+          <NuxtLink to="/dog-memorial" class="article-species-links__item">🐕 Dog Memorials</NuxtLink>
+          <NuxtLink to="/cat-memorial" class="article-species-links__item">🐈 Cat Memorials</NuxtLink>
+          <NuxtLink to="/bird-memorial" class="article-species-links__item">🐾 Other Pets</NuxtLink>
         </div>
 
         <!-- 按钮并排布局 -->

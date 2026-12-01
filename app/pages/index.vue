@@ -390,7 +390,7 @@ function formatDate(iso: string) {
 // ============================================================
 // SEO（改为响应式，支持中英双语）
 // ============================================================
-const SITE_URL = "https://www.petmemory.me";
+const SITE_URL = "https://petmemory.me";
 const PRIMARY_IMAGE = "https://img.petmemory.me/pet_bgs/og-cover.jpg";
 const BANNER_IMAGE = "https://img.petmemory.me/pet_bgs/banner.jpg";
 
@@ -462,6 +462,45 @@ useHead(() => {
     about: { '@id': `${SITE_URL}/#organization` },
   };
 
+  const faqSchema = {
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}/#faq`,
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Is creating a pet memorial page free?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, creating a pet memorial page on Pet Memory is completely free. You can create a tribute page, upload photos, leave messages, and send virtual gifts at no cost.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I create an online pet memorial?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Simply sign up for a free account, click "Add a Pet", and fill in your beloved companion\'s name, species, and a photo. Your free online pet memorial page will be ready instantly.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can friends leave messages on the pet tribute wall?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Absolutely. Anyone can visit your pet\'s memorial page and leave heartfelt messages on the pet tribute wall, send virtual gifts, and share their memories.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I make a free memorial video for my pet?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! Pet Memory offers a free memorial video generation feature. Upload at least one photo to your pet\'s album, and we will create a beautiful tribute video automatically.',
+        },
+      },
+    ],
+  };
+
   return {
     link: [{ rel: 'canonical', href: SITE_URL + '/' }],
     meta: [{ name: 'keywords', content: HOME_KEYWORDS }],
@@ -470,7 +509,7 @@ useHead(() => {
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
-          '@graph': [organizationSchema, websiteSchema, webpageSchema],
+          '@graph': [organizationSchema, websiteSchema, webpageSchema, faqSchema],
         }),
       },
     ],
@@ -493,6 +532,7 @@ useHead(() => {
           class="home-hero__bg"
         />
         <h1 class="home-hero__title">{{ t("home_hero_title") }}</h1>
+        <p class="home-hero__subtitle">{{ t("home_hero_subtitle") }}</p>
       </header>
 
       <!-- ============================================ -->
@@ -541,10 +581,10 @@ useHead(() => {
       <!-- ============================================ -->
       <!-- 1. 最近更新的宠物 (已上移)                    -->
       <!-- ============================================ -->
-      <section class="home-section">
+      <section class="home-section" aria-labelledby="recent-memorials-title">
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("home_recent_pets") }}</h2>
+            <h2 id="recent-memorials-title" class="section-title__main">{{ t("home_recent_pets") }}</h2>
           </div>
           <NuxtLink to="/pets" class="section-title__more">{{
             t("home_all_pets")
@@ -616,10 +656,11 @@ useHead(() => {
       <section
         class="home-section"
         v-if="videosPending || (recentVideos && recentVideos.length > 0)"
+        aria-labelledby="living-memories-title"
       >
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("living_memories") }}</h2>
+            <h2 id="living-memories-title" class="section-title__main">{{ t("living_memories") }}</h2>
             <!-- 问号图标 -->
             <van-icon name="question-o" class="help-icon" @click="showVideoRuleDialog" />
           </div>
@@ -651,10 +692,10 @@ useHead(() => {
       <!-- ============================================ -->
       <!-- 2. 关于宠忆 & 会员权益对比 (已下移)            -->
       <!-- ============================================ -->
-      <section class="home-section">
+      <section class="home-section" aria-labelledby="about-title">
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("home_about_title") }}</h2>
+            <h2 id="about-title" class="section-title__main">{{ t("home_about_title") }}</h2>
           </div>
         </div>
         <div class="home-about">
@@ -713,10 +754,10 @@ useHead(() => {
       <!-- ============================================ -->
       <!-- 3. 最近送出的礼物                             -->
       <!-- ============================================ -->
-      <section class="home-section">
+      <section class="home-section" aria-labelledby="recent-gifts-title">
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("home_recent_gifts") }}</h2>
+            <h2 id="recent-gifts-title" class="section-title__main">{{ t("home_recent_gifts") }}</h2>
           </div>
         </div>
 
@@ -747,7 +788,7 @@ useHead(() => {
             <span class="gift-chip__pet">
               <OssImg
                 :src="item.pet.avatarUrl || defaultPetAvatar"
-                :alt="item.pet.name"
+                :alt="`${item.pet.name} - online pet memorial`"
                 :width="22"
                 :height="22"
               />
@@ -764,10 +805,10 @@ useHead(() => {
       <!-- ============================================ -->
       <!-- 4. 最近的留言                                 -->
       <!-- ============================================ -->
-      <section class="home-section">
+      <section class="home-section" aria-labelledby="tribute-wall-title">
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("home_recent_messages") }}</h2>
+            <h2 id="tribute-wall-title" class="section-title__main">{{ t("home_tribute_wall_title") }}</h2>
           </div>
         </div>
 
@@ -792,7 +833,7 @@ useHead(() => {
             >
               <OssImg
                 :src="msg.pet.avatarUrl || defaultPetAvatar"
-                :alt="msg.pet.name"
+                :alt="`${msg.pet.name} - online pet memorial`"
                 :width="48"
                 :height="48"
               />
@@ -877,10 +918,11 @@ useHead(() => {
       <section
         class="home-section"
         v-if="articlesPending || (recentArticles && recentArticles.items.length > 0)"
+        aria-labelledby="pet-loss-support-title"
       >
         <div class="section-title">
           <div class="section-title__left">
-            <h2 class="section-title__main">{{ t("home_articles_title") }}</h2>
+            <h2 id="pet-loss-support-title" class="section-title__main">{{ t("home_pet_loss_support_title") }}</h2>
           </div>
           <NuxtLink to="/articles" class="section-title__more">
             {{ t("home_articles_more") }}
@@ -923,6 +965,63 @@ useHead(() => {
               }}</time>
             </div>
           </NuxtLink>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 7. How Pet Memory Works (SEO Text Block)      -->
+      <!-- ============================================ -->
+      <section class="home-section" aria-labelledby="how-it-works-title">
+        <div class="section-title">
+          <div class="section-title__left">
+            <h2 id="how-it-works-title" class="section-title__main">{{ t("home_how_it_works_title") }}</h2>
+          </div>
+        </div>
+        <div class="how-it-works">
+          <div class="how-step">
+            <span class="how-step__num">1</span>
+            <h3>{{ t("home_how_step1_title") }}</h3>
+            <p>{{ t("home_how_step1_desc") }}</p>
+          </div>
+          <div class="how-step">
+            <span class="how-step__num">2</span>
+            <h3>{{ t("home_how_step2_title") }}</h3>
+            <p>{{ t("home_how_step2_desc") }}</p>
+          </div>
+          <div class="how-step">
+            <span class="how-step__num">3</span>
+            <h3>{{ t("home_how_step3_title") }}</h3>
+            <p>{{ t("home_how_step3_desc") }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 8. FAQ Section (matches FAQPage Schema)        -->
+      <!-- ============================================ -->
+      <section class="home-section" aria-labelledby="faq-title">
+        <div class="section-title">
+          <div class="section-title__left">
+            <h2 id="faq-title" class="section-title__main">{{ t("home_faq_title") }}</h2>
+          </div>
+        </div>
+        <div class="home-faq">
+          <details class="faq-item">
+            <summary>{{ t("home_faq_q1") }}</summary>
+            <p>{{ t("home_faq_a1") }}</p>
+          </details>
+          <details class="faq-item">
+            <summary>{{ t("home_faq_q2") }}</summary>
+            <p>{{ t("home_faq_a2") }}</p>
+          </details>
+          <details class="faq-item">
+            <summary>{{ t("home_faq_q3") }}</summary>
+            <p>{{ t("home_faq_a3") }}</p>
+          </details>
+          <details class="faq-item">
+            <summary>{{ t("home_faq_q4") }}</summary>
+            <p>{{ t("home_faq_a4") }}</p>
+          </details>
         </div>
       </section>
     </div>
@@ -1102,6 +1201,22 @@ useHead(() => {
 
     @media (max-width: @bp-sm) {
       font-size: 40px;
+    }
+  }
+
+  &__subtitle {
+    position: relative;
+    z-index: 1;
+    margin: @sp-4 auto 0;
+    max-width: 620px;
+    font-size: @fs-lg;
+    color: @ink-2;
+    line-height: 1.6;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+
+    @media (max-width: @bp-sm) {
+      font-size: @fs-base;
+      padding: 0 @sp-4;
     }
   }
 
@@ -2145,6 +2260,112 @@ useHead(() => {
     font-size: @fs-md;
     font-weight: 600;
     letter-spacing: 0.03em;
+  }
+}
+
+.how-it-works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: @sp-5;
+
+  @media (max-width: @bp-sm) {
+    grid-template-columns: 1fr;
+    gap: @sp-4;
+  }
+}
+
+.how-step {
+  padding: @sp-5;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius-lg;
+  position: relative;
+
+  &__num {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    background: @accent;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: @sp-3;
+  }
+
+  h3 {
+    margin: 0 0 @sp-2;
+    font-size: @fs-md;
+    font-weight: 700;
+    color: @ink-1;
+  }
+
+  p {
+    margin: 0;
+    font-size: @fs-sm;
+    color: @ink-2;
+    line-height: 1.7;
+  }
+}
+
+.home-faq {
+  display: flex;
+  flex-direction: column;
+  gap: @sp-3;
+}
+
+.faq-item {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius-lg;
+  padding: @sp-4 @sp-5;
+  cursor: pointer;
+  transition: border-color @dur-fast ease;
+
+  &:hover {
+    border-color: @accent;
+  }
+
+  summary {
+    font-weight: 600;
+    color: @ink-1;
+    font-size: @fs-md;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: @sp-2;
+    outline: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "+";
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      background: @surface-2;
+      color: @accent;
+      font-weight: 700;
+      border-radius: 50%;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  &[open] summary::before {
+    content: "−";
+  }
+
+  p {
+    margin: @sp-3 0 0 28px;
+    font-size: @fs-sm;
+    color: @ink-2;
+    line-height: 1.7;
   }
 }
 </style>

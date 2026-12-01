@@ -1,4 +1,4 @@
-<!-- app/pages/terms.vue -->
+﻿<!-- app/pages/terms.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 

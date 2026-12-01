@@ -90,7 +90,7 @@ useSeoMeta({
   ogImageWidth: 1200,
   ogImageHeight: 600,
   ogType: 'website',
-  ogUrl: 'https://www.petmemory.me/pricing',
+  ogUrl: 'https://petmemory.me/pricing',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Pricing & Keepsakes - PetMemory',
   twitterDescription: 'Premium digital memorial spaces and custom pet portrait keepsakes.',
@@ -98,7 +98,7 @@ useSeoMeta({
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://www.petmemory.me/pricing' }]
+  link: [{ rel: 'canonical', href: 'https://petmemory.me/pricing' }]
 })
 
 type I18nKey = Parameters<typeof t>[0]

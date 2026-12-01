@@ -1,4 +1,4 @@
-<!-- app/pages/bird-memorial.vue -->
+﻿<!-- app/pages/bird-memorial.vue -->
 <script setup lang="ts">
 import type { AuthUser } from "~/types/auth";
 import PetCard from "~/components/PetCard.vue";
@@ -90,7 +90,7 @@ async function onPetCreated(pet: PetPublic) {
   await loadPets(0);
 }
 
-const SITE_URL = "https://www.petmemory.me";
+const SITE_URL = "https://petmemory.me";
 const BANNER_IMAGE = "https://img.petmemory.me/pet_bgs/bird-memorial.jpg";
 
 const PAGE_TITLE =

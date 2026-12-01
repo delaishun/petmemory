@@ -1,4 +1,4 @@
-<!-- app/pages/privacy.vue -->
+﻿<!-- app/pages/privacy.vue -->
 <script setup lang="ts">
 import { useI18n } from '~/composables/useI18n'
 

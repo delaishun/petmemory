@@ -12,11 +12,11 @@ useSeoMeta({
   ogDescription: () => t('contact_subtitle'),
   ogImage: 'https://img.petmemory.me/pet_bgs/og-cover.jpg',
   ogType: 'website',
-  ogUrl: 'https://www.petmemory.me/contact',
+  ogUrl: 'https://petmemory.me/contact',
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: 'https://www.petmemory.me/contact' }]
+  link: [{ rel: 'canonical', href: 'https://petmemory.me/contact' }]
 })
 
 // FAQ 数据

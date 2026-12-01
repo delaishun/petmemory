@@ -1,4 +1,4 @@
-// app/plugins/auth-init.client.ts
+﻿// app/plugins/auth-init.client.ts
 import type { AuthUser, MeResponse } from '~/types/auth'
 
 export default defineNuxtPlugin(() => {

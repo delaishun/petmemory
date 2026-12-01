@@ -1,4 +1,4 @@
-// app/utils/petUrl.ts
+﻿// app/utils/petUrl.ts
 import { pinyin } from 'pinyin-pro';
 
 /**

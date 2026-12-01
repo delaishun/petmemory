@@ -1,4 +1,4 @@
-<!-- app/components/VideoPlayerModal.vue -->
+﻿<!-- app/components/VideoPlayerModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { parseSlugFromParam, getPetUrl } from "~/utils/petUrl";

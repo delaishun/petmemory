@@ -1,4 +1,4 @@
-// app/utils/image-process.ts
+﻿// app/utils/image-process.ts
 
 // ============================================================
 // 常量
