@@ -55,7 +55,6 @@ interface PetDetail {
   isGenerating?: boolean;
   likeCount: number;
   favoriteCount?: number;
-  hasFavorited?: boolean;
 }
 
 interface PetPublic {
@@ -419,10 +418,6 @@ onMounted(() => {
     if (liked === "true") {
       hasLiked.value = true;
     }
-    const faved = localStorage.getItem(`faved_pet_${slug.value}`);
-    if (faved === "true" && pet.value) {
-      pet.value.hasFavorited = true;
-    }
   }
 
   // 👇 等待一下以确保 isOwner 状态已就绪
@@ -459,21 +454,12 @@ async function handleFavorite() {
   }
   if (isFavoriting.value || !pet.value) return;
 
-  const wasFavorited = pet.value.hasFavorited;
   isFavoriting.value = true;
-
-  pet.value.hasFavorited = !wasFavorited;
-  pet.value.favoriteCount = (pet.value.favoriteCount || 0) + (wasFavorited ? -1 : 1);
-
   try {
-    const method = wasFavorited ? "DELETE" : "POST";
-    await $api(`/api/pets/${slug.value}/favorite`, { method });
-    if (import.meta.client) {
-      localStorage.setItem(`faved_pet_${slug.value}`, (!wasFavorited).toString());
-    }
+    const res = await $api<{ favorited: boolean; favoriteCount: number }>(`/api/pets/${slug.value}/favorite`, { method: "POST" });
+    pet.value.favoriteCount = res.favoriteCount;
+    showToast(res.favorited ? t("pet_favorited_success") : t("pet_unfavorited_success"));
   } catch (err: any) {
-    pet.value.hasFavorited = wasFavorited;
-    pet.value.favoriteCount = (pet.value.favoriteCount || 0) + (wasFavorited ? 1 : -1);
     showToast(err?.data?.error || t("msg_operation_failed"));
   } finally {
     isFavoriting.value = false;
@@ -1812,10 +1798,9 @@ useHead(() => {
               </button>
               <button
                 type="button"
-                class="pet-favorite-btn"
-                :class="{ 'is-favorited': pet.hasFavorited }"
+                class="pet-favorite-btn is-favorited"
                 :disabled="isFavoriting"
-                :title="pet.hasFavorited ? t('pet_already_favorited') : t('pet_add_favorite')"
+                :title="t('pet_add_favorite')"
                 @click="handleFavorite"
               >
                 <span class="star-icon">⭐</span>

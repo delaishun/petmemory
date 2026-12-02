@@ -747,7 +747,8 @@ export default {
 
   like_failed: 'Like failed. Please try again later',
   pet_add_favorite: 'Favorite this pet',
-  pet_already_favorited: 'Favorited, click to unfavorite',
+    pet_favorited_success: 'Favorited ✨',
+  pet_unfavorited_success: 'Removed from favorites',
   audio_play_failed: 'Playback failed. Please check your network or audio source',
   copy_failed: 'Copy failed',
   video_credits_confirm_btn: 'Got it',

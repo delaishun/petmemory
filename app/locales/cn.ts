@@ -12,7 +12,7 @@ export default {
 
   // 首页
   home_slogan: '为每一份陪伴，留一个温柔的位置。',
-  home_hero_subtitle: '免费创建专属宠物纪念馆',
+  home_hero_subtitle: '免费的虚拟宠物纪念墙',
   home_recent_pets: '最近访问的宠物纪念馆',
   home_all_pets: '全部宠物',
   home_recent_gifts: '最近礼物',
@@ -749,7 +749,8 @@ export default {
 
   like_failed: '点赞失败，请稍后重试',
   pet_add_favorite: '收藏这个宠物',
-  pet_already_favorited: '已收藏，点击取消',
+    pet_favorited_success: '收藏成功 ✨',
+  pet_unfavorited_success: '已取消收藏',
   audio_play_failed: '播放失败，请检查网络或音频源',
   copy_failed: '复制失败',
   video_credits_confirm_btn: '知道了',
