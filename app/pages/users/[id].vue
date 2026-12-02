@@ -43,6 +43,15 @@ interface PetSummary {
   avatarUrl: string;
 }
 
+interface FavoritePetSummary extends PetSummary {
+  species?: string;
+  breed?: string;
+  owner?: {
+    id: number;
+    nickname: string;
+  };
+}
+
 interface GiftPublic {
   id: number;
   name: string;
@@ -82,6 +91,11 @@ const {
 const { data: pets, refresh: refreshPets } = await useAsyncData<PetSummary[]>(
   () => `user:${userId.value}:pets`,
   () => $api<PetSummary[]>(`/api/users/${userId.value}/pets`)
+);
+
+const { data: favorites } = await useAsyncData<FavoritePetSummary[]>(
+  () => `user:${userId.value}:favorites`,
+  () => $api<FavoritePetSummary[]>(`/api/users/${userId.value}/favorites`).catch(() => [])
 );
 
 // 👇 计算当前是否拥有“订阅 VIP”（未过期）
@@ -508,6 +522,36 @@ useSeoMeta({
                 :height="120"
               />
               <span class="pet-item__name">{{ pet.name }}</span>
+            </NuxtLink>
+          </div>
+        </section>
+
+        <section v-if="favorites && favorites.length > 0" class="pets-section favorites-section">
+          <h2 class="pets-section__title">
+            <span class="title-star">⭐</span>
+            {{ isSelf ? t("user_my_favorites") : t("user_favorites") }}
+          </h2>
+          <div class="pet-grid">
+            <NuxtLink
+              v-for="pet in favorites"
+              :key="pet.id"
+              :to="getPetUrl(pet)"
+              class="pet-item pet-item--favorite"
+            >
+              <div class="pet-item__avatar-wrap">
+                <OssImg
+                  class="pet-item__avatar"
+                  :src="pet.avatarUrl"
+                  :alt="pet.name"
+                  :width="120"
+                  :height="120"
+                />
+                <span class="pet-item__fav-badge">⭐</span>
+              </div>
+              <span class="pet-item__name">{{ pet.name }}</span>
+              <span v-if="pet.owner && !isSelf" class="pet-item__owner">
+                {{ pet.owner.nickname }}
+              </span>
             </NuxtLink>
           </div>
         </section>
@@ -1027,6 +1071,39 @@ useSeoMeta({
     color: @ink-1;
     text-align: center;
     .line-1();
+  }
+
+  &__avatar-wrap {
+    position: relative;
+  }
+
+  &__fav-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-size: 16px;
+    filter: drop-shadow(0 1px 3px rgba(241, 196, 15, 0.5));
+  }
+
+  &__owner {
+    font-size: @fs-xs;
+    color: @ink-3;
+    text-align: center;
+    .line-1();
+    max-width: 100%;
+  }
+}
+
+.favorites-section {
+  .pets-section__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .title-star {
+    font-size: 20px;
   }
 }
 

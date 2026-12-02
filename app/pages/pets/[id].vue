@@ -47,13 +47,15 @@ interface PetDetail {
   bio: string;
   personality: string;
   soundEffect: string;
-  status: number; // 1=正常 0=隐藏 2=封禁
+  status: number;
   createdAt: string;
   owner: OwnerBrief;
   moodScore: number;
   currentExpressionUrl: string | null;
   isGenerating?: boolean;
   likeCount: number;
+  favoriteCount?: number;
+  hasFavorited?: boolean;
 }
 
 interface PetPublic {
@@ -441,6 +443,33 @@ async function handleLike() {
     showToast(err?.data?.error || t("like_failed"));
   } finally {
     isLiking.value = false;
+  }
+}
+
+const isFavoriting = ref(false);
+
+async function handleFavorite() {
+  if (!me.value) {
+    showDialog({ message: t("msg_please_login") });
+    return;
+  }
+  if (isFavoriting.value || !pet.value) return;
+
+  const wasFavorited = pet.value.hasFavorited;
+  isFavoriting.value = true;
+
+  pet.value.hasFavorited = !wasFavorited;
+  pet.value.favoriteCount = (pet.value.favoriteCount || 0) + (wasFavorited ? -1 : 1);
+
+  try {
+    const method = wasFavorited ? "DELETE" : "POST";
+    await $api(`/api/pets/${slug.value}/favorite`, { method });
+  } catch (err: any) {
+    pet.value.hasFavorited = wasFavorited;
+    pet.value.favoriteCount = (pet.value.favoriteCount || 0) + (wasFavorited ? 1 : -1);
+    showToast(err?.data?.error || t("msg_operation_failed"));
+  } finally {
+    isFavoriting.value = false;
   }
 }
 
@@ -1762,7 +1791,7 @@ useHead(() => {
               </div>
             </div>
 
-            <!-- 点赞按钮 -->
+            <!-- 点赞 & 收藏按钮 -->
             <div class="pet-hero__like-wrap">
               <button
                 type="button"
@@ -1773,6 +1802,17 @@ useHead(() => {
               >
                 <span class="heart-icon">❤️</span>
                 <span class="like-count">{{ pet.likeCount || 0 }}</span>
+              </button>
+              <button
+                type="button"
+                class="pet-favorite-btn"
+                :class="{ 'is-favorited': pet.hasFavorited }"
+                :disabled="isFavoriting"
+                :title="pet.hasFavorited ? t('pet_already_favorited') : t('pet_add_favorite')"
+                @click="handleFavorite"
+              >
+                <span class="star-icon">⭐</span>
+                <span class="favorite-count">{{ pet.favoriteCount || 0 }}</span>
               </button>
             </div>
           </div>
@@ -3130,6 +3170,74 @@ useHead(() => {
   100% {
     transform: scale(1);
   }
+}
+
+.pet-hero__like-wrap {
+  display: flex;
+  gap: 12px;
+  margin-top: @sp-3;
+}
+
+.pet-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: fade(@surface, 80%);
+  border: 1px solid @border;
+  border-radius: @radius-pill;
+  cursor: pointer;
+  box-shadow: @shadow-1;
+  transition: all @dur-fast ease;
+  user-select: none;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: @shadow-2;
+    border-color: fade(#f1c40f, 40%);
+    background: @surface;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.96);
+  }
+  &:disabled {
+    cursor: default;
+  }
+
+  .star-icon {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: grayscale(1) opacity(0.4);
+  }
+
+  .favorite-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: @ink-2;
+    font-family: @font-mono;
+  }
+
+  &.is-favorited {
+    border-color: fade(#f1c40f, 30%);
+    background: fade(#f1c40f, 6%);
+
+    .star-icon {
+      filter: none;
+      animation: star-pop 0.4s ease;
+    }
+    .favorite-count {
+      color: #d4a017;
+    }
+  }
+}
+
+@keyframes star-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4) rotate(-10deg); }
+  70% { transform: scale(0.9) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
 }
 
 // ============================================================

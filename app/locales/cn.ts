@@ -12,7 +12,7 @@ export default {
 
   // 首页
   home_slogan: '为每一份陪伴，留一个温柔的位置。',
-  home_hero_subtitle: '免费创建宠物纪念主页，在宠物纪念馆分享照片，永远怀念你爱的毛孩子。',
+  home_hero_subtitle: '免费创建专属宠物纪念馆',
   home_recent_pets: '最近访问的宠物纪念馆',
   home_all_pets: '全部宠物',
   home_recent_gifts: '最近礼物',
@@ -64,6 +64,8 @@ export default {
   // 用户页
   user_my_pets: '我的宠物',
   user_pets: 'ta 的宠物',
+  user_my_favorites: '我的收藏',
+  user_favorites: 'ta 的收藏',
   user_add_pet: '+ 宠物入住',
   user_logout: '退出登录',
   user_vip_title: 'VIP 专属特权',
@@ -746,6 +748,8 @@ export default {
   vip_privilege_activated: 'VIP 特权已生效！',
 
   like_failed: '点赞失败，请稍后重试',
+  pet_add_favorite: '收藏这个宠物',
+  pet_already_favorited: '已收藏，点击取消',
   audio_play_failed: '播放失败，请检查网络或音频源',
   copy_failed: '复制失败',
   video_credits_confirm_btn: '知道了',

@@ -12,7 +12,7 @@ export default {
 
   // 首页
   home_slogan: 'Leaving a gentle place for every companionship.',
-  home_hero_subtitle: 'Create a free pet memorial page, share photos on our pet tribute wall, and keep remembering a pet you love forever.',
+  home_hero_subtitle: 'A free virtual pet memorial & tribute wall for beloved pets',
   home_recent_pets: 'Recently Visited Pet Memorials',
   home_all_pets: 'All Pets',
   home_recent_gifts: 'Recent Gifts',
@@ -64,6 +64,8 @@ export default {
   // 用户页
   user_my_pets: 'My Pets',
   user_pets: 'Their Pets',
+  user_my_favorites: 'My Favorites',
+  user_favorites: 'Their Favorites',
   user_add_pet: '+ Add Pet',
   user_logout: 'Logout',
   user_vip_title: 'VIP Privileges',
@@ -744,6 +746,8 @@ export default {
   vip_privilege_activated: 'VIP privileges activated!',
 
   like_failed: 'Like failed. Please try again later',
+  pet_add_favorite: 'Favorite this pet',
+  pet_already_favorited: 'Favorited, click to unfavorite',
   audio_play_failed: 'Playback failed. Please check your network or audio source',
   copy_failed: 'Copy failed',
   video_credits_confirm_btn: 'Got it',
