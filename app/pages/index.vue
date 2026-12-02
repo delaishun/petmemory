@@ -1200,7 +1200,9 @@ useHead(() => {
     text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(255, 255, 255, 0.9);
 
     @media (max-width: @bp-sm) {
-      font-size: 40px;
+      font-size: 30px;
+      letter-spacing: 0.05em;
+      margin-top: -10px;
     }
   }
 
@@ -1215,8 +1217,10 @@ useHead(() => {
     text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
 
     @media (max-width: @bp-sm) {
-      font-size: @fs-xs;
+      font-size: 11px;
       padding: 0 @sp-4;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
     }
   }
 

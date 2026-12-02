@@ -419,6 +419,10 @@ onMounted(() => {
     if (liked === "true") {
       hasLiked.value = true;
     }
+    const faved = localStorage.getItem(`faved_pet_${slug.value}`);
+    if (faved === "true" && pet.value) {
+      pet.value.hasFavorited = true;
+    }
   }
 
   // 👇 等待一下以确保 isOwner 状态已就绪
@@ -464,6 +468,9 @@ async function handleFavorite() {
   try {
     const method = wasFavorited ? "DELETE" : "POST";
     await $api(`/api/pets/${slug.value}/favorite`, { method });
+    if (import.meta.client) {
+      localStorage.setItem(`faved_pet_${slug.value}`, (!wasFavorited).toString());
+    }
   } catch (err: any) {
     pet.value.hasFavorited = wasFavorited;
     pet.value.favoriteCount = (pet.value.favoriteCount || 0) + (wasFavorited ? 1 : -1);
