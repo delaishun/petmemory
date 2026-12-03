@@ -68,6 +68,7 @@ const userState = useState<AuthUser | null>('auth:user', () => null)
 // ---------- Google SDK 环境配置 ----------
 const config = useRuntimeConfig()
 const googleClientId = config.public.googleClientId
+const needRegisterCode = computed(() => config.public.register_code !== '0')
 // 声明 window.google 类型，防止 TS 报错
 declare global {
   interface Window {
@@ -91,6 +92,7 @@ const canForgotPassword = computed(() => {
 })
 
 const canSendCode = computed(() => {
+  if (mode.value === 'register' && !needRegisterCode.value) return false
   if (sendingCode.value) return false
   if (countdown.value > 0) return false
   if (!isEmailValid.value) return false
@@ -215,7 +217,7 @@ function validate(): boolean {
     }
   }
 
-  if (mode.value === 'register' || mode.value === 'reset') {
+  if ((mode.value === 'register' && needRegisterCode.value) || mode.value === 'reset') {
     if (!form.code) {
       errors.code = t('auth_err_code_required')
       ok = false
@@ -292,9 +294,16 @@ async function handleSubmit() {
       })
       applyAuthResult(res)
     } else if (mode.value === 'register') {
+      const body: Record<string, string> = {
+        email: form.email.trim().toLowerCase(),
+        password: form.password,
+      }
+      if (needRegisterCode.value) {
+        body.code = form.code.trim()
+      }
       const res = await $api<AuthResponse>('/api/auth/register', {
         method: 'POST',
-        body: { email: form.email.trim().toLowerCase(), password: form.password, code: form.code.trim() },
+        body,
       })
       applyAuthResult(res)
     } else {
@@ -495,7 +504,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 验证码 -->
-        <div v-if="mode === 'register' || mode === 'reset'" class="field">
+        <div v-if="(mode === 'register' && needRegisterCode) || mode === 'reset'" class="field">
           <label class="field__label" for="auth-code">{{ t('auth_code') }}</label>
           <input
             id="auth-code"
@@ -516,7 +525,7 @@ onBeforeUnmount(() => {
         <!-- 按钮区 -->
         <div class="auth__actions">
           <button
-            v-if="mode === 'register' || mode === 'reset'"
+            v-if="(mode === 'register' && needRegisterCode) || mode === 'reset'"
             type="button"
             class="btn btn--lg auth__ghost"
             :disabled="!canSendCode"

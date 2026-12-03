@@ -201,7 +201,8 @@ export default defineNuxtConfig({
       paddleClientToken: 'test_d2ede7ad3346bc1c22aa2268739',   //sandbox
       // paddleClientToken: 'live_a13155a4f9309f40374ce0dc163',  //product
       // dodo  paddle
-      paymentProvider: 'dodo', 
+      paymentProvider: 'dodo',
+      register_code: '0',
     },
   },
 })
