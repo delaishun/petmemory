@@ -898,14 +898,14 @@ useHead(() => {
           <div class="home-drawing__gallery">
             <figure class="home-drawing__item">
               <OssImg
-                src="https://music.petmemory.me/example2.jpg"
+                src="https://img.petmemory.me/pet_bgs/dog61.jpg"
                 alt="Hand-drawn example"
                 :width="180"
               />
               <figcaption>{{ t("home_drawing_example_label") }}</figcaption>
             </figure>
             <figure class="home-drawing__item">
-              <OssImg src="https://music.petmemory.me/66.jpg" alt="Artist" :width="180" />
+              <OssImg src="https://img.petmemory.me/pet_bgs/66.jpg" alt="Artist" :width="180" />
               <figcaption>{{ t("home_drawing_artist_label") }}</figcaption>
             </figure>
           </div>
