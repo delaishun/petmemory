@@ -87,6 +87,7 @@ export default {
   footer_wechat: '微信公众号',
   footer_copyright: '© {year} {app_name} · 用心记录每一段陪伴',
   footer_pricing: '价格说明',
+  footer_social: '社交媒体',
   footer_friendly_links: '友情链接',
 
   // 通用
@@ -624,6 +625,7 @@ export default {
   contact_email_label: '邮件支持',
   contact_email_action: '发送邮件',
   contact_email_hint: '我们通常会在 24-48 小时内回复。',
+  contact_social_title: '关注我们的社交媒体',
   contact_faq_title: '常见问题',
   contact_faq_1_q: '如何订购定制宠物画像？',
   contact_faq_1_a: '请前往“价格说明”页面，选择纯手工定制电子版画像，上传清晰的参考照片，并完成支付流程。',

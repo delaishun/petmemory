@@ -166,6 +166,73 @@ const year = new Date().getFullYear();
           <NuxtLink to="/refund" class="site-footer__link">{{ t("refund_title") }}</NuxtLink>
         </div>
 
+        <!-- 社交媒体 -->
+        <div class="site-footer__social">
+          <div class="site-footer__social-title">{{ t("footer_social") }}</div>
+          <div class="site-footer__social-list">
+            <a
+              href="https://www.facebook.com/petmemory.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__social-link"
+              title="Facebook"
+              aria-label="Facebook"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M13.5 21v-7.5h2.5l.5-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.5V4.3C16.4 4.2 15.4 4 14.2 4c-2.5 0-4.2 1.5-4.2 4.3V10.5H7v3h3V21h3.5z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@petmemory-me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__social-link"
+              title="YouTube"
+              aria-label="YouTube"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M23.5 7.2c-.3-1-1-1.8-2-2C19.4 4.8 12 4.8 12 4.8s-7.4 0-9.5.4c-1 .2-1.7 1-2 2-.4 2.1-.4 4.8-.4 4.8s0 2.7.4 4.8c.3 1 1 1.8 2 2 2.1.4 9.5.4 9.5.4s7.4 0 9.5-.4c1-.2 1.7-1 2-2 .4-2.1.4-4.8.4-4.8s0-2.7-.4-4.8zM10 15.5V8.5l6 3.5-6 3.5z"/>
+              </svg>
+            </a>
+            <a
+              href="https://x.com/fczx1999"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__social-link"
+              title="X (Twitter)"
+              aria-label="X (Twitter)"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/petmemory.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__social-link"
+              title="Instagram"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.7-2.1 1.3-.6.6-1 1.3-1.3 2.1C.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.3 2.1.6.6 1.3 1 2.1 1.3.8.3 1.6.5 2.9.6C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.1-1.3.6-.6 1-1.3 1.3-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.3-2.1-.6-.6-1.3-1-2.1-1.3-.8-.3-1.6-.5-2.9-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.2a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.tiktok.com/@petmemry.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__social-link"
+              title="TikTok"
+              aria-label="TikTok"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-4.17.06-8.34.07-12.51z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
         <!-- 友情链接 -->
         <div class="site-footer__friendly">
           <div class="site-footer__friendly-title">{{ t("footer_friendly_links") }}</div>
@@ -479,6 +546,47 @@ const year = new Date().getFullYear();
 
     &:hover {
       color: @accent;
+    }
+  }
+
+  &__social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: @sp-2;
+  }
+
+  &__social-title {
+    font-size: @fs-sm;
+    font-weight: 500;
+    color: @ink-2;
+  }
+
+  &__social-list {
+    display: flex;
+    align-items: center;
+    gap: @sp-3;
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: @ink-3;
+    background: @surface;
+    border: 1px solid @border;
+    text-decoration: none;
+    transition: all @dur-fast ease;
+
+    &:hover {
+      color: @surface;
+      background: @accent;
+      border-color: @accent;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px fade(@accent, 35%);
     }
   }
 

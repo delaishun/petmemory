@@ -87,6 +87,7 @@ export default {
   footer_wechat: 'WeChat',
   footer_copyright: '© {year} {app_name} · Record every companionship with heart',
   footer_pricing: 'Pricing',
+  footer_social: 'Follow Us',
   footer_friendly_links: 'Friendly Links',
 
   // 通用
@@ -622,6 +623,7 @@ export default {
   contact_email_label: 'Email Support',
   contact_email_action: 'Send an Email',
   contact_email_hint: 'We usually respond within 24-48 hours.',
+  contact_social_title: 'Follow Us on Social Media',
   contact_faq_title: 'Frequently Asked Questions',
   contact_faq_1_q: 'How can I order a custom pet portrait?',
   contact_faq_1_a: 'Please visit our Pricing page, select the Digital Custom Pet Portrait, upload clear reference photos, and complete the checkout process.',

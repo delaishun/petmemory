@@ -63,6 +63,63 @@ const faqs = computed(() => [
         </div>
       </section>
 
+      <!-- 社交媒体 -->
+      <section class="social-section">
+        <h2 class="social-section__title">{{ t('contact_social_title') }}</h2>
+        <div class="social-list">
+          <a
+            href="https://www.instagram.com/petmemory.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+          >
+            <span class="social-item__name">Instagram</span>
+            <span class="social-item__handle">@petmemory.me</span>
+            <span class="social-item__arrow">→</span>
+          </a>
+          <a
+            href="https://www.facebook.com/petmemory.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+          >
+            <span class="social-item__name">Facebook</span>
+            <span class="social-item__handle">Conrad Haven (Pet Memory)</span>
+            <span class="social-item__arrow">→</span>
+          </a>
+          <a
+            href="https://www.youtube.com/@petmemory-me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+          >
+            <span class="social-item__name">YouTube</span>
+            <span class="social-item__handle">@petmemory-me</span>
+            <span class="social-item__arrow">→</span>
+          </a>
+          <a
+            href="https://x.com/fczx1999"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+          >
+            <span class="social-item__name">X (Twitter)</span>
+            <span class="social-item__handle">@fczx1999</span>
+            <span class="social-item__arrow">→</span>
+          </a>
+          <a
+            href="https://www.tiktok.com/@petmemry.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+          >
+            <span class="social-item__name">TikTok</span>
+            <span class="social-item__handle">@petmemry.me</span>
+            <span class="social-item__arrow">→</span>
+          </a>
+        </div>
+      </section>
+
       <!-- 常见问题 FAQ -->
       <section class="faq-section">
         <h2 class="faq-section__title">{{ t('contact_faq_title') }}</h2>
@@ -185,6 +242,76 @@ const faqs = computed(() => [
     @media (max-width: @bp-sm) {
       margin-top: @sp-2;
     }
+  }
+}
+
+/* 社交媒体区域 */
+.social-section {
+  margin-bottom: @sp-7;
+
+  &__title {
+    font-family: @font-serif;
+    font-size: @fs-xl;
+    font-weight: 700;
+    color: @ink-1;
+    margin-bottom: @sp-5;
+    padding-bottom: @sp-2;
+    border-bottom: 1px solid @border;
+  }
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: @sp-3;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: @sp-4;
+  padding: @sp-4 @sp-5;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius-lg;
+  text-decoration: none;
+  transition: all @dur-fast ease;
+
+  &:hover {
+    border-color: @accent;
+    box-shadow: 0 2px 12px fade(@accent, 20%);
+    transform: translateY(-1px);
+  }
+
+  &__name {
+    font-size: @fs-base;
+    font-weight: 600;
+    color: @ink-1;
+    min-width: 110px;
+  }
+
+  &__handle {
+    flex: 1;
+    font-size: @fs-sm;
+    color: @ink-3;
+    font-family: @font-mono;
+
+    @media (max-width: @bp-sm) {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    font-size: @fs-lg;
+    color: @accent;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all @dur-fast ease;
+  }
+
+  &:hover &__arrow {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
