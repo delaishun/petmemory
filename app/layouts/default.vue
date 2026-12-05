@@ -237,16 +237,17 @@ const year = new Date().getFullYear();
         <div class="site-footer__friendly">
           <div class="site-footer__friendly-title">{{ t("footer_friendly_links") }}</div>
           <a
-            href="https://www.etsy.com/shop/PaperSceneCo"
+            href="https://www.sanctuaryforseniordogs.org"
             target="_blank"
             rel="noopener noreferrer"
             class="site-footer__friendly-link"
-            title="PaperSceneCo"
+            title="Sanctuary"
           >
             <img
-              src="https://img.petmemory.me/pet_bgs/paperscene.png"
-              alt="PaperSceneCo"
+              src="https://img.petmemory.me/pet_bgs/Sanctuary.jpg"
+              alt="Sanctuary"
               loading="lazy"
+              style="border-radius: 50%;"
             />
           </a>
         </div>
