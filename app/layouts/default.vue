@@ -243,11 +243,9 @@ const year = new Date().getFullYear();
             class="site-footer__friendly-link"
             title="Sanctuary"
           >
-            <img
+            <OssImg
               src="https://img.petmemory.me/pet_bgs/Sanctuary.jpg"
               alt="Sanctuary"
-              loading="lazy"
-              style="border-radius: 50%;"
             />
           </a>
         </div>
