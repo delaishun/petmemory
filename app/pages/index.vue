@@ -1199,9 +1199,11 @@ useHead(() => {
     letter-spacing: 0.08em;
     text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(255, 255, 255, 0.9);
 
+    white-space: nowrap;
+
     @media (max-width: @bp-sm) {
-      font-size: 30px;
-      letter-spacing: 0.05em;
+      font-size: clamp(20px, 7.5vw, 30px);
+      letter-spacing: 0.03em;
       margin-top: -10px;
     }
   }
