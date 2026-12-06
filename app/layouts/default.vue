@@ -81,6 +81,14 @@ const year = new Date().getFullYear();
             <span class="lang-switch__divider">/</span>
             <button
               type="button"
+              :class="{ 'is-active': locale === 'es' }"
+              @click="setLocale('es')"
+            >
+              ES
+            </button>
+            <span class="lang-switch__divider">/</span>
+            <button
+              type="button"
               :class="{ 'is-active': locale === 'cn' }"
               @click="setLocale('cn')"
             >

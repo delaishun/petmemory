@@ -63,6 +63,7 @@ export default defineNuxtConfig({
         { property: 'og:image:alt', content: 'PetMemory - Pet Memorial' },
         { property: 'og:locale', content: 'en_US' },
         { property: 'og:locale:alternate', content: 'zh_CN' },
+        { property: 'og:locale:alternate', content: 'es_ES' },
 
         // Twitter / X
         { name: 'twitter:card', content: 'summary_large_image' },
