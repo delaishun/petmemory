@@ -34,12 +34,12 @@ const tiers = computed(() => [
     isVip: false,
     features: locale.value === 'en' ? [
       'Create pet memorial page',
-      'Upload up to 2 photos',
+      'Upload up to 5 photos',
       'Unlimited messages & gifts',
       '3 free interactions with chat'
     ] : [
       '建立专属宠物主页',
-      '上传最多 2 张相片',
+      '上传最多 5 张相片',
       '无限次留言与赠礼',
       '3 次免费宠物对话体验'
     ]

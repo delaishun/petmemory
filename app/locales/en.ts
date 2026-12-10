@@ -131,7 +131,7 @@ export default {
   pet_public_chat_empty: '{petName}: {ownerNickname}, are you doing okay?',
   msg_please_login: 'Please login first',
   vip_feature_title: 'VIP Feature',
-  vip_feature_album_desc: 'Lifetime VIP unlocks up to 20 photos. Free users can upload 2.',
+  vip_feature_album_desc: 'Lifetime VIP unlocks up to 20 photos. Free users can upload 5.',
   vip_feature_chat_desc: 'Talking with pets is a VIP feature.\nSubscribe to interact with them.',
   vip_feature_chat_owner_only: 'You can only talk with your own pets',
   msg_operation_failed: 'Operation failed',
@@ -777,7 +777,7 @@ export default {
   edit_btn: 'Edit',
   visit_profile: "Visit {name}'s profile",
 
-  free_user_photo_limit: 'Free users can upload up to 2 photos.',
+  free_user_photo_limit: 'Free users can upload up to 5 photos.',
 
   packing_html: 'Packing webpage and images...',
   export_html_success: 'Export successful! Unzip to view offline.',
@@ -787,7 +787,7 @@ export default {
 
   tier_free_title: 'Free Plan',
   tier_free_f1: 'Create your pet memory page',
-  tier_free_f2: 'Upload up to 2 photos',
+  tier_free_f2: 'Upload up to 5 photos',
   tier_free_f3: 'Unlimited messages & gifts',
   tier_free_f4: '3 free pet chat credits',
   tier_lifetime_title: 'Lifetime Edition',

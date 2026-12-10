@@ -348,7 +348,7 @@ export default {
   upload_progress_partial_fail: 'Éxito {ok} / {total}, fallaron {fail}',
 
   upload_quota_full: 'Tu álbum está lleno (máx. {max} fotos para tu plan). Actualiza a VIP de por vida para desbloquear 20.',
-  free_user_photo_limit: 'Los usuarios gratuitos pueden subir hasta 2 fotos.',
+  free_user_photo_limit: 'Los usuarios gratuitos pueden subir hasta 5 fotos.',
 
   pet_expression_generating: 'La expresión de la mascota se está generando',
   pet_expression_please_wait: 'Por favor, espera',

@@ -1810,8 +1810,8 @@ useHead(() => {
           </div>
         </div>
 
-        <!-- 相册区 -->
-        <section class="pet-album">
+        <!-- 相册区：有照片或当前用户是主人时才显示 -->
+        <section v-if="(photos && photos.length > 0) || isOwner" class="pet-album">
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_album") }}</h2>
@@ -1828,7 +1828,7 @@ useHead(() => {
             </div>
 
             <span v-if="photos && photos.length" class="pet-album__count">
-              {{ photos.length }} / {{ me?.isLifetimeVip ? 20 : 2 }}
+              {{ photos.length }} / {{ me?.isLifetimeVip ? 20 : 5 }}
               {{ locale === "en" ? "photos" : "张" }}
             </span>
           </div>
