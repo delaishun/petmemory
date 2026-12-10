@@ -146,7 +146,9 @@ export default {
   pet_load_more_msg: 'Cargar más',
   intro_is_a: 'es un',
   intro_breed_is: ', raza',
+  intro_breed_only: 'raza',
   intro_born_on: 'nacido el',
+  intro_leave_date: 'fue al cielo el {date}',
 
   user_not_found: 'Usuario no encontrado',
   user_not_found_desc: 'Podría haberse ido.',

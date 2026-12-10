@@ -148,7 +148,9 @@ export default {
   pet_load_more_msg: '加载更多',
   intro_is_a: '是一只',
   intro_breed_is: '，品种是',
+  intro_breed_only: '品种是',
   intro_born_on: '出生',
+  intro_leave_date: '{date} 回到了天堂',
 
   user_not_found: '找不到这位用户',
   user_not_found_desc: 'ta 可能已经离开了',

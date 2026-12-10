@@ -148,7 +148,9 @@ export default {
   pet_load_more_msg: 'Load more',
   intro_is_a: 'is a',
   intro_breed_is: ', breed',
+  intro_breed_only: 'breed',
   intro_born_on: 'born on',
+  intro_leave_date: 'went to heaven on {date}',
 
   user_not_found: 'User not found',
   user_not_found_desc: 'They might have left.',

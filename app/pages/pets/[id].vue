@@ -1154,28 +1154,18 @@ const introParts = computed(() => {
   if (!pet.value) return [];
   const p = pet.value;
   const parts: string[] = [];
+  const isEn = locale.value === "en";
 
-  if (locale.value === "en") {
-    if (p.species && p.breed)
-      parts.push(`${t("intro_is_a")} ${p.species}${t("intro_breed_is")} ${p.breed}`);
-    else if (p.species) parts.push(`${t("intro_is_a")} ${p.species}`);
-    else if (p.breed) parts.push(`breed ${p.breed}`);
+  if (p.species && p.breed)
+    parts.push(`${t("intro_is_a")} ${p.species}${t("intro_breed_is")}${isEn ? " " : ""}${p.breed}`);
+  else if (p.species) parts.push(`${t("intro_is_a")} ${p.species}`);
+  else if (p.breed) parts.push(`${t("intro_breed_only")}${isEn ? " " : ""}${p.breed}`);
 
-    if (genderText.value) parts.push(genderText.value);
-    if (p.hometown) parts.push(`${t("from")} ${p.hometown}`);
-    if (p.birthday) parts.push(`${t("intro_born_on")} ${p.birthday}`);
-    if (p.leaveDate) parts.push(`went to heaven on ${p.leaveDate}`);
-  } else {
-    if (p.species && p.breed)
-      parts.push(`${t("intro_is_a")} ${p.species}${t("intro_breed_is")}${p.breed}`);
-    else if (p.species) parts.push(`${t("intro_is_a")} ${p.species}`);
-    else if (p.breed) parts.push(`品种是${p.breed}`);
+  if (genderText.value) parts.push(genderText.value);
+  if (p.hometown) parts.push(`${t("from")}${isEn ? " " : ""}${p.hometown}`);
+  if (p.birthday) parts.push(isEn ? `${t("intro_born_on")} ${p.birthday}` : `${p.birthday} ${t("intro_born_on")}`);
+  if (p.leaveDate) parts.push(t("intro_leave_date", { date: p.leaveDate }));
 
-    if (genderText.value) parts.push(genderText.value);
-    if (p.hometown) parts.push(`${t("from")}${p.hometown}`);
-    if (p.birthday) parts.push(`${p.birthday} ${t("intro_born_on")}`);
-    if (p.leaveDate) parts.push(`${p.leaveDate} 回到了天堂`);
-  }
   return parts;
 });
 
