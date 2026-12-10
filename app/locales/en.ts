@@ -124,7 +124,7 @@ export default {
   chat_hide: 'Hide from others',
   chat_show: 'Show to others',
   btn_i_know: 'I got it',
-  pet_album_empty_owner: 'No photos yet. Upload one! (Max 2)',
+  pet_album_empty_owner: 'No photos yet. Upload one! (Max 5)',
   pet_album_empty_guest: 'Their album is empty.',
   pet_msg_empty_owner: 'No messages yet. Be the first!',
   pet_msg_empty_guest: 'No messages yet.',

@@ -121,7 +121,7 @@ export default {
   chat_show: 'Mostrar a otros',
   btn_i_know: 'Entendido',
   btn_got_it: 'Entendido',
-  pet_album_empty_owner: 'Aún no hay fotos. ¡Sube una! (Máx. 2)',
+  pet_album_empty_owner: 'Aún no hay fotos. ¡Sube una! (Máx. 5)',
   pet_album_empty_guest: 'Su álbum está vacío.',
   pet_msg_empty_owner: 'Aún no hay mensajes. ¡Sé el primero!',
   pet_msg_empty_guest: 'Aún no hay mensajes.',
