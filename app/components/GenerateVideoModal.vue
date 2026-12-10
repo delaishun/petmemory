@@ -40,34 +40,17 @@ const visible = computed({
 // 数据与配置
 // ============================================================
 // 背景配置（6种）
-const BACKGROUNDS = [
-  { code: 'heaven', name: '天堂' },
-  { code: 'grass', name: '草原' },
-  { code: 'flower', name: '花海' },
-  { code: 'house', name: '木屋' },
-  { code: 'snow', name: '雪地' },
-  { code: 'beach', name: '沙滩' }
-]
+const BG_CODES = ['heaven', 'grass', 'flower', 'house', 'snow', 'beach']
+const ACTION_IDS = ['joyful_sweet', 'joyful_run', 'playful_hop', 'gentle_petting', 'tender_gaze', 'sweet_nap', 'friendly_wave', 'happy_spin', 'loving_glance', 'basking_sun']
+const RATIO_VALUES = ['9:16', '1:1', '16:9']
 
-// 动作配置（10种，对应后端 wan-video.ts 中的 ACTION_PROMPTS）
-const ACTIONS = [
-  { id: 'joyful_sweet', name: '😊 开心亲昵' },
-  { id: 'joyful_run', name: '🏃 欢快奔跑' },
-  { id: 'playful_hop', name: '✨ 俏皮跳跃' },
-  { id: 'gentle_petting', name: '🤍 温柔抚摸' },
-  { id: 'tender_gaze', name: '🥺 温柔凝视' },
-  { id: 'sweet_nap', name: '😴 安心小憩' },
-  { id: 'friendly_wave', name: '👋 举爪问好' },
-  { id: 'happy_spin', name: '🎈 开心转圈' },
-  { id: 'loving_glance', name: '✨ 回头思念' },
-  { id: 'basking_sun', name: '☀️ 沐浴阳光' }
-]
-
-const RATIOS = [
-  { value: '9:16', label: '竖版 9:16' },
-  { value: '1:1', label: '方形 1:1' },
-  { value: '16:9', label: '横版 16:9' }
-]
+const BACKGROUNDS = computed(() => BG_CODES.map(code => ({ code, name: t(`video_bg_${code}`) })))
+const ACTIONS = computed(() => ACTION_IDS.map(id => ({ id, name: t(`video_action_${id}`) })))
+const RATIOS = computed(() => [
+  { value: '9:16', label: t('video_ratio_916') },
+  { value: '1:1', label: t('video_ratio_11') },
+  { value: '16:9', label: t('video_ratio_169') },
+])
 
 // ============================================================
 // 状态
@@ -83,7 +66,7 @@ const photoList = computed(() => {
 
 const selectedImage = ref<string>('')
 const selectedBg = ref<string>('')
-const selectedAction = ref<string>(ACTIONS[0]?.id || 'joyful_sweet')
+const selectedAction = ref<string>(ACTIONS.value[0]?.id || 'joyful_sweet')
 const selectedRatio = ref<string>('9:16')
 
 // 流程状态
@@ -107,9 +90,9 @@ watch(visible, (open) => {
 
     // 正常初始化
     selectedImage.value = photoList.value[0]?.imageUrl || ''
-    const randomIdx = Math.floor(Math.random() * BACKGROUNDS.length)
-    selectedBg.value = BACKGROUNDS[randomIdx]?.code || 'heaven'
-    selectedAction.value = ACTIONS[0]?.id || 'joyful_sweet'
+    const randomIdx = Math.floor(Math.random() * BACKGROUNDS.value.length)
+    selectedBg.value = BACKGROUNDS.value[randomIdx]?.code || 'heaven'
+    selectedAction.value = ACTIONS.value[0]?.id || 'joyful_sweet'
     selectedRatio.value = '9:16'
     step.value = 'config'
     videoId.value = null
@@ -147,13 +130,13 @@ function startPolling(id: number) {
       } else if (res.status === 3) {
         // 生成失败
         stopPolling()
-        showToast({ type: 'fail', message: res.errorMsg || '视频生成失败' })
+        showToast({ type: 'fail', message: res.errorMsg || t('video_err_generate_failed') })
         visible.value = false
       }
       // status === 0 继续等待
     } catch (err: any) {
       stopPolling()
-      showToast({ type: 'fail', message: err?.data?.error || '查询进度失败' })
+      showToast({ type: 'fail', message: err?.data?.error || t('video_err_query_failed') })
       visible.value = false
     }
   }, 3000) // 每 3 秒查一次
@@ -164,7 +147,7 @@ function startPolling(id: number) {
 // ============================================================
 async function handleGenerate() {
   if (!selectedImage.value || !selectedBg.value || !selectedAction.value) {
-    showToast('请完善生成选项')
+    showToast(t('video_err_incomplete_option'))
     return
   }
 
@@ -187,7 +170,7 @@ async function handleGenerate() {
     startPolling(res.videoId)
   } catch (err: any) {
     step.value = 'config'
-    showToast({ type: 'fail', message: err?.data?.error || '提交生成任务失败' })
+    showToast({ type: 'fail', message: err?.data?.error || t('video_err_submit_failed') })
   }
 }
 
@@ -200,7 +183,7 @@ async function handleSave() {
 
   const loadingToast = showToast({
     type: 'loading',
-    message: '正在保存视频到云端...',
+    message: t('video_saving_to_cloud'),
     duration: 0,
     forbidClick: true
   })
@@ -222,7 +205,7 @@ async function handleSave() {
     })
 
     loadingToast.close()
-    showToast({ type: 'success', message: '保存成功！' })
+    showToast({ type: 'success', message: t('video_save_success') })
     emit('success')
     visible.value = false
   } catch (err) {
@@ -231,11 +214,11 @@ async function handleSave() {
     
     // ⚠️ 降级方案：如果因为 CORS 跨域失败，弹窗提示用户手动下载
     showDialog({
-      title: '无法自动保存',
-      message: '服务器受限，请点击下方按钮手动下载视频，稍后再联系我们帮您上传。',
+      title: t('video_dialog_auto_save_title'),
+      message: t('video_dialog_auto_save_msg'),
       showCancelButton: true,
-      confirmButtonText: '手动下载',
-      cancelButtonText: '取消'
+      confirmButtonText: t('video_dialog_manual_download'),
+      cancelButtonText: t('btn_cancel')
     }).then(() => {
       const a = document.createElement('a')
       a.href = tempVideoUrl.value
@@ -284,14 +267,14 @@ onBeforeUnmount(() => stopPolling())
       <!-- 顶部 -->
       <header class="video-modal__header">
         <h2 class="video-modal__title">Living Memories</h2>
-        <p class="video-modal__subtitle">生成专属动态回忆 (剩余 {{ userVnum }} 次)</p>
+        <p class="video-modal__subtitle">{{ t('video_subtitle', { count: userVnum }) }}</p>
       </header>
 
       <!-- 表单配置区 -->
       <div v-if="step === 'config'" class="video-modal__body">
         <!-- 1. 选照片 -->
         <div class="section">
-          <h3 class="section__title">1. 选择参考照片</h3>
+          <h3 class="section__title">{{ t('video_step_photo') }}</h3>
           <div class="photo-list">
             <div
               v-for="p in photoList"
@@ -307,7 +290,7 @@ onBeforeUnmount(() => stopPolling())
 
         <!-- 2. 选背景 -->
         <div class="section">
-          <h3 class="section__title">2. 选择背景</h3>
+          <h3 class="section__title">{{ t('video_step_bg') }}</h3>
           <div class="bg-grid">
             <div
               v-for="bg in BACKGROUNDS"
@@ -324,7 +307,7 @@ onBeforeUnmount(() => stopPolling())
 
         <!-- 3. 选动作 -->
         <div class="section">
-          <h3 class="section__title">3. 选择动作</h3>
+          <h3 class="section__title">{{ t('video_step_action') }}</h3>
           <select v-model="selectedAction" class="action-select">
             <option v-for="act in ACTIONS" :key="act.id" :value="act.id">
               {{ act.name }}
@@ -334,7 +317,7 @@ onBeforeUnmount(() => stopPolling())
 
         <!-- 4. 选比例 -->
         <div class="section">
-          <h3 class="section__title">4. 视频比例</h3>
+          <h3 class="section__title">{{ t('video_step_ratio') }}</h3>
           <div class="ratio-group">
             <button
               v-for="r in RATIOS"
@@ -350,15 +333,15 @@ onBeforeUnmount(() => stopPolling())
         </div>
 
         <button class="btn btn--primary btn--lg generate-btn" @click="handleGenerate">
-          开始生成（消耗 1 次额度）
+          {{ t('video_btn_generate') }}
         </button>
       </div>
 
       <!-- 生成中状态 -->
       <div v-else-if="step === 'generating'" class="video-modal__status">
         <van-loading type="spinner" color="#E8A87C" size="40" />
-        <h3>正在生成视频，请等待...</h3>
-        <p>AI 正在努力绘画和制作动画，大约需要 1~3 分钟，请不要关闭此窗口。</p>
+        <h3>{{ t('video_generating_title') }}</h3>
+        <p>{{ t('video_generating_desc') }}</p>
       </div>
 
       <!-- 预览与保存状态 -->
@@ -373,9 +356,9 @@ onBeforeUnmount(() => stopPolling())
           :style="{ aspectRatio: selectedRatio.replace(':', '/') }"
         ></video>
         <div class="preview-actions">
-          <button class="btn btn--lg" :disabled="saving" @click="handleAbandon">放弃</button>
+          <button class="btn btn--lg" :disabled="saving" @click="handleAbandon">{{ t('video_btn_abandon') }}</button>
           <button class="btn btn--primary btn--lg" :disabled="saving" @click="handleSave">
-            {{ saving ? '保存中...' : '保存到回忆' }}
+            {{ saving ? t('video_btn_saving') : t('video_btn_save') }}
           </button>
         </div>
       </div>
