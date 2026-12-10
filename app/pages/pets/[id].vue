@@ -1824,6 +1824,11 @@ useHead(() => {
           </div>
 
           <div v-if="photos && photos.length" class="photo-grid">
+            <div v-if="isOwner" class="photo-item photo-item--upload" @click="handleUploadPhoto">
+              <van-icon name="plus" class="upload-icon" />
+              <span class="upload-text">{{ t('pet_upload_photo') }}</span>
+            </div>
+
             <div
               v-for="photo in photos"
               :key="photo.id"
@@ -3380,6 +3385,28 @@ useHead(() => {
       img {
         transform: none;
       }
+    }
+  }
+
+  &--upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2px dashed @border-strong;
+    background: transparent;
+    color: @ink-3;
+    outline: none;
+
+    .upload-icon { font-size: 28px; }
+    .upload-text { font-size: @fs-xs; font-weight: 500; }
+
+    &:hover {
+      border-color: @accent;
+      color: @accent;
+      background: @accent-soft;
+      transform: none;
     }
   }
 
