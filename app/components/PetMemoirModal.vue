@@ -4,6 +4,7 @@ import { showToast } from 'vant'
 import { useI18n } from '~/composables/useI18n'
 import html2canvas from 'html2canvas'
 import { jsPDF } from 'jspdf'
+import { cropCenter } from '~/utils/oss-crop'
 
 const { t } = useI18n()
 const { $api } = useNuxtApp()
@@ -240,7 +241,8 @@ const displayAvatarSrc = computed(async () => {
     return fallbackAvatarSrc
   }
   try {
-    return await convertUrlToBase64(props.petAvatarUrl)
+    const croppedUrl = cropCenter(props.petAvatarUrl);
+    return await convertUrlToBase64(croppedUrl)
   } catch {
     return fallbackAvatarSrc
   }

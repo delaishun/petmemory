@@ -156,6 +156,7 @@ watch(
         :alt="`${pet.name} - online pet memorial`"
         :width="80"
         :height="80"
+        :crop="80"
       />
     </div>
     

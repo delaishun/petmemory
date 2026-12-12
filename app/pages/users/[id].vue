@@ -520,6 +520,7 @@ useSeoMeta({
                 :alt="pet.name"
                 :width="120"
                 :height="120"
+                :crop="120"
               />
               <span class="pet-item__name">{{ pet.name }}</span>
             </NuxtLink>

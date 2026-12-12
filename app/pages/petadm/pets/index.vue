@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { showToast } from 'vant'
+import { cropCenter } from '~/utils/oss-crop'
 
 interface AdminPetItem {
   id: number
@@ -91,7 +92,7 @@ onMounted(() => {
         <tbody>
           <tr v-for="pet in pets" :key="pet.id">
             <td>
-              <img :src="pet.avatarUrl" class="table-avatar" />
+              <img :src="cropCenter(pet.avatarUrl)" class="table-avatar" />
             </td>
             <td class="font-bold">{{ pet.name }}</td>
             <td>{{ pet.species }}</td>

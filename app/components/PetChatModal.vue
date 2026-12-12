@@ -358,6 +358,7 @@ const title = computed(() =>
             :alt="petName"
             :width="80"
             :height="80"
+            :crop="80"
           />
           <p class="pet-chat__empty-text">
             {{ petName ? t('pet_chat_empty_with_name', { petName }) : t('pet_chat_empty') }}
@@ -380,6 +381,7 @@ const title = computed(() =>
               :alt="petName"
               :width="32"
               :height="32"
+              :crop="32"
             />
 
             <div class="chat-msg__bubble">
@@ -400,6 +402,7 @@ const title = computed(() =>
               :alt="petName"
               :width="32"
               :height="32"
+              :crop="32"
             />
             <div class="chat-msg__bubble chat-msg__bubble--typing">
               <span />

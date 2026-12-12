@@ -4,6 +4,7 @@ import { ref, onMounted } from 'vue'
 import { showToast } from 'vant'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
+import { cropCenter } from '~/utils/oss-crop'
 
 const route = useRoute()
 const router = useRouter()
@@ -67,7 +68,7 @@ onMounted(() => {
     <div v-else-if="pet" class="detail-card">
       <!-- 基础信息 -->
       <div class="pet-info">
-        <img :src="pet.avatarUrl" class="pet-avatar" />
+        <img :src="cropCenter(pet.avatarUrl)" class="pet-avatar" />
         <div class="pet-text">
           <h2>{{ pet.name }} (ID: {{ pet.id }})</h2>
           <p>物种：{{ pet.species }} / {{ pet.breed || '未填' }}</p>

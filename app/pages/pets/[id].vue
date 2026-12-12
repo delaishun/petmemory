@@ -1682,6 +1682,7 @@ useHead(() => {
               :alt="`${pet.name} - in memory of ${pet.species || 'pet'} memorial`"
               :width="140"
               :height="140"
+              :crop="140"
             />
           </div>
 
@@ -2026,6 +2027,7 @@ useHead(() => {
                 :alt="`${pet.name} (AI memorial companion)`"
                 :width="32"
                 :height="32"
+                :crop="32"
               />
               <div class="chat-msg__bubble">
                 <p class="chat-msg__text">{{ msg.content }}</p>

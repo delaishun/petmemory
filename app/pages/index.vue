@@ -791,6 +791,7 @@ useHead(() => {
                 :alt="`${item.pet.name} - online pet memorial`"
                 :width="22"
                 :height="22"
+                :crop="22"
               />
             </span>
           </button>
@@ -836,6 +837,7 @@ useHead(() => {
                 :alt="`${msg.pet.name} - online pet memorial`"
                 :width="48"
                 :height="48"
+                :crop="48"
               />
             </NuxtLink>
 
@@ -1094,6 +1096,7 @@ useHead(() => {
             :alt="currentGift.pet.name"
             :width="56"
             :height="56"
+            :crop="56"
           />
           <span class="gift-record__name">
             {{ currentGift.pet.name }}

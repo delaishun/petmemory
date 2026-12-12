@@ -1,6 +1,7 @@
 ﻿<!-- app/components/VideoPlayerModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
+import { cropCenter } from '~/utils/oss-crop'
 import { parseSlugFromParam, getPetUrl } from "~/utils/petUrl";
 
 interface Props {
@@ -149,7 +150,7 @@ const defaultPetAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
           <button class="btn btn--lg guest-action-btn" @click="goToPetPage">
             <img 
               class="guest-avatar" 
-              :src="petAvatarUrl || defaultPetAvatar" 
+              :src="cropCenter(petAvatarUrl) || defaultPetAvatar" 
               alt="avatar" 
             />
             <span>{{ t('go_to_pet_home', { name: petName || t('go_to_pet_home_default') }) }}</span>

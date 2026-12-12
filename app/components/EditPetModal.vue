@@ -36,7 +36,7 @@ interface PetPublic {
   breed: string
   gender: number
   birthday: string | null
-  leaveDate: string | null  // 👈 新增
+  leaveDate: string | null
   hometown: string
   avatarUrl: string
   bio: string
@@ -410,8 +410,8 @@ async function handleSubmit() {
           </div>
         </div>
 
-        <!-- 隐藏开关 (带封禁状态判断) -->
-        <div class="switch-field">
+        <!-- 隐藏开关 (带封禁状态判断) - 暂时隐藏 -->
+        <div v-if="false" class="switch-field">
           <div class="switch-field__text">
             <div class="switch-field__label">
               {{ isBanned ? '宠物已被封禁' : t('switch_hide_title') }}

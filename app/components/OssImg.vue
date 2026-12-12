@@ -19,6 +19,8 @@ const props = withDefaults(defineProps<{
   height?: number
   /** OSS 缩放模式，默认 lfit（长边缩放，等比） */
   fit?: 'lfit' | 'mfit' | 'fill' | 'pad' | 'fixed'
+  /** 中心裁剪方形：true=200×200，数字=size×size。裁剪在 resize 之前执行 */
+  crop?: number | boolean
   /** 输出质量 1-100，默认 85 */
   quality?: number
   /** 输出格式，默认 webp */
@@ -79,7 +81,13 @@ function buildUrl(baseUrl: string, dpr: number): string {
     ops.push(`quality,q_${props.quality}`)
   }
 
-  // 3. 尺寸
+  // 3. 中心裁剪（必须在 resize 之前执行）
+  if (props.crop) {
+    const size = props.crop === true ? 200 : props.crop
+    ops.push(`crop,center,${size},${size}`)
+  }
+
+  // 4. 尺寸
   if (props.width || props.height) {
     const w = props.width ? `w_${Math.round(props.width * dpr)}` : ''
     const h = props.height ? `h_${Math.round(props.height * dpr)}` : ''

@@ -1,7 +1,7 @@
 ﻿<!-- app/components/AddPetModal.vue -->
 <script setup lang="ts">
 import { showToast } from 'vant'
-import { processAvatar, ImageProcessError } from '~/utils/image-process'
+import { processPhoto, ImageProcessError } from '~/utils/image-process'
 import { uploadToOss, buildFilename } from '~/utils/upload'
 import { useI18n } from '~/composables/useI18n'
 
@@ -189,10 +189,10 @@ async function handleSubmit() {
   errors.global = ''
 
   try {
-    const processed = await processAvatar(avatarFile.value)
+    const processed = await processPhoto(avatarFile.value)
     const filename = buildFilename(processed.ext)
     const { url } = await uploadToOss(processed.blob, filename, {
-      fdir: 'petm_pavatar',
+      fdir: 'pet_photos',
     })
 
     const pet = await $api<PetPublic>('/api/pets', {
