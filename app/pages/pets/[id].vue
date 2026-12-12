@@ -816,6 +816,19 @@ watch(
   }
 );
 
+const videoEditMode = ref(false);
+
+function toggleVideoEditMode() {
+  videoEditMode.value = !videoEditMode.value;
+}
+
+watch(
+  () => petVideos.value?.length ?? 0,
+  (len) => {
+    if (len === 0) videoEditMode.value = false;
+  }
+);
+
 async function handleDeletePhoto(photo: PhotoPublic) {
   if (!pet.value) return;
   try {
@@ -1825,7 +1838,7 @@ useHead(() => {
           </div>
 
           <div v-if="photos && photos.length" class="photo-grid">
-            <div v-if="isOwner" class="photo-item photo-item--upload" @click="handleUploadPhoto">
+            <div v-if="isOwner && editMode" class="photo-item photo-item--upload" @click="handleUploadPhoto">
               <van-icon name="plus" class="upload-icon" />
               <span class="upload-text">{{ t('pet_upload_photo') }}</span>
             </div>
@@ -1886,12 +1899,21 @@ useHead(() => {
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("living_memories") }}</h2>
+              <button
+                v-if="isOwner && petVideos && petVideos.length"
+                type="button"
+                class="pet-album__edit-btn"
+                :class="{ 'is-active': videoEditMode }"
+                :aria-label="videoEditMode ? t('album_exit_edit') : t('album_edit')"
+                @click="toggleVideoEditMode"
+              >
+                <van-icon :name="videoEditMode ? 'cross' : 'edit'" />
+              </button>
             </div>
           </div>
 
           <div class="video-grid">
-            <!-- 生成按钮（仅主人可见） -->
-            <div v-if="isOwner" class="video-create-card" @click="handleCreateVideo">
+            <div v-if="isOwner && (!petVideos || petVideos.length === 0 || videoEditMode)" class="video-create-card" @click="handleCreateVideo">
               <van-icon name="plus" class="create-icon" />
               <span>{{ t('create_memory_video') }}</span>
             </div>
