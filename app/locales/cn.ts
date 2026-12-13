@@ -680,6 +680,10 @@ export default {
 
   pet_chat_free_limit_reached: '您与宠物的 3 次免费互动额度已用完，升级 VIP 即可继续畅聊。',
 
+    // --- 宠物合成背景图 ---
+  bg_generating: '图片生成...',
+  bg_error: '发生错误',
+
     // 支付成功
   payment_success_title: '支付成功',
   payment_success_desc: '感谢您的支持。您的订单已生成，我们将会尽快为您处理。',

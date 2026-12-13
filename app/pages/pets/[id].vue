@@ -13,6 +13,7 @@ import JSZip from "jszip";
 import GenerateVideoModal from "~/components/GenerateVideoModal.vue";
 import VideoCoverCard from "~/components/VideoCoverCard.vue";
 import VideoPlayerModal from "~/components/VideoPlayerModal.vue";
+import { uploadToOss, buildFilename } from "~/utils/upload";
 
 // ============================================================
 // 国际化 & 特效逻辑
@@ -55,6 +56,9 @@ interface PetDetail {
   isGenerating?: boolean;
   likeCount: number;
   favoriteCount?: number;
+  bgpic?: string | null;
+  bgpicTempUrl?: string | null;
+  bgpicTempExpiresAt?: string | null;
 }
 
 interface PetPublic {
@@ -405,6 +409,102 @@ async function checkPendingVideo() {
 }
 
 // ============================================================
+// 👇 合成背景图逻辑（不进入 SSR，onMounted 中触发）
+// ============================================================
+const bgpicLoading = ref(false);
+const bgpicIsError = ref(false);
+const heroBgpic = ref<string>("");
+
+/** 将下载到的图片 Blob 转为 webp Blob */
+async function blobToWebpBlob(blob: Blob, quality = 0.85): Promise<Blob> {
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas context unavailable");
+    ctx.drawImage(bitmap, 0, 0);
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error("toBlob failed"))),
+        "image/webp",
+        quality
+      );
+    });
+  } finally {
+    bitmap.close();
+  }
+}
+
+/** 主流程：检查 → 合成/复用临时URL → 下载 → 转webp → 上传OSS → 通知后端 */
+async function initBgpic() {
+  if (import.meta.server) return;
+  await nextTick();
+  if (!pet.value) return;
+
+  // 1) 已有永久 bgpic，直接显示（由 SSR 返回）
+  if (pet.value.bgpic) {
+    heroBgpic.value = pet.value.bgpic;
+    return;
+  }
+
+  bgpicLoading.value = true;
+  bgpicIsError.value = false;
+
+  try {
+    // 2) 先看看是否有未过期的临时 URL
+    let tempUrl = pet.value.bgpicTempUrl || "";
+    const expiresAt = pet.value.bgpicTempExpiresAt;
+    const hasValidTemp =
+      tempUrl && expiresAt && new Date(expiresAt).getTime() > Date.now();
+
+    if (!hasValidTemp) {
+      // 3) 没有有效临时 URL → 调后端合成
+      const res = await $api<{ tempUrl: string; expiresAt: string }>(
+        `/api/pets/${slug.value}/bgpic`,
+        { method: "POST" }
+      );
+      tempUrl = res.tempUrl;
+      if (!tempUrl) throw new Error("后端未返回临时图片地址");
+    }
+
+    // 4) 下载临时图片
+    const response = await fetch(tempUrl);
+    if (!response.ok) throw new Error(`下载失败: ${response.status}`);
+    const rawBlob = await response.blob();
+
+    // 5) 转 webp
+    const webpBlob = await blobToWebpBlob(rawBlob);
+
+    // 6) 上传到 OSS pet_pbgs 目录
+    const filename = buildFilename("webp");
+    const { url: ossUrl } = await uploadToOss(webpBlob, filename, {
+      fdir: "pet_pbgs",
+    });
+
+    // 7) 通知后端更新 bgpic
+    await $api(`/api/pets/${slug.value}/bgpic`, {
+      method: "PATCH",
+      body: { bgpic: ossUrl },
+    });
+
+    // 8) 本地 pet 对象同步更新
+    if (pet.value) {
+      pet.value.bgpic = ossUrl;
+    }
+    heroBgpic.value = ossUrl;
+    bgpicLoading.value = false;
+  } catch (err) {
+    console.error("合成背景图失败:", err);
+    bgpicLoading.value = false;
+    bgpicIsError.value = true;
+    // 1 秒后关闭错误提示
+    setTimeout(() => (bgpicIsError.value = false), 1000);
+  }
+}
+
+// ============================================================
 // 👇 新增：点赞逻辑
 // ============================================================
 const hasLiked = ref(false);
@@ -420,10 +520,11 @@ onMounted(() => {
     }
   }
 
-  // 👇 等待一下以确保 isOwner 状态已就绪
+  // 👇 等待其他内容加载完成后，再处理合成背景图
   setTimeout(() => {
     checkPendingVideo();
     maybePromptCompleteProfile();
+    initBgpic();
   }, 1000);
 });
 
@@ -1678,11 +1779,13 @@ useHead(() => {
 
       <!-- 宠物主页 -->
       <template v-else>
-        <!-- 头部：绑定动态样式和特效类名 -->
+        <!-- 头部：绑定动态样式和特效类名；合成背景图优先级高于节日背景 -->
         <div
           class="pet-hero"
-          :style="getEffectStyle(isLifetimeVipPet)"
-          :class="{ 'is-vip-panel': isLifetimeVipPet }"
+          :style="heroBgpic
+            ? { backgroundImage: `url(${heroBgpic})` }
+            : getEffectStyle(isLifetimeVipPet)"
+          :class="{ 'is-vip-panel': isLifetimeVipPet || !!heroBgpic }"
         >
           <!-- 头像包裹层 -->
           <div
@@ -2351,6 +2454,26 @@ useHead(() => {
         </template>
       </div>
     </van-popup>
+
+    <!-- 合成背景图 Loading 弹窗 -->
+    <van-overlay
+      :show="bgpicLoading || bgpicIsError"
+      :z-index="2000"
+      teleport="body"
+    >
+      <div class="bgpic-loading-wrap">
+        <van-loading v-if="bgpicLoading" type="spinner" color="#E8A87C" size="40" />
+        <van-icon
+          v-else-if="bgpicIsError"
+          name="cross"
+          size="40"
+          color="#C25A5A"
+        />
+        <span class="bgpic-loading-text">
+          {{ bgpicIsError ? t("bg_error") : t("bg_generating") }}
+        </span>
+      </div>
+    </van-overlay>
 
     <!-- 编辑弹窗 -->
     <EditPetModal
@@ -4538,5 +4661,29 @@ useHead(() => {
   color: #a69b91;
   border-top: 1px dashed #ebe3d8;
   padding-top: 20px;
+}
+
+// ============================================================
+// 合成背景图 Loading 弹窗
+// ============================================================
+.bgpic-loading-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  .bgpic-loading-text {
+    font-size: 15px;
+    color: #5d4737;
+    font-weight: 500;
+  }
 }
 </style>

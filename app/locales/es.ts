@@ -661,6 +661,10 @@ export default {
   contact_faq_3_q: '¿Por qué no puedo dejar un mensaje?',
   contact_faq_3_a: 'Es posible que no hayas iniciado sesión o que tu cuenta esté restringida. Revisa tu estado de inicio de sesión.',
 
+    // --- Fondo de mascota ---
+  bg_generating: 'Generando...',
+  bg_error: 'Error',
+
   payment_success_title: 'Pago exitoso',
   payment_success_desc: 'Gracias por tu apoyo. Tu pedido ha sido creado y será procesado en breve.',
   btn_go_orders: 'Ver mis pedidos',

@@ -678,6 +678,10 @@ export default {
 
   pet_chat_free_limit_reached: "You've used your 3 free interactions with this pet. Upgrade to VIP for unlimited conversations.",
 
+    // --- Pet background generation ---
+  bg_generating: 'Generating...',
+  bg_error: 'Error',
+
     // Payment Success
   payment_success_title: 'Payment Successful',
   payment_success_desc: 'Thank you for your support. Your order has been placed and will be processed shortly.',
