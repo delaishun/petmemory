@@ -442,13 +442,15 @@ async function initBgpic() {
   if (import.meta.server) return;
   await nextTick();
   if (!pet.value) return;
-  if (!me.value?.isAdmin) return;
 
-  // 1) 已有永久 bgpic，直接显示（由 SSR 返回）
+  // 1) 已有永久 bgpic，直接显示（任何人都能看）
   if (pet.value.bgpic) {
     heroBgpic.value = pet.value.bgpic;
     return;
   }
+
+  // 2) 没有永久 bgpic → 只有管理员才能触发合成流程
+  if (!me.value?.isAdmin) return;
 
   bgpicLoading.value = true;
   bgpicIsError.value = false;
