@@ -625,7 +625,7 @@ function spawnNextGiftParticle() {
   giftParticles.value.push(particle);
   setTimeout(() => {
     giftParticles.value = giftParticles.value.filter(p => p.id !== particle.id);
-  }, 2500);
+  }, 4000);
   currentGiftIdx++;
 }
 
@@ -2919,7 +2919,7 @@ useHead(() => {
   pointer-events: none;
   object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
-  animation: gift-float-inout 2.5s ease-in-out forwards;
+  animation: gift-float-inout 4s ease-in-out forwards;
 }
 
 @keyframes gift-float-inout {
