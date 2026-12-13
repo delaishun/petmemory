@@ -3053,9 +3053,9 @@ useHead(() => {
       }
 
       @supports (-webkit-touch-callout: none) {
-        background: rgba(255, 255, 255, 0.18);
-        backdrop-filter: saturate(180%) blur(22px);
-        -webkit-backdrop-filter: saturate(180%) blur(22px);
+        background: rgba(255, 255, 255, 0.10);
+        backdrop-filter: saturate(180%) blur(16px);
+        -webkit-backdrop-filter: saturate(180%) blur(16px);
         box-shadow: none;
       }
 
