@@ -2863,7 +2863,7 @@ useHead(() => {
   box-shadow: @shadow-2;
   color: @ink-2;
   cursor: pointer;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(16px);
   transition: all @dur-base ease;
 
   &:hover {
@@ -2998,17 +2998,39 @@ useHead(() => {
       border-radius: @radius-lg;
     }
 
+    // 给背景图加一层轻微渐变遮罩，压暗上下，提升文字对比度
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.12) 0%,
+        rgba(0, 0, 0, 0.03) 25%,
+        rgba(0, 0, 0, 0.03) 75%,
+        rgba(0, 0, 0, 0.18) 100%
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    // 头像和内容卡片要浮在遮罩之上
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .pet-hero__content {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       padding: @sp-4 @sp-5;
       border-radius: @radius-lg;
       margin-top: @sp-3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: @shadow-1;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
       width: 90%;
       max-width: 500px;
     }
@@ -3248,7 +3270,7 @@ useHead(() => {
   border: 1px solid @border;
   border-radius: @radius-pill;
   cursor: pointer;
-  box-shadow: @shadow-1;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   transition: all @dur-fast ease;
   user-select: none;
 
@@ -3321,7 +3343,7 @@ useHead(() => {
   border: 1px solid @border;
   border-radius: @radius-pill;
   cursor: pointer;
-  box-shadow: @shadow-1;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   transition: all @dur-fast ease;
   user-select: none;
 
@@ -3503,7 +3525,7 @@ useHead(() => {
   background: @surface-2;
   border-radius: @radius;
   cursor: pointer;
-  box-shadow: @shadow-1;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   transition: box-shadow @dur-base ease, transform @dur-base ease,
     outline-color @dur-fast ease;
   outline: 2px solid transparent;
@@ -3733,7 +3755,7 @@ useHead(() => {
 
   &:hover {
     border-color: @accent;
-    box-shadow: @shadow-1;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
     transform: translateY(-2px);
   }
 
@@ -4052,7 +4074,7 @@ useHead(() => {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    box-shadow: @shadow-1;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
     transition: all 0.3s ease;
     flex-shrink: 0;
 
@@ -4097,7 +4119,7 @@ useHead(() => {
     color: @ink-2;
     text-align: left;
     line-height: 1.4;
-    box-shadow: @shadow-1;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
 
     &__btn {
       flex-shrink: 0;
@@ -4125,7 +4147,7 @@ useHead(() => {
     background: @surface;
     border: 1px solid @border;
     border-radius: @radius;
-    box-shadow: @shadow-1;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
   }
 }
 
@@ -4169,7 +4191,7 @@ useHead(() => {
     position: relative;
     max-width: 78%;
     padding: 8px 12px 4px;
-    box-shadow: @shadow-1;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
     word-break: break-word;
   }
 
@@ -4429,7 +4451,7 @@ useHead(() => {
 
     &:hover {
       border-color: @accent;
-      box-shadow: @shadow-1;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
       transform: translateY(-2px);
     }
 
