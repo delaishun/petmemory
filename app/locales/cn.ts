@@ -683,6 +683,7 @@ export default {
     // --- 宠物合成背景图 ---
   bg_generating: '图片生成...',
   bg_error: '发生错误',
+  rainbow_bg_btn: '生成彩虹图',
 
     // 支付成功
   payment_success_title: '支付成功',

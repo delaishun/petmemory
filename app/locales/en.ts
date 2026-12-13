@@ -681,6 +681,7 @@ export default {
     // --- Pet background generation ---
   bg_generating: 'Generating...',
   bg_error: 'Error',
+  rainbow_bg_btn: 'Rainbow Background',
 
     // Payment Success
   payment_success_title: 'Payment Successful',

@@ -664,6 +664,7 @@ export default {
     // --- Fondo de mascota ---
   bg_generating: 'Generando...',
   bg_error: 'Error',
+  rainbow_bg_btn: 'Fondo Arcoíris',
 
   payment_success_title: 'Pago exitoso',
   payment_success_desc: 'Gracias por tu apoyo. Tu pedido ha sido creado y será procesado en breve.',

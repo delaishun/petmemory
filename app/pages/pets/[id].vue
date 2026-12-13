@@ -437,20 +437,21 @@ async function blobToWebpBlob(blob: Blob, quality = 0.85): Promise<Blob> {
   }
 }
 
-/** 主流程：检查 → 合成/复用临时URL → 下载 → 转webp → 上传OSS → 通知后端 */
+const canGenerateBgpic = computed(() => {
+  if (!pet.value) return false;
+  if (pet.value.bgpic) return false;
+  return isOwner.value || !!me.value?.isAdmin;
+});
+
 async function initBgpic() {
   if (import.meta.server) return;
   await nextTick();
   if (!pet.value) return;
 
-  // 1) 已有永久 bgpic，直接显示（任何人都能看）
   if (pet.value.bgpic) {
     heroBgpic.value = pet.value.bgpic;
     return;
   }
-
-  // 2) 没有永久 bgpic → 只有管理员才能触发合成流程
-  if (!me.value?.isAdmin) return;
 
   bgpicLoading.value = true;
   bgpicIsError.value = false;
@@ -523,13 +524,11 @@ onMounted(() => {
     }
   }
 
-  // 👇 等页面所有资源加载完毕（window.onload）后，再延迟 0.3 秒处理合成背景图
   if (import.meta.client) {
     const runAfterLoad = () => {
       setTimeout(() => {
         checkPendingVideo();
         maybePromptCompleteProfile();
-        initBgpic();
       }, 300);
     };
     if (document.readyState === "complete") {
@@ -762,32 +761,17 @@ watch(
 );
 
 // ============================================================
-// 轮询 & 生成弹窗控制
+// 心情表情字符映射
 // ============================================================
-const expressionModalVisible = ref(false);
-let pollTimer: any = null;
-
-watch(
-  () => pet.value?.isGenerating,
-  (val) => {
-    if (val) {
-      expressionModalVisible.value = true;
-      if (!pollTimer) {
-        pollTimer = setInterval(async () => {
-          await refreshPet();
-          if (!pet.value?.isGenerating) {
-            clearInterval(pollTimer);
-            pollTimer = null;
-          }
-        }, 4000);
-      }
-    }
-  },
-  { immediate: true }
-);
+const moodEmoji = computed(() => {
+  if (!pet.value) return "🙂";
+  const score = pet.value.moodScore;
+  if (score >= 100) return "😁";
+  if (score > 0) return "😊";
+  return "🙂";
+});
 
 onBeforeUnmount(() => {
-  if (pollTimer) clearInterval(pollTimer);
   removeGlobalEvents();
   if (audio.value) {
     audio.value.pause();
@@ -2090,17 +2074,17 @@ useHead(() => {
             </button>
           </div>
 
-          <div class="pet-expression" v-if="pet.currentExpressionUrl || pet.isGenerating">
+          <div class="pet-expression">
             <div class="pet-expression__top">
               <div class="pet-expression__circle">
                 <OssImg
-                  v-if="pet.currentExpressionUrl"
-                  :src="pet.currentExpressionUrl"
-                  alt="Pet Expression"
+                  :src="pet.avatarUrl || defaultPetAvatar"
+                  :alt="`${pet.name} avatar`"
                   :width="120"
                   :height="120"
+                  :crop="120"
                 />
-                <van-loading v-else type="spinner" color="#E8A87C" size="24" />
+                <span class="pet-expression__emoji">{{ moodEmoji }}</span>
               </div>
 
               <div class="pet-expression__right">
@@ -2264,6 +2248,15 @@ useHead(() => {
         <!-- 操作区 -->
         <div class="pet-actions">
           <div class="pet-actions__row">
+            <button
+              v-if="canGenerateBgpic"
+              type="button"
+              class="btn btn--lg"
+              :disabled="bgpicLoading"
+              @click="initBgpic"
+            >
+              🌈 {{ t("rainbow_bg_btn") }}
+            </button>
             <button v-if="isOwner" type="button" class="btn btn--lg" @click="handleEdit">
               {{ t("pet_edit_info") }}
             </button>
@@ -2419,42 +2412,6 @@ useHead(() => {
         </div>
       </div>
     </div>
-
-    <!-- 表情生成弹窗 -->
-    <van-popup
-      v-model:show="expressionModalVisible"
-      round
-      :style="{ width: 'min(300px, 85%)' }"
-      teleport="body"
-      :close-on-click-overlay="!!pet?.currentExpressionUrl"
-    >
-      <div class="expression-modal">
-        <template v-if="!pet?.currentExpressionUrl">
-          <h3 class="expression-modal__title">{{ t("pet_expression_generating") }}</h3>
-          <p class="expression-modal__subtitle">{{ t("pet_expression_please_wait") }}</p>
-          <div class="expression-modal__circle">
-            <span>loading...</span>
-          </div>
-        </template>
-        <template v-else>
-          <h3 class="expression-modal__title">{{ t("pet_expression_done") }}</h3>
-          <div class="expression-modal__circle expression-modal__circle--has-img">
-            <OssImg
-              :src="pet.currentExpressionUrl"
-              alt="expression"
-              :width="140"
-              :height="140"
-            />
-          </div>
-          <button
-            class="btn btn--primary expression-modal__close"
-            @click="expressionModalVisible = false"
-          >
-            {{ t("btn_close") }}
-          </button>
-        </template>
-      </div>
-    </van-popup>
 
     <!-- 合成背景图 Loading 弹窗 -->
     <van-overlay
