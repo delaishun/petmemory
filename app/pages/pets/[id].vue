@@ -413,7 +413,7 @@ async function checkPendingVideo() {
 // ============================================================
 const bgpicLoading = ref(false);
 const bgpicIsError = ref(false);
-const heroBgpic = ref<string>("");
+const heroBgpic = computed(() => pet.value?.bgpic || "");
 
 /** 将下载到的图片 Blob 转为 webp Blob */
 async function blobToWebpBlob(blob: Blob, quality = 0.85): Promise<Blob> {
@@ -447,11 +447,7 @@ async function initBgpic() {
   if (import.meta.server) return;
   await nextTick();
   if (!pet.value) return;
-
-  if (pet.value.bgpic) {
-    heroBgpic.value = pet.value.bgpic;
-    return;
-  }
+  if (pet.value.bgpic) return;
 
   bgpicLoading.value = true;
   bgpicIsError.value = false;
@@ -493,11 +489,10 @@ async function initBgpic() {
       body: { bgpicUrl: ossUrl },
     });
 
-    // 8) 本地 pet 对象同步更新
+    // 8) 本地 pet 对象同步更新(heroBgpic 是 computed,自动跟随)
     if (pet.value) {
       pet.value.bgpic = ossUrl;
     }
-    heroBgpic.value = ossUrl;
     bgpicLoading.value = false;
   } catch (err) {
     console.error("合成背景图失败:", err);
