@@ -1816,40 +1816,27 @@ useHead(() => {
             />
           </div>
 
-          <!-- 内容包裹层 -->
+          <!-- 名字 + 副标题（无背景，直接浮在背景图上） -->
+          <h1 class="pet-hero__name">
+            <span class="pet-hero__name-row">
+              {{ pet.name }}
+              <span
+                v-if="pet.status === 2"
+                class="pet-hero__hidden-tag pet-hero__hidden-tag--banned"
+              >
+                {{ t("pet_banned") }}
+              </span>
+              <span v-else-if="pet.status === 0" class="pet-hero__hidden-tag">
+                {{ t("pet_hidden") }}
+              </span>
+            </span>
+            <span class="pet-hero__subtitle">
+              In Memory of {{ pet.name }} — {{ pet.species || "Pet" }} Memorial & Tribute
+            </span>
+          </h1>
+
+          <!-- 内容面板（不含名字、不含心情） -->
           <div class="pet-hero__content">
-            <h1 class="pet-hero__name">
-              <span class="pet-hero__name-row">
-                {{ pet.name }}
-                <span
-                  v-if="pet.status === 2"
-                  class="pet-hero__hidden-tag pet-hero__hidden-tag--banned"
-                >
-                  {{ t("pet_banned") }}
-                </span>
-                <span v-else-if="pet.status === 0" class="pet-hero__hidden-tag">
-                  {{ t("pet_hidden") }}
-                </span>
-              </span>
-              <span class="pet-hero__subtitle">
-                In Memory of {{ pet.name }} — {{ pet.species || "Pet" }} Memorial & Tribute
-              </span>
-            </h1>
-
-            <!-- 心情值展示 -->
-            <div class="pet-mood">
-              <div class="pet-mood__label">
-                {{ moodStatusText }}
-                <span class="pet-mood__score">{{ pet.moodScore }} / 300</span>
-              </div>
-              <div class="pet-mood__bar">
-                <div
-                  class="pet-mood__fill"
-                  :style="{ width: `${(pet.moodScore / 300) * 100}%` }"
-                />
-              </div>
-            </div>
-
             <p v-if="introParts.length" class="pet-hero__intro">
               {{ pet.name
               }}<span v-for="(part, i) in introParts" :key="i"
@@ -3133,7 +3120,10 @@ useHead(() => {
     flex-direction: column;
     align-items: center;
     gap: @sp-1;
-    margin: @sp-4 0 0;
+    margin: @sp-3 0 @sp-2;
+    text-shadow:
+      0 1px 2px rgba(255, 255, 255, 0.8),
+      0 2px 8px rgba(0, 0, 0, 0.15);
   }
 
   &__name-row {
