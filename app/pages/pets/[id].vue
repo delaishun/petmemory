@@ -442,6 +442,7 @@ async function initBgpic() {
   if (import.meta.server) return;
   await nextTick();
   if (!pet.value) return;
+  if (!me.value?.isAdmin) return;
 
   // 1) 已有永久 bgpic，直接显示（由 SSR 返回）
   if (pet.value.bgpic) {
@@ -1782,11 +1783,8 @@ useHead(() => {
         <!-- 头部：绑定动态样式和特效类名；合成背景图优先级高于节日背景 -->
         <div
           class="pet-hero"
-          :style="heroBgpic
-            ? { backgroundImage: `url(${heroBgpic})` }
-            : getEffectStyle(isLifetimeVipPet)"
-          :class="{ 'is-vip-panel': isLifetimeVipPet || !!heroBgpic }"
-        >
+          :style="heroBgpic ? { backgroundImage: `url(${heroBgpic})` } : {}"
+          :class="{ 'is-vip-panel': !!heroBgpic }"
           <!-- 头像包裹层 -->
           <div
             class="pet-hero__avatar-wrap avatar-effect"
@@ -2863,7 +2861,7 @@ useHead(() => {
   box-shadow: @shadow-2;
   color: @ink-2;
   cursor: pointer;
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
   transition: all @dur-base ease;
 
   &:hover {
@@ -3021,18 +3019,22 @@ useHead(() => {
     }
 
     .pet-hero__content {
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       padding: @sp-4 @sp-5;
       border-radius: @radius-lg;
       margin-top: @sp-3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
       width: 90%;
       max-width: 500px;
+
+      * {
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      }
     }
   }
 
@@ -3270,7 +3272,7 @@ useHead(() => {
   border: 1px solid @border;
   border-radius: @radius-pill;
   cursor: pointer;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
   transition: all @dur-fast ease;
   user-select: none;
 
@@ -3343,7 +3345,7 @@ useHead(() => {
   border: 1px solid @border;
   border-radius: @radius-pill;
   cursor: pointer;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
   transition: all @dur-fast ease;
   user-select: none;
 
@@ -3525,7 +3527,7 @@ useHead(() => {
   background: @surface-2;
   border-radius: @radius;
   cursor: pointer;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
   transition: box-shadow @dur-base ease, transform @dur-base ease,
     outline-color @dur-fast ease;
   outline: 2px solid transparent;
@@ -3755,7 +3757,7 @@ useHead(() => {
 
   &:hover {
     border-color: @accent;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
   }
 
@@ -4074,7 +4076,7 @@ useHead(() => {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
     transition: all 0.3s ease;
     flex-shrink: 0;
 
@@ -4119,7 +4121,7 @@ useHead(() => {
     color: @ink-2;
     text-align: left;
     line-height: 1.4;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
 
     &__btn {
       flex-shrink: 0;
@@ -4147,7 +4149,7 @@ useHead(() => {
     background: @surface;
     border: 1px solid @border;
     border-radius: @radius;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -4191,7 +4193,7 @@ useHead(() => {
     position: relative;
     max-width: 78%;
     padding: 8px 12px 4px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
     word-break: break-word;
   }
 
@@ -4451,7 +4453,7 @@ useHead(() => {
 
     &:hover {
       border-color: @accent;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.15);
       transform: translateY(-2px);
     }
 
