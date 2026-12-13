@@ -204,6 +204,7 @@ export default defineNuxtConfig({
       // dodo  paddle
       paymentProvider: 'dodo',
       register_code: '0',
+      GIFT_ANIM_SPEED: 1, // GIFT_ANIM_SPEED=2 → 所有间隔 ÷ 2（更快）  GIFT_ANIM_SPEED=0.5 → 所有间隔 × 2（更慢）
     },
   },
 })

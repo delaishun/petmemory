@@ -571,74 +571,78 @@ async function handleFavorite() {
 }
 
 // ============================================================
-// 👇 新增：生日 / 忌日 节日特效（全屏覆盖，仅客户端生效）
+// 礼物循环飘屏动画（任何宠物有未过期礼物都生效，仅客户端）
 // ============================================================
-type FestivalParticle = {
+type GiftParticle = {
   id: number;
-  emoji: string;
-  left: number; // 百分比
-  top: number; // 百分比
-  size: number; // px
-  delay: number; // 秒
-  duration: number; // 秒
+  giftIndex: number;
+  left: number;
+  top: number;
+  size: number;
 };
 
-const festivalType = ref<"birthday" | "memorial" | null>(null);
-const festivalParticles = ref<FestivalParticle[]>([]);
+const config = useRuntimeConfig();
+const giftAnimSpeed = Number(config.public.GIFT_ANIM_SPEED ?? 1);
 
-function buildFestivalParticles(emoji: string, count: number): FestivalParticle[] {
-  const list: FestivalParticle[] = [];
-  for (let i = 0; i < count; i++) {
-    list.push({
-      id: i,
-      emoji,
-      left: 5 + Math.random() * 90,
-      top: 8 + Math.random() * 80,
-      size: 28 + Math.random() * 32,
-      delay: Math.random() * 4,
-      duration: 3 + Math.random() * 2.5,
-    });
-  }
-  return list;
-}
+const giftParticles = ref<GiftParticle[]>([]);
+let giftAnimTimer: ReturnType<typeof setInterval> | null = null;
+let giftParticleId = 0;
+let currentGiftIdx = 0;
 
-function matchMonthDay(dateStr: string | null | undefined): boolean {
-  if (!dateStr) return false;
-  const parts = dateStr.split("-");
-  if (parts.length < 3) return false;
-  const now = new Date();
-  return Number(parts[1]) === now.getMonth() + 1 && Number(parts[2]) === now.getDate();
-}
-
-function initFestivalEffect() {
-  if (import.meta.server) return;
-  if (!pet.value || !isLifetimeVipPet.value) {
-    festivalType.value = null;
-    festivalParticles.value = [];
-    return;
+const activeGifts = computed(() => {
+  const records = giftRecords.value ?? [];
+  const seen = new Set<number>();
+  const result: { giftId: number; name: string; imageUrl: string }[] = [];
+  for (const r of records) {
+    if (r.expireSeconds && r.createdAt) {
+      const sentTime = new Date(r.createdAt).getTime();
+      const elapsed = (Date.now() - sentTime) / 1000;
+      if (elapsed >= r.expireSeconds) continue;
+    }
+    if (!seen.has(r.giftId)) {
+      seen.add(r.giftId);
+      result.push({ giftId: r.giftId, name: r.giftName, imageUrl: r.giftImageUrl });
+    }
   }
-  if (matchMonthDay(pet.value.birthday)) {
-    festivalType.value = "birthday";
-    festivalParticles.value = buildFestivalParticles("🎂", 14);
-    return;
-  }
-  if (matchMonthDay(pet.value.leaveDate)) {
-    festivalType.value = "memorial";
-    festivalParticles.value = buildFestivalParticles("🌸", 16);
-    return;
-  }
-  festivalType.value = null;
-  festivalParticles.value = [];
-}
-
-onMounted(() => {
-  initFestivalEffect();
+  return result;
 });
 
-watch(
-  () => [pet.value?.birthday, pet.value?.leaveDate, isLifetimeVipPet.value] as const,
-  () => initFestivalEffect()
-);
+function stopGiftAnim() {
+  if (giftAnimTimer) { clearInterval(giftAnimTimer); giftAnimTimer = null; }
+  giftParticles.value = [];
+}
+
+function spawnNextGiftParticle() {
+  const gifts = activeGifts.value;
+  if (!gifts || gifts.length === 0) return;
+  const particle: GiftParticle = {
+    id: giftParticleId++,
+    giftIndex: currentGiftIdx % gifts.length,
+    left: 5 + Math.random() * 85,
+    top: 10 + Math.random() * 75,
+    size: 48 + Math.random() * 24,
+  };
+  giftParticles.value.push(particle);
+  setTimeout(() => {
+    giftParticles.value = giftParticles.value.filter(p => p.id !== particle.id);
+  }, 2500);
+  currentGiftIdx++;
+}
+
+function startGiftAnim() {
+  if (import.meta.server) return;
+  stopGiftAnim();
+  const gifts = activeGifts.value;
+  if (!gifts || gifts.length === 0) return;
+  const baseInterval = gifts.length >= 3 ? 1000 : gifts.length === 2 ? 1500 : 3000;
+  const interval = Math.max(400, baseInterval / giftAnimSpeed);
+  spawnNextGiftParticle();
+  giftAnimTimer = setInterval(spawnNextGiftParticle, interval);
+}
+
+onMounted(() => { startGiftAnim(); });
+watch(() => activeGifts.value.length, () => startGiftAnim());
+onBeforeUnmount(() => { stopGiftAnim(); });
 
 // ============================================================
 // 背景音乐逻辑 (全交互触发)
@@ -1733,25 +1737,26 @@ useHead(() => {
 
 <template>
   <div class="page">
-    <!-- 生日 / 忌日 节日特效（全屏覆盖层） -->
+    <!-- 礼物循环飘屏动画 -->
     <div
-      v-if="festivalType && festivalParticles.length"
-      class="festival-layer"
+      v-if="giftParticles.length && activeGifts.length"
+      class="gift-float-layer"
       aria-hidden="true"
     >
-      <span
-        v-for="p in festivalParticles"
+      <img
+        v-for="p in giftParticles"
         :key="p.id"
-        class="festival-particle"
+        class="gift-float-item"
+        :src="activeGifts[p.giftIndex]?.imageUrl"
+        :alt="activeGifts[p.giftIndex]?.name"
         :style="{
           left: p.left + '%',
           top: p.top + '%',
-          fontSize: p.size + 'px',
-          animationDelay: p.delay + 's',
-          animationDuration: p.duration + 's',
+          width: p.size + 'px',
+          height: p.size + 'px',
         }"
-        >{{ p.emoji }}</span
-      >
+        draggable="false"
+      />
     </div>
 
     <!-- 悬浮音乐开关 -->
@@ -2898,9 +2903,9 @@ useHead(() => {
 }
 
 // ============================================================
-// 生日 / 忌日 节日特效（全屏覆盖层）
+// 礼物循环飘屏动画
 // ============================================================
-.festival-layer {
+.gift-float-layer {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -2908,35 +2913,35 @@ useHead(() => {
   overflow: hidden;
 }
 
-.festival-particle {
+.gift-float-item {
   position: absolute;
-  line-height: 1;
   user-select: none;
-  opacity: 0;
-  transform: scale(0.3);
-  will-change: transform, opacity;
-  animation-name: festival-pop;
-  animation-timing-function: ease-out;
-  animation-iteration-count: infinite;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.12));
+  pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
+  animation: gift-float-inout 2.5s ease-in-out forwards;
 }
 
-@keyframes festival-pop {
+@keyframes gift-float-inout {
   0% {
-    transform: scale(0.3) rotate(-8deg);
     opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
   }
   20% {
-    transform: scale(1) rotate(0deg);
     opacity: 1;
+    transform: scale(1.1) rotate(5deg);
   }
-  60% {
-    transform: scale(1.4) rotate(8deg);
+  50% {
     opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.05) rotate(-3deg);
   }
   100% {
-    transform: scale(2) rotate(0deg);
     opacity: 0;
+    transform: scale(0.8) rotate(0deg);
   }
 }
 
