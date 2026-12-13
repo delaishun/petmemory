@@ -569,7 +569,7 @@ async function handleFavorite() {
 
   isFavoriting.value = true;
   try {
-    const res = await $api<{ favorited: boolean; favoriteCount: number }>(`/api/pets/${slug.value}/favorite`, { method: "GET" });
+    const res = await $api<{ favorited: boolean; favoriteCount: number }>(`/api/pets/${slug.value}/favorite`, { method: "POST" });
     pet.value.favoriteCount = res.favoriteCount;
     showToast(res.favorited ? t("pet_favorited_success") : t("pet_unfavorited_success"));
   } catch (err: any) {
