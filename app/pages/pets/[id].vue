@@ -462,8 +462,8 @@ async function initBgpic() {
     if (!hasValidTemp) {
       // 3) 没有有效临时 URL → 调后端合成
       const res = await $api<{ tempUrl: string; expiresAt: string }>(
-        `/api/pets/${slug.value}/bgpic`,
-        { method: "POST" }
+        `/api/pets/${slug.value}/bgpic/check`,
+        { method: "GET" }
       );
       tempUrl = res.tempUrl;
       if (!tempUrl) throw new Error("后端未返回临时图片地址");
@@ -485,8 +485,8 @@ async function initBgpic() {
 
     // 7) 通知后端更新 bgpic
     await $api(`/api/pets/${slug.value}/bgpic`, {
-      method: "PATCH",
-      body: { bgpic: ossUrl },
+      method: "POST",
+      body: { bgpicUrl: ossUrl },
     });
 
     // 8) 本地 pet 对象同步更新
@@ -557,7 +557,7 @@ async function handleFavorite() {
 
   isFavoriting.value = true;
   try {
-    const res = await $api<{ favorited: boolean; favoriteCount: number }>(`/api/pets/${slug.value}/favorite`, { method: "POST" });
+    const res = await $api<{ favorited: boolean; favoriteCount: number }>(`/api/pets/${slug.value}/favorite`, { method: "GET" });
     pet.value.favoriteCount = res.favoriteCount;
     showToast(res.favorited ? t("pet_favorited_success") : t("pet_unfavorited_success"));
   } catch (err: any) {
@@ -797,7 +797,7 @@ async function toggleChatVisibility() {
   if (!pet.value) return;
   try {
     await $api(`/api/pets/${pet.value.slug}/chat/visibility`, {
-      method: "PATCH",
+      method: "POST",
       body: { isPublic: !isChatPublic.value },
     });
     isChatPublic.value = !isChatPublic.value;
