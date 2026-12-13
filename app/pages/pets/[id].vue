@@ -2079,8 +2079,8 @@ useHead(() => {
                   :height="120"
                   :crop="120"
                 />
-                <span class="pet-expression__emoji">{{ moodEmoji }}</span>
               </div>
+              <span class="pet-expression__emoji">{{ moodEmoji }}</span>
 
               <div class="pet-expression__right">
                 <div class="pet-expression__hint">
@@ -4061,6 +4061,14 @@ useHead(() => {
       border-color: @accent;
       transform: scale(1.02);
     }
+  }
+
+  &__emoji {
+    font-size: 40px;
+    line-height: 1;
+    flex-shrink: 0;
+    align-self: center;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
   }
 
   &__right {
