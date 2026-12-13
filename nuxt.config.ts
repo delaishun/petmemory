@@ -3,6 +3,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  // 禁用页面过渡动画：移动端 backdrop-filter 创建的 GPU 合成层
+  // 在软导航过渡期间容易出现不释放的情况，导致旧页面视觉残留。
+  pageTransition: false,
+
   modules: ['@vant/nuxt', '@nuxtjs/sitemap','@vercel/analytics'],
   css: [
     'vant/lib/index.css',

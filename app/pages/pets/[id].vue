@@ -3048,6 +3048,10 @@ useHead(() => {
       width: 90%;
       max-width: 500px;
 
+      @media (max-width: @bp-sm) {
+        background: rgba(255, 255, 255, 0.38);
+      }
+
       * {
         text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
       }
