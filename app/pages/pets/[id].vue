@@ -523,12 +523,21 @@ onMounted(() => {
     }
   }
 
-  // 👇 等待其他内容加载完成后，再处理合成背景图
-  setTimeout(() => {
-    checkPendingVideo();
-    maybePromptCompleteProfile();
-    initBgpic();
-  }, 1000);
+  // 👇 等页面所有资源加载完毕（window.onload）后，再延迟 0.3 秒处理合成背景图
+  if (import.meta.client) {
+    const runAfterLoad = () => {
+      setTimeout(() => {
+        checkPendingVideo();
+        maybePromptCompleteProfile();
+        initBgpic();
+      }, 300);
+    };
+    if (document.readyState === "complete") {
+      runAfterLoad();
+    } else {
+      window.addEventListener("load", runAfterLoad, { once: true });
+    }
+  }
 });
 
 async function handleLike() {
