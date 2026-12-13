@@ -3035,7 +3035,7 @@ useHead(() => {
     }
 
     .pet-hero__content {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       padding: @sp-4 @sp-5;
