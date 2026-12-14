@@ -489,10 +489,12 @@ async function initBgpic() {
       body: { bgpicUrl: ossUrl },
     });
 
-    // 8) 本地 pet 对象同步更新(heroBgpic 是 computed,自动跟随)
+    // 8) 先手动更新让 UI 立即响应（按钮消失、背景生效）
     if (pet.value) {
       pet.value.bgpic = ossUrl;
     }
+    // 9) 再从服务器拉取完整最新数据，确保所有字段同步
+    await refreshPet();
     bgpicLoading.value = false;
   } catch (err) {
     console.error("合成背景图失败:", err);
