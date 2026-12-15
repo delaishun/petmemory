@@ -1,4 +1,4 @@
-ï»¿<!-- app/pages/index.vue -->
+<!-- app/pages/index.vue -->
 <script setup lang="ts">
 import { showToast } from "vant";
 import { useI18n } from "~/composables/useI18n";
@@ -9,7 +9,7 @@ import VideoPlayerModal from "~/components/VideoPlayerModal.vue";
 import AddPetModal from "~/components/AddPetModal.vue";
 
 // ============================================================
-// ç±»å‹
+// ÀàĞÍ
 // ============================================================
 
 interface HomePet {
@@ -27,8 +27,8 @@ interface HomePet {
     nickname: string;
     avatarUrl: string | null;
     isVip?: boolean;
-    isLifetimeVip?: boolean; // ğŸ‘ˆ å¿…é¡»è¡¥ä¸Š
-    vipExpiresAt?: string | null; // ğŸ‘ˆ å¿…é¡»è¡¥ä¸Š
+    isLifetimeVip?: boolean; // ?? ±ØĞë²¹ÉÏ
+    vipExpiresAt?: string | null; // ?? ±ØĞë²¹ÉÏ
   };
 }
 
@@ -84,7 +84,7 @@ interface HomeArticle {
   createdAt: string;
 }
 
-// ğŸ‘‡ æ–°å¢ï¼šè§†é¢‘ç±»å‹å®šä¹‰
+// ?? ĞÂÔö£ºÊÓÆµÀàĞÍ¶¨Òå
 interface HomeVideo {
   id: number;
   videoUrl: string;
@@ -102,12 +102,12 @@ interface HomeVideo {
 }
 
 // ============================================================
-// å›½é™…åŒ–
+// ¹ú¼Ê»¯
 // ============================================================
 const { t, locale } = useI18n();
 
 // ============================================================
-// æ•°æ®ï¼ˆè¯·æ±‚å¹¶è¡Œï¼‰
+// Êı¾İ£¨ÇëÇó²¢ĞĞ£©
 // ============================================================
 
 const { $api } = useNuxtApp();
@@ -142,7 +142,7 @@ const { data: recentVideos, pending: videosPending } = await useAsyncData<HomeVi
 );
 
 // ============================================================
-// ğŸ‘‡ æ–°å¢ï¼šé¦–é¡µæƒç›Šå¯¹æ¯”æ•°æ®
+// ?? ĞÂÔö£ºÊ×Ò³È¨Òæ¶Ô±ÈÊı¾İ
 // ============================================================
 const homeTiers = computed(() => [
   {
@@ -158,7 +158,7 @@ const homeTiers = computed(() => [
   },
   {
     id: "lifetime",
-    icon: "ğŸ’",
+    icon: "??",
     title: t("tier_lifetime_title"),
     price: "$8.9",
     features: [
@@ -171,7 +171,7 @@ const homeTiers = computed(() => [
   },
   {
     id: "subscription",
-    icon: "ğŸŒˆ",
+    icon: "??",
     title: t("tier_subscription_title"),
     price: "$5.9 / yr",
     features: [
@@ -185,7 +185,7 @@ const homeTiers = computed(() => [
 ]);
 
 // ============================================================
-// å…œåº•å›¾ï¼ˆå® ç‰©/ç”¨æˆ·/æ–‡ç« ï¼‰
+// ¶µµ×Í¼£¨³èÎï/ÓÃ»§/ÎÄÕÂ£©
 // ============================================================
 
 const defaultPetAvatar =
@@ -219,7 +219,7 @@ const defaultArticleCover =
   );
 
 // ============================================================
-// ç¤¼ç‰©å¼¹çª—
+// ÀñÎïµ¯´°
 // ============================================================
 
 const giftModalVisible = ref(false);
@@ -231,7 +231,7 @@ function handleGiftClick(gift: HomeGift) {
 }
 
 // ============================================================
-// å®šåˆ¶æ‰‹ç»˜ & ç™»å½•æ§åˆ¶
+// ¶¨ÖÆÊÖ»æ & µÇÂ¼¿ØÖÆ
 // ============================================================
 const me = useState<AuthUser | null>("auth:user", () => null);
 const loginModalVisible = ref(false);
@@ -239,7 +239,7 @@ const customOrderModalVisible = ref(false);
 
 function handleCustomOrder() {
   if (!me.value) {
-    showToast(t("msg_please_login") || "è¯·å…ˆç™»å½•");
+    showToast(t("msg_please_login") || "ÇëÏÈµÇÂ¼");
     loginModalVisible.value = true;
     return;
   }
@@ -247,7 +247,7 @@ function handleCustomOrder() {
 }
 
 // ============================================================
-// å® ç‰©å…¥ä½ CTA
+// ³èÎïÈë×¡ CTA
 // ============================================================
 
 const showAddPetBtn = computed(() => {
@@ -284,8 +284,8 @@ async function onPetCreated(pet: PetPublic) {
   await navigateTo(`/pets/${pet.slug ?? pet.id}`)
 }
 
-// è§†é¢‘
-// ğŸ‘‡ è§†é¢‘æ’­æ”¾ä¸å¼¹çª—æ§åˆ¶
+// ÊÓÆµ
+// ?? ÊÓÆµ²¥·ÅÓëµ¯´°¿ØÖÆ
 const activeVideoModal = ref(false);
 const activeVideo = ref<HomeVideo | null>(null);
 
@@ -294,7 +294,7 @@ function handlePlayVideo(video: HomeVideo) {
   activeVideoModal.value = true;
 }
 
-// ğŸ‘‡ å¼ºåˆ¶ä¸‹è½½é€»è¾‘
+// ?? Ç¿ÖÆÏÂÔØÂß¼­
 async function handleDownloadVideo(url: string, petName: string) {
   const loadingToast = showToast({
     type: "loading",
@@ -328,7 +328,7 @@ function showVideoRuleDialog() {
   let msgHtml = `<div style="text-align:left; font-size:14px; line-height:1.9; padding: 6px 2px; color: #5D4737;">`;
 
   msgHtml += `<div style="background:#FFF5EB; border:1px solid #F5D7B8; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:#A85A1A; line-height:1.6;">`;
-  msgHtml += `<span style="font-size:15px;">ğŸ’¡</span> ${t("video_credits_not_purchasable")}`;
+  msgHtml += `<span style="font-size:15px;">??</span> ${t("video_credits_not_purchasable")}`;
   msgHtml += `</div>`;
 
   msgHtml += `<p style="margin:0 0 10px 0; font-weight:600; color:#3B2E24;">${t("video_credits_ways_to_earn")}</p>`;
@@ -348,7 +348,7 @@ function showVideoRuleDialog() {
 }
 
 // ============================================================
-// æ—¶é—´æ ¼å¼åŒ–
+// Ê±¼ä¸ñÊ½»¯
 // ============================================================
 
 function formatTime(iso: string): string {
@@ -388,7 +388,7 @@ function formatDate(iso: string) {
 }
 
 // ============================================================
-// SEOï¼ˆæ”¹ä¸ºå“åº”å¼ï¼Œæ”¯æŒä¸­è‹±åŒè¯­ï¼‰
+// SEO£¨¸ÄÎªÏìÓ¦Ê½£¬Ö§³ÖÖĞÓ¢Ë«Óï£©
 // ============================================================
 const SITE_URL = "https://petmemory.me";
 const PRIMARY_IMAGE = "https://img.petmemory.me/pet_bgs/og-cover.jpg";
@@ -517,7 +517,7 @@ useHead(() => {
 });
 
 // ============================================================
-// â­ï¸ğŸŒˆ Emoji éšæœºé£˜å±åŠ¨ç”»ï¼ˆä¸å® ç‰©è¯¦æƒ…é¡µç¤¼ç‰©é£˜å±é€Ÿç‡ã€æ—¶é•¿ç›¸åŒï¼‰
+// ???? Emoji Ëæ»úÆ®ÆÁ¶¯»­£¨Óë³èÎïÏêÇéÒ³ÀñÎïÆ®ÆÁËÙÂÊ¡¢Ê±³¤ÏàÍ¬£©
 // ============================================================
 type EmojiParticle = {
   id: number;
@@ -527,7 +527,7 @@ type EmojiParticle = {
   size: number;
 };
 
-const emojiPool = ['â­ï¸', 'ğŸŒˆ'];
+const emojiPool = ['??', '??'];
 const config = useRuntimeConfig();
 const giftAnimSpeed = Number(config.public.GIFT_ANIM_SPEED ?? 1);
 
@@ -546,7 +546,7 @@ function spawnNextEmoji() {
     emoji: emojiPool[Math.floor(Math.random() * emojiPool.length)],
     left: 5 + Math.random() * 85,
     top: 10 + Math.random() * 75,
-    size: 48 + Math.random() * 24,
+    size: 22 + Math.random() * 12,
   };
   emojiParticles.value.push(particle);
   setTimeout(() => {
@@ -557,7 +557,7 @@ function spawnNextEmoji() {
 function startEmojiAnim() {
   if (import.meta.server) return;
   stopEmojiAnim();
-  const baseInterval = 1000;
+  const baseInterval = 2500;
   const interval = Math.max(400, baseInterval / giftAnimSpeed);
   spawnNextEmoji();
   emojiAnimTimer = setInterval(spawnNextEmoji, interval);
@@ -586,7 +586,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       >{{ p.emoji }}</span>
     </div>
     <div class="container">
-      <!-- é¦–å±æ¬¢è¿è¯­ (Banner) -->
+      <!-- Ê×ÆÁ»¶Ó­Óï (Banner) -->
       <header class="home-hero">
         <img
           :src="BANNER_IMAGE"
@@ -602,7 +602,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </header>
 
       <!-- ============================================ -->
-      <!-- å® ç‰©å…¥ä½ CTAï¼ˆæœªç™»å½• or æ— å® ç‰©ï¼‰                -->
+      <!-- ³èÎïÈë×¡ CTA£¨Î´µÇÂ¼ or ÎŞ³èÎï£©                -->
       <!-- ============================================ -->
       <section v-if="showAddPetBtn" class="home-section home-section--cta">
         <div class="pet-cta">
@@ -622,7 +622,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </section>
 
       <!-- ============================================ -->
-      <!-- æ‹œè®¿å® ç‰© CTAï¼ˆå·²ç™»å½•ä¸”æœ‰å® ç‰©ï¼‰                  -->
+      <!-- °İ·Ã³èÎï CTA£¨ÒÑµÇÂ¼ÇÒÓĞ³èÎï£©                  -->
       <!-- ============================================ -->
       <section v-else-if="showVisitPetBtn" class="home-section home-section--cta">
         <div class="pet-cta">
@@ -642,7 +642,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </section>
 
       <!-- ============================================ -->
-      <!-- æœ€è¿‘è®¿é—®çš„å® ç‰©                                 -->
+      <!-- ×î½ü·ÃÎÊµÄ³èÎï                                 -->
       <!-- ============================================ -->
       <section class="home-section" aria-labelledby="recent-memorials-title">
         <div class="section-title">
@@ -654,7 +654,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           }}</NuxtLink>
         </div>
 
-        <!-- åŠ è½½ä¸­ -->
+        <!-- ¼ÓÔØÖĞ -->
         <div v-if="petsPending" class="pet-grid">
           <div v-for="i in 4" :key="i" class="pet-card pet-card--skeleton">
             <div class="skeleton pet-card__avatar-skeleton" />
@@ -662,19 +662,19 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- æœ‰æ•°æ® -->
+        <!-- ÓĞÊı¾İ -->
         <div v-else-if="recentPets && recentPets.length" class="pet-grid">
           <PetCard v-for="pet in recentPets" :key="pet.id" :pet="pet" />
         </div>
 
-        <!-- ç©ºçŠ¶æ€ -->
+        <!-- ¿Õ×´Ì¬ -->
         <div v-else class="home-section__empty">
           <p>{{ t("home_empty_pets") }}</p>
         </div>
       </section>
 
       <!-- ============================================ -->
-      <!-- ç‰©ç§çºªå¿µé¦†å¯¼èˆªæ¡                               -->
+      <!-- ÎïÖÖ¼ÍÄî¹İµ¼º½Ìõ                               -->
       <!-- ============================================ -->
       <nav class="species-nav" aria-label="Memorial navigation">
         <div class="species-nav__list">
@@ -682,7 +682,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/dog-memorial"
             class="species-nav__card species-nav__card--dog"
           >
-            <span class="species-nav__emoji">ğŸ¶</span>
+            <span class="species-nav__emoji">??</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_dog') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_dog_desc') }}</span>
@@ -694,7 +694,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/cat-memorial"
             class="species-nav__card species-nav__card--cat"
           >
-            <span class="species-nav__emoji">ğŸ±</span>
+            <span class="species-nav__emoji">??</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_cat') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_cat_desc') }}</span>
@@ -706,7 +706,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/bird-memorial"
             class="species-nav__card species-nav__card--bird"
           >
-            <span class="species-nav__emoji">ğŸ¦</span>
+            <span class="species-nav__emoji">??</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_bird') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_bird_desc') }}</span>
@@ -717,7 +717,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </nav>
 
       <!-- ============================================ -->
-      <!-- ğŸ‘‡ æ–°å¢ï¼šLiving Memories æ ç›®                 -->
+      <!-- ?? ĞÂÔö£ºLiving Memories À¸Ä¿                 -->
       <!-- ============================================ -->
       <section
         class="home-section"
@@ -727,7 +727,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
         <div class="section-title">
           <div class="section-title__left">
             <h2 id="living-memories-title" class="section-title__main">{{ t("living_memories") }}</h2>
-            <!-- é—®å·å›¾æ ‡ -->
+            <!-- ÎÊºÅÍ¼±ê -->
             <van-icon name="question-o" class="help-icon" @click="showVideoRuleDialog" />
           </div>
           <NuxtLink to="/videos" class="section-title__more">
@@ -736,12 +736,12 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </NuxtLink>
         </div>
 
-        <!-- åŠ è½½ä¸­éª¨æ¶å± -->
+        <!-- ¼ÓÔØÖĞ¹Ç¼ÜÆÁ -->
         <div v-if="videosPending" class="video-grid-home">
           <div v-for="i in 4" :key="i" class="skeleton video-card-skeleton" />
         </div>
 
-        <!-- è§†é¢‘åˆ—è¡¨ -->
+        <!-- ÊÓÆµÁĞ±í -->
         <div v-else class="video-grid-home">
           <VideoCoverCard
             v-for="video in recentVideos"
@@ -756,7 +756,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </section>
 
       <!-- ============================================ -->
-      <!-- 2. å…³äºå® å¿† & ä¼šå‘˜æƒç›Šå¯¹æ¯” (å·²ä¸‹ç§»)            -->
+      <!-- 2. ¹ØÓÚ³èÒä & »áÔ±È¨Òæ¶Ô±È (ÒÑÏÂÒÆ)            -->
       <!-- ============================================ -->
       <section class="home-section" aria-labelledby="about-title">
         <div class="section-title">
@@ -777,17 +777,17 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           <p class="home-about__desc">{{ t("home_seo_desc") }}</p>
           <div class="home-about__promo">
             <p class="home-about__promo-video">
-              <span class="promo-badge">ğŸ¬</span>
+              <span class="promo-badge">??</span>
               {{ t("home_about_promo_video") }}
             </p>
             <p class="home-about__promo-deadline">
-              <span class="promo-badge">â°</span>
+              <span class="promo-badge">?</span>
               {{ t("home_about_promo_deadline") }}
             </p>
           </div>
         </div>
 
-        <!-- ğŸ‘‡ æ–°å¢ï¼šé¦–é¡µä¸‰åˆ—æƒç›Šå¡ç‰‡ -->
+        <!-- ?? ĞÂÔö£ºÊ×Ò³ÈıÁĞÈ¨Òæ¿¨Æ¬ -->
         <div class="tiers-grid">
           <div
             v-for="tier in homeTiers"
@@ -818,7 +818,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </section>
 
       <!-- ============================================ -->
-      <!-- 3. æœ€è¿‘é€å‡ºçš„ç¤¼ç‰©                             -->
+      <!-- 3. ×î½üËÍ³öµÄÀñÎï                             -->
       <!-- ============================================ -->
       <section class="home-section" aria-labelledby="recent-gifts-title">
         <div class="section-title">
@@ -827,12 +827,12 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- åŠ è½½ä¸­ -->
+        <!-- ¼ÓÔØÖĞ -->
         <div v-if="giftsPending" class="gift-strip">
           <div v-for="i in 6" :key="i" class="skeleton gift-chip-skeleton" />
         </div>
 
-        <!-- æœ‰æ•°æ® -->
+        <!-- ÓĞÊı¾İ -->
         <div v-else-if="recentGifts && recentGifts.length" class="gift-strip">
           <button
             v-for="item in recentGifts"
@@ -863,14 +863,14 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </button>
         </div>
 
-        <!-- ç©ºçŠ¶æ€ -->
+        <!-- ¿Õ×´Ì¬ -->
         <div v-else class="home-section__empty">
           <p>{{ t("home_empty_gifts") }}</p>
         </div>
       </section>
 
       <!-- ============================================ -->
-      <!-- 4. æœ€è¿‘çš„ç•™è¨€                                 -->
+      <!-- 4. ×î½üµÄÁôÑÔ                                 -->
       <!-- ============================================ -->
       <section class="home-section" aria-labelledby="tribute-wall-title">
         <div class="section-title">
@@ -879,7 +879,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- åŠ è½½ä¸­ -->
+        <!-- ¼ÓÔØÖĞ -->
         <div v-if="messagesPending" class="msg-list">
           <div v-for="i in 3" :key="i" class="msg-skeleton">
             <div class="skeleton msg-skeleton__avatar" />
@@ -890,7 +890,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- æœ‰æ•°æ® -->
+        <!-- ÓĞÊı¾İ -->
         <div v-else-if="recentMessages && recentMessages.length" class="msg-list">
           <div v-for="msg in recentMessages" :key="msg.id" class="msg-item">
             <NuxtLink
@@ -936,14 +936,14 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- ç©ºçŠ¶æ€ -->
+        <!-- ¿Õ×´Ì¬ -->
         <div v-else class="home-section__empty">
           <p>{{ t("home_empty_messages") }}</p>
         </div>
       </section>
 
       <!-- ============================================ -->
-      <!-- 5. å® ç‰©æ‰‹ç»˜                                   -->
+      <!-- 5. ³èÎïÊÖ»æ                                   -->
       <!-- ============================================ -->
       <section class="home-section">
         <div class="section-title">
@@ -981,7 +981,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </section>
 
       <!-- ============================================ -->
-      <!-- 6. å® ç‰©æ–‡ç«  (æ–°å¢)                            -->
+      <!-- 6. ³èÎïÎÄÕÂ (ĞÂÔö)                            -->
       <!-- ============================================ -->
       <section
         class="home-section"
@@ -998,7 +998,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </NuxtLink>
         </div>
 
-        <!-- åŠ è½½ä¸­ -->
+        <!-- ¼ÓÔØÖĞ -->
         <div v-if="articlesPending" class="article-grid-home">
           <div
             v-for="i in 4"
@@ -1010,7 +1010,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           </div>
         </div>
 
-        <!-- æœ‰æ•°æ® -->
+        <!-- ÓĞÊı¾İ -->
         <div v-else class="article-grid-home">
           <NuxtLink
             v-for="item in recentArticles?.items"
@@ -1095,7 +1095,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
     </div>
 
     <!-- ============================================ -->
-    <!-- ç¤¼ç‰©æ˜ç»†å¼¹çª—                                   -->
+    <!-- ÀñÎïÃ÷Ï¸µ¯´°                                   -->
     <!-- ============================================ -->
     <van-popup
       v-model:show="giftModalVisible"
@@ -1183,7 +1183,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       </div>
     </van-popup>
 
-    <!-- ğŸ‘‡ è§†é¢‘æ’­æ”¾å¼¹çª— -->
+    <!-- ?? ÊÓÆµ²¥·Åµ¯´° -->
     <VideoPlayerModal
       v-if="activeVideo"
       v-model="activeVideoModal"
@@ -1198,13 +1198,13 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       @download="() => me?.id === activeVideo?.pet.ownerId ? handleDownloadVideo(activeVideo!.videoUrl, activeVideo!.pet.name) : showToast(t('only_owner_can_download'))"
     />
 
-    <!-- å®šåˆ¶æ‰‹ç»˜å¼¹çª— -->
+    <!-- ¶¨ÖÆÊÖ»æµ¯´° -->
     <CustomOrderModal v-model="customOrderModalVisible" @success="() => {}" />
 
-    <!-- ç™»å½•å¼¹çª— -->
+    <!-- µÇÂ¼µ¯´° -->
     <LoginModal v-model="loginModalVisible" />
 
-    <!-- å® ç‰©æ·»åŠ å¼¹çª— -->
+    <!-- ³èÎïÌí¼Óµ¯´° -->
     <AddPetModal v-model="addPetModalVisible" @success="onPetCreated" />
   </div>
 </template>
@@ -1213,7 +1213,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 @import "~/assets/css/common.less";
 
 // ============================================================
-// â­ï¸ğŸŒˆ Emoji é£˜å±åŠ¨ç”»ï¼ˆä¸è¯¦æƒ…é¡µ gift-float åŒæºï¼‰
+// ???? Emoji Æ®ÆÁ¶¯»­£¨ÓëÏêÇéÒ³ gift-float Í¬Ô´£©
 // ============================================================
 .gift-float-layer {
   position: fixed;
@@ -1256,14 +1256,14 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// é¡µé¢éª¨æ¶
+// Ò³Ãæ¹Ç¼Ü
 // ============================================================
 .home-page {
   padding-bottom: @sp-8;
 }
 
 // ============================================================
-// é¦–å±æ¬¢è¿è¯­ï¼ˆå¸¦èƒŒæ™¯å›¾ï¼Œæ— é®ç½©ï¼Œæ–‡å­—ä¸Šç§»ï¼‰
+// Ê×ÆÁ»¶Ó­Óï£¨´ø±³¾°Í¼£¬ÎŞÕÚÕÖ£¬ÎÄ×ÖÉÏÒÆ£©
 // ============================================================
 .home-hero {
   position: relative;
@@ -1349,7 +1349,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// ç‰©ç§çºªå¿µé¦†å¯¼èˆªæ¡
+// ÎïÖÖ¼ÍÄî¹İµ¼º½Ìõ
 // ============================================================
 .species-nav {
   margin-top: 10px;
@@ -1469,7 +1469,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// é€šç”¨ section
+// Í¨ÓÃ section
 // ============================================================
 .home-section {
   margin-top: @sp-7;
@@ -1504,7 +1504,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 1. å® ç‰©å¡ç‰‡ç½‘æ ¼
+// 1. ³èÎï¿¨Æ¬Íø¸ñ
 // ============================================================
 .pet-grid {
   display: grid;
@@ -1546,7 +1546,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 2. ç¤¼ç‰©æ¡
+// 2. ÀñÎïÌõ
 // ============================================================
 .gift-strip {
   display: flex;
@@ -1640,7 +1640,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 3. ç•™è¨€åˆ—è¡¨
+// 3. ÁôÑÔÁĞ±í
 // ============================================================
 .msg-list {
   display: flex;
@@ -1778,7 +1778,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 4. å…³äºå® å¿†
+// 4. ¹ØÓÚ³èÒä
 // ============================================================
 .home-about {
   padding: @sp-6 @sp-5;
@@ -1864,7 +1864,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// ğŸ‘‡ æ–°å¢ï¼šé¦–é¡µæƒç›Šå¡ç‰‡ç½‘æ ¼
+// ?? ĞÂÔö£ºÊ×Ò³È¨Òæ¿¨Æ¬Íø¸ñ
 // ============================================================
 .tiers-grid {
   display: grid;
@@ -1873,7 +1873,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
   margin-top: @sp-5;
 
   @media (max-width: @bp-md) {
-    grid-template-columns: 1fr; // çª„å±æ—¶çºµå‘æ’åˆ—
+    grid-template-columns: 1fr; // Õ­ÆÁÊ±×İÏòÅÅÁĞ
   }
 }
 
@@ -1989,7 +1989,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 5. å® ç‰©æ‰‹ç»˜
+// 5. ³èÎïÊÖ»æ
 // ============================================================
 .home-drawing {
   padding: @sp-6;
@@ -2077,7 +2077,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// 6. å® ç‰©æ–‡ç« 
+// 6. ³èÎïÎÄÕÂ
 // ============================================================
 .article-grid-home {
   display: grid;
@@ -2155,7 +2155,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
     margin-top: auto;
   }
 
-  // éª¨æ¶å±æ ·å¼
+  // ¹Ç¼ÜÆÁÑùÊ½
   &--skeleton {
     pointer-events: none;
 
@@ -2175,7 +2175,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// ç¤¼ç‰©æ˜ç»†å¼¹çª—
+// ÀñÎïÃ÷Ï¸µ¯´°
 // ============================================================
 .gift-record {
   display: flex;
@@ -2291,7 +2291,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// ğŸ‘‡ æ–°å¢ï¼šLiving Memories é¦–é¡µæ ·å¼
+// ?? ĞÂÔö£ºLiving Memories Ê×Ò³ÑùÊ½
 // ============================================================
 .help-icon {
   font-size: 18px;
@@ -2329,7 +2329,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 }
 
 // ============================================================
-// å® ç‰©å…¥ä½ CTA
+// ³èÎïÈë×¡ CTA
 // ============================================================
 .pet-cta {
   display: flex;
@@ -2476,7 +2476,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
   }
 
   &[open] summary::before {
-    content: "âˆ’";
+    content: "?";
   }
 
   p {
