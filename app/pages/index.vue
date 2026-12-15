@@ -517,7 +517,7 @@ useHead(() => {
 });
 
 // ============================================================
-// ???? Emoji ���Ʈ�����������������ҳ����Ʈ�����ʡ�ʱ����ͬ��
+// ⭐️🌈 Emoji 随机飘屏动画（与宠物详情页礼物飘屏速率、时长相同）
 // ============================================================
 type EmojiParticle = {
   id: number;
@@ -527,7 +527,7 @@ type EmojiParticle = {
   size: number;
 };
 
-const emojiPool = ['??', '??'];
+const emojiPool = ['⭐️', '🌈'];
 const config = useRuntimeConfig();
 const giftAnimSpeed = Number(config.public.GIFT_ANIM_SPEED ?? 1);
 
