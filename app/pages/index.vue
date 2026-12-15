@@ -158,7 +158,7 @@ const homeTiers = computed(() => [
   },
   {
     id: "lifetime",
-    icon: "??",
+    icon: "🏆",
     title: t("tier_lifetime_title"),
     price: "$8.9",
     features: [
@@ -171,7 +171,7 @@ const homeTiers = computed(() => [
   },
   {
     id: "subscription",
-    icon: "??",
+    icon: "📅",
     title: t("tier_subscription_title"),
     price: "$5.9 / yr",
     features: [
@@ -328,7 +328,7 @@ function showVideoRuleDialog() {
   let msgHtml = `<div style="text-align:left; font-size:14px; line-height:1.9; padding: 6px 2px; color: #5D4737;">`;
 
   msgHtml += `<div style="background:#FFF5EB; border:1px solid #F5D7B8; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:#A85A1A; line-height:1.6;">`;
-  msgHtml += `<span style="font-size:15px;">??</span> ${t("video_credits_not_purchasable")}`;
+  msgHtml += `<span style="font-size:15px;">⚠️</span> ${t("video_credits_not_purchasable")}`;
   msgHtml += `</div>`;
 
   msgHtml += `<p style="margin:0 0 10px 0; font-weight:600; color:#3B2E24;">${t("video_credits_ways_to_earn")}</p>`;
@@ -682,7 +682,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/dog-memorial"
             class="species-nav__card species-nav__card--dog"
           >
-            <span class="species-nav__emoji">??</span>
+            <span class="species-nav__emoji">🐶</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_dog') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_dog_desc') }}</span>
@@ -694,7 +694,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/cat-memorial"
             class="species-nav__card species-nav__card--cat"
           >
-            <span class="species-nav__emoji">??</span>
+            <span class="species-nav__emoji">🐱</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_cat') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_cat_desc') }}</span>
@@ -706,7 +706,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             to="/bird-memorial"
             class="species-nav__card species-nav__card--bird"
           >
-            <span class="species-nav__emoji">??</span>
+            <span class="species-nav__emoji">🐦</span>
             <span class="species-nav__info">
               <span class="species-nav__name">{{ t('home_species_nav_bird') }}</span>
               <span class="species-nav__desc">{{ t('home_species_nav_bird_desc') }}</span>
@@ -777,11 +777,11 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           <p class="home-about__desc">{{ t("home_seo_desc") }}</p>
           <div class="home-about__promo">
             <p class="home-about__promo-video">
-              <span class="promo-badge">??</span>
+              <span class="promo-badge">🎬</span>
               {{ t("home_about_promo_video") }}
             </p>
             <p class="home-about__promo-deadline">
-              <span class="promo-badge">?</span>
+              <span class="promo-badge">🎬</span>
               {{ t("home_about_promo_deadline") }}
             </p>
           </div>
