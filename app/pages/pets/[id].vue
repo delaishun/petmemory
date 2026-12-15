@@ -162,22 +162,22 @@ const { data: pet, pending, error, refresh: refreshPet } = await useAsyncData<Pe
   () => $api<PetDetail>(`/api/pets/${slug.value}`)
 );
 
-const { data: photos, refresh: refreshPhotos } = await useAsyncData<PhotoPublic[]>(
+const { data: photos, refresh: refreshPhotos } = useAsyncData<PhotoPublic[]>(
   () => `pet:${slug.value}:photos`,
   () => $api<PhotoPublic[]>(`/api/pets/${slug.value}/photos`)
 );
 
-const { data: messages, refresh: refreshMessages } = await useAsyncData<MessagePage>(
+const { data: messages, refresh: refreshMessages } = useAsyncData<MessagePage>(
   () => `pet:${slug.value}:messages`,
   () => $api<MessagePage>(`/api/pets/${slug.value}/messages?limit=${PAGE_SIZE}&offset=0`)
 );
 
-const { data: giftSummary } = await useAsyncData<PetGiftSummary[]>(
+const { data: giftSummary } = useAsyncData<PetGiftSummary[]>(
   () => `pet:${slug.value}:gifts`,
   () => $api<PetGiftSummary[]>(`/api/pets/${slug.value}/gifts`)
 );
 
-const { data: giftRecords, refresh: refreshGiftRecords } = await useAsyncData<
+const { data: giftRecords, refresh: refreshGiftRecords } = useAsyncData<
   GiftRecordPublic[]
 >(
   () => `pet:${slug.value}:gift-records`,
@@ -187,12 +187,12 @@ const { data: giftRecords, refresh: refreshGiftRecords } = await useAsyncData<
 const {
   data: publicChat,
   refresh: refreshPublicChat,
-} = await useAsyncData<PublicChatResponse>(
+} = useAsyncData<PublicChatResponse>(
   () => `pet:${slug.value}:public-chat`,
   () => $api<PublicChatResponse>(`/api/pets/${slug.value}/public-chat`)
 );
 
-const { data: petVideos, refresh: refreshPetVideos } = await useAsyncData<
+const { data: petVideos, refresh: refreshPetVideos } = useAsyncData<
   PetVideoPublic[]
 >(
   () => `pet:${slug.value}:videos`,

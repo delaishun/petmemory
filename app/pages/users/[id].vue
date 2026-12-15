@@ -88,12 +88,12 @@ const {
   () => $api<PublicUser>(`/api/users/${userId.value}`)
 );
 
-const { data: pets, refresh: refreshPets } = await useAsyncData<PetSummary[]>(
+const { data: pets, refresh: refreshPets } = useAsyncData<PetSummary[]>(
   () => `user:${userId.value}:pets`,
   () => $api<PetSummary[]>(`/api/users/${userId.value}/pets`)
 );
 
-const { data: favorites } = await useAsyncData<FavoritePetSummary[]>(
+const { data: favorites } = useAsyncData<FavoritePetSummary[]>(
   () => `user:${userId.value}:favorites`,
   () => $api<FavoritePetSummary[]>(`/api/users/${userId.value}/favorites`).catch(() => [])
 );
