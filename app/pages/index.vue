@@ -515,10 +515,76 @@ useHead(() => {
     ],
   };
 });
+
+// ============================================================
+// ⭐️🌈 Emoji 随机飘屏动画（与宠物详情页礼物飘屏速率、时长相同）
+// ============================================================
+type EmojiParticle = {
+  id: number;
+  emoji: string;
+  left: number;
+  top: number;
+  size: number;
+};
+
+const emojiPool = ['⭐️', '🌈'];
+const config = useRuntimeConfig();
+const giftAnimSpeed = Number(config.public.GIFT_ANIM_SPEED ?? 1);
+
+const emojiParticles = ref<EmojiParticle[]>([]);
+let emojiAnimTimer: ReturnType<typeof setInterval> | null = null;
+let emojiParticleId = 0;
+
+function stopEmojiAnim() {
+  if (emojiAnimTimer) { clearInterval(emojiAnimTimer); emojiAnimTimer = null; }
+  emojiParticles.value = [];
+}
+
+function spawnNextEmoji() {
+  const particle: EmojiParticle = {
+    id: emojiParticleId++,
+    emoji: emojiPool[Math.floor(Math.random() * emojiPool.length)],
+    left: 5 + Math.random() * 85,
+    top: 10 + Math.random() * 75,
+    size: 48 + Math.random() * 24,
+  };
+  emojiParticles.value.push(particle);
+  setTimeout(() => {
+    emojiParticles.value = emojiParticles.value.filter(p => p.id !== particle.id);
+  }, 4000);
+}
+
+function startEmojiAnim() {
+  if (import.meta.server) return;
+  stopEmojiAnim();
+  const baseInterval = 1000;
+  const interval = Math.max(400, baseInterval / giftAnimSpeed);
+  spawnNextEmoji();
+  emojiAnimTimer = setInterval(spawnNextEmoji, interval);
+}
+
+onMounted(() => { startEmojiAnim(); });
+onBeforeUnmount(() => { stopEmojiAnim(); });
 </script>
 
 <template>
   <div class="home-page">
+    <div
+      v-if="emojiParticles.length"
+      class="gift-float-layer"
+      aria-hidden="true"
+    >
+      <span
+        v-for="p in emojiParticles"
+        :key="p.id"
+        class="emoji-float-item"
+        :style="{
+          left: p.left + '%',
+          top: p.top + '%',
+          fontSize: p.size + 'px',
+        }"
+      >{{ p.emoji }}</span>
+    </div>
     <div class="container">
       <!-- 首屏欢迎语 (Banner) -->
       <header class="home-hero">
@@ -534,6 +600,78 @@ useHead(() => {
         <h1 class="home-hero__title">{{ t("home_hero_title") }}</h1>
         <p class="home-hero__subtitle">{{ t("home_hero_subtitle") }}</p>
       </header>
+
+      <!-- ============================================ -->
+      <!-- 宠物入住 CTA（未登录 or 无宠物）                -->
+      <!-- ============================================ -->
+      <section v-if="showAddPetBtn" class="home-section home-section--cta">
+        <div class="pet-cta">
+          <div class="pet-cta__info">
+            <h3 class="pet-cta__title">{{ t('home_add_pet_title') }}</h3>
+            <p class="pet-cta__desc">{{ t('home_add_pet_desc') }}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--primary pet-cta__btn"
+            @click="handleAddPetClick"
+          >
+            {{ t('home_add_pet_cta') }}
+            <van-icon name="arrow" />
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 拜访宠物 CTA（已登录且有宠物）                  -->
+      <!-- ============================================ -->
+      <section v-else-if="showVisitPetBtn" class="home-section home-section--cta">
+        <div class="pet-cta">
+          <div class="pet-cta__info">
+            <h3 class="pet-cta__title">{{ t('home_visit_pet_title') }}</h3>
+            <p class="pet-cta__desc">{{ t('home_visit_pet_desc') }}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--primary pet-cta__btn"
+            @click="handleVisitPetClick"
+          >
+            {{ t('home_visit_pet_cta') }}
+            <van-icon name="arrow" />
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- 最近访问的宠物                                 -->
+      <!-- ============================================ -->
+      <section class="home-section" aria-labelledby="recent-memorials-title">
+        <div class="section-title">
+          <div class="section-title__left">
+            <h2 id="recent-memorials-title" class="section-title__main">{{ t("home_recent_pets") }}</h2>
+          </div>
+          <NuxtLink to="/pets" class="section-title__more">{{
+            t("home_all_pets")
+          }}</NuxtLink>
+        </div>
+
+        <!-- 加载中 -->
+        <div v-if="petsPending" class="pet-grid">
+          <div v-for="i in 4" :key="i" class="pet-card pet-card--skeleton">
+            <div class="skeleton pet-card__avatar-skeleton" />
+            <div class="skeleton pet-card__name-skeleton" />
+          </div>
+        </div>
+
+        <!-- 有数据 -->
+        <div v-else-if="recentPets && recentPets.length" class="pet-grid">
+          <PetCard v-for="pet in recentPets" :key="pet.id" :pet="pet" />
+        </div>
+
+        <!-- 空状态 -->
+        <div v-else class="home-section__empty">
+          <p>{{ t("home_empty_pets") }}</p>
+        </div>
+      </section>
 
       <!-- ============================================ -->
       <!-- 物种纪念馆导航条                               -->
@@ -577,78 +715,6 @@ useHead(() => {
           </NuxtLink>
         </div>
       </nav>
-
-      <!-- ============================================ -->
-      <!-- 1. 最近更新的宠物 (已上移)                    -->
-      <!-- ============================================ -->
-      <section class="home-section" aria-labelledby="recent-memorials-title">
-        <div class="section-title">
-          <div class="section-title__left">
-            <h2 id="recent-memorials-title" class="section-title__main">{{ t("home_recent_pets") }}</h2>
-          </div>
-          <NuxtLink to="/pets" class="section-title__more">{{
-            t("home_all_pets")
-          }}</NuxtLink>
-        </div>
-
-        <!-- 加载中 -->
-        <div v-if="petsPending" class="pet-grid">
-          <div v-for="i in 4" :key="i" class="pet-card pet-card--skeleton">
-            <div class="skeleton pet-card__avatar-skeleton" />
-            <div class="skeleton pet-card__name-skeleton" />
-          </div>
-        </div>
-
-        <!-- 有数据 -->
-        <div v-else-if="recentPets && recentPets.length" class="pet-grid">
-          <PetCard v-for="pet in recentPets" :key="pet.id" :pet="pet" />
-        </div>
-
-        <!-- 空状态 -->
-        <div v-else class="home-section__empty">
-          <p>{{ t("home_empty_pets") }}</p>
-        </div>
-      </section>
-
-      <!-- ============================================ -->
-      <!-- 宠物入住 CTA（未登录 or 无宠物）                -->
-      <!-- ============================================ -->
-      <section v-if="showAddPetBtn" class="home-section home-section--cta">
-        <div class="pet-cta">
-          <div class="pet-cta__info">
-            <h3 class="pet-cta__title">{{ t('home_add_pet_title') }}</h3>
-            <p class="pet-cta__desc">{{ t('home_add_pet_desc') }}</p>
-          </div>
-          <button
-            type="button"
-            class="btn btn--primary pet-cta__btn"
-            @click="handleAddPetClick"
-          >
-            {{ t('home_add_pet_cta') }}
-            <van-icon name="arrow" />
-          </button>
-        </div>
-      </section>
-
-      <!-- ============================================ -->
-      <!-- 拜访宠物 CTA（已登录且有宠物）                  -->
-      <!-- ============================================ -->
-      <section v-else-if="showVisitPetBtn" class="home-section home-section--cta">
-        <div class="pet-cta">
-          <div class="pet-cta__info">
-            <h3 class="pet-cta__title">{{ t('home_visit_pet_title') }}</h3>
-            <p class="pet-cta__desc">{{ t('home_visit_pet_desc') }}</p>
-          </div>
-          <button
-            type="button"
-            class="btn btn--primary pet-cta__btn"
-            @click="handleVisitPetClick"
-          >
-            {{ t('home_visit_pet_cta') }}
-            <van-icon name="arrow" />
-          </button>
-        </div>
-      </section>
 
       <!-- ============================================ -->
       <!-- 👇 新增：Living Memories 栏目                 -->
@@ -1145,6 +1211,49 @@ useHead(() => {
 
 <style scoped lang="less">
 @import "~/assets/css/common.less";
+
+// ============================================================
+// ⭐️🌈 Emoji 飘屏动画（与详情页 gift-float 同源）
+// ============================================================
+.gift-float-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.emoji-float-item {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
+  animation: gift-float-inout 4s ease-in-out forwards;
+}
+
+@keyframes gift-float-inout {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1) rotate(5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.05) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) rotate(0deg);
+  }
+}
 
 // ============================================================
 // 页面骨架
