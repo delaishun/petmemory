@@ -694,7 +694,6 @@ useSeoMeta({
 
     <!-- 管理订阅弹窗 -->
     <ManageSubscriptionModal v-model="manageSubModalVisible" />
-  </div>
 
     <!-- Plus Plan 权益说明弹窗 -->
     <van-popup
