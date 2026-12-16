@@ -154,32 +154,24 @@ const homeTiers = computed(() => [
       t("tier_free_f2"),
       t("tier_free_f3"),
       t("tier_free_f4"),
+      t("tier_free_f5"),
+      t("tier_free_f6"),
+      t("tier_free_f7"),
+      t("tier_free_f8"),
+      t("tier_free_f9"),
     ],
   },
   {
-    id: "lifetime",
-    icon: "🏆",
-    title: t("tier_lifetime_title"),
-    price: "$8.9",
-    features: [
-      t("tier_lifetime_f1"),
-      t("tier_lifetime_f2"),
-      t("tier_lifetime_f3"),
-      t("tier_lifetime_f4"),
-      t("tier_lifetime_f5"),
-    ],
-  },
-  {
-    id: "subscription",
-    icon: "📅",
-    title: t("tier_subscription_title"),
+    id: "plus",
+    icon: "✦",
+    title: t("tier_plus_title"),
     price: "$5.9 / yr",
     features: [
-      t("tier_subscription_f1"),
-      t("tier_subscription_f2"),
-      t("tier_subscription_f3"),
-      t("tier_subscription_f4"),
-      t("tier_subscription_f5"),
+      t("tier_plus_f1"),
+      t("tier_plus_f2"),
+      t("tier_plus_f3"),
+      t("tier_plus_f4"),
+      t("tier_plus_f5"),
     ],
   },
 ]);
@@ -334,8 +326,8 @@ function showVideoRuleDialog() {
   msgHtml += `<p style="margin:0 0 10px 0; font-weight:600; color:#3B2E24;">${t("video_credits_ways_to_earn")}</p>`;
 
   msgHtml += `<ul style="padding:0; margin:0; list-style:none; display:flex; flex-direction:column; gap:10px;">`;
-  msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">1</span><span>${t("video_credits_lifetime")}</span></li>`;
-  msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">2</span><span>${t("video_credits_subscription")}</span></li>`;
+  msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">1</span><span>${t("video_credits_free")}</span></li>`;
+  msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">2</span><span>${t("video_credits_plus")}</span></li>`;
   msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">3</span><span>${t("video_credits_gift")}</span></li>`;
   msgHtml += `</ul></div>`;
 
@@ -1899,18 +1891,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
     }
   }
 
-  &--lifetime {
-    border-color: fade(#00bfff, 30%);
-    background: linear-gradient(180deg, fade(#00bfff, 3%) 0%, @surface 100%);
-    .tier-card__icon {
-      background: fade(#00bfff, 10%);
-    }
-    .check-icon {
-      color: #00bfff;
-    }
-  }
-
-  &--subscription {
+  &--plus {
     border-color: fade(#f1c40f, 30%);
     background: linear-gradient(180deg, fade(#f1c40f, 3%) 0%, @surface 100%);
     .tier-card__icon {

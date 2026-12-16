@@ -31,50 +31,27 @@ function onLoginSuccess() {
   }
 }
 
-// 👇 动态双语双 VIP 权益数据
+// 👇 动态 Plus Plan 权益数据
 const vipPlans = computed(() => [
   {
-    id: 'lifetime',
-    icon: '💎',
-    title: locale.value === 'en' ? 'Lifetime Keepsake' : '终身珍藏版',
-    price: '$8.9',
-    period: locale.value === 'en' ? 'One-time' : '一次性买断',
-    theme: 'blue',
-    features: locale.value === 'en' ? [
-      'Permanently unlock 20 photos limit',
-      'Premium backgrounds, effects & music',
-      'Export offline HTML webpage',
-      'Get 1-Year Subscription FREE (Includes Cross-Time Messaging)',
-      'Get 10,000 bonus points',
-      '3 video credits included'
-    ] : [
-      '永久解锁 20 张相册空间',
-      '解锁精美背景、节日特效与专属音乐',
-      '一键导出离线 HTML 网页',
-      '限时赠送 1 年订阅 VIP（含宠物对话）',
-      '赠送 10000 积分',
-      '赠送 3 次视频生成'
-    ]
-  },
-  {
-    id: 'subscription',
-    icon: '🌈',
-    title: locale.value === 'en' ? 'Premium Subscription' : '尊享订阅版',
+    id: 'plus',
+    icon: '✦',
+    title: locale.value === 'en' ? 'Plus Plan' : 'Plus Plan',
     price: '$5.9',
     period: locale.value === 'en' ? '/ year' : '/ 年',
     theme: 'gold',
     features: locale.value === 'en' ? [
-      'Unlimited Cross-Time Pet Chat',
-      'Weekly exclusive memoir (PDF)',
-      'Monthly random gifts(Worth $2–$7)',
-      'Get 10,000 bonus points',
-      '1 video credit included'
+      'Unlimited cross-time pet chat',
+      'Monthly login gifts ($2–$7 value)',
+      'Get 20,000 bonus points',
+      '3 video credits included',
+      'Handcrafted memorial video for your pet'
     ] : [
       '无限次跨时空宠物对话',
-      '每周生成专属回忆录并支持 PDF 导出',
       '每月登录获赠随机礼物(价值$2-$7)',
-      '赠送 10000 积分',
-      '赠送 1 次视频生成'
+      '赠送 20000 积分',
+      '赠送 3 次视频生成',
+      '为宠物手工制作纪念视频'
     ]
   }
 ])
@@ -149,10 +126,9 @@ const portraits: { key: I18nKey; price: number }[] = [
         </div>
       </section>
 
-      <!-- 👇 修改：VIP 会员区 (双卡片) -->
       <section class="pricing-section">
         <h2 class="pricing-section__title">
-          {{ locale === 'en' ? 'Premium Memorial Space' : '高级数字纪念空间' }}
+          {{ t('pricing_vip_section') }}
         </h2>
         
         <div class="vip-grid">

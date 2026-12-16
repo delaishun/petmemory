@@ -454,27 +454,15 @@ useSeoMeta({
           <div class="user-hero__title-wrap">
             <h1 class="user-hero__name">{{ user.nickname }}</h1>
 
-            <!-- 👇 双图标展示区 -->
-            <div v-if="user.isLifetimeVip || isSubVip" class="user-hero__vip-icons">
-              <!-- 💎 终身 VIP -->
+            <!-- Plus Plan 图标展示区 -->
+            <div v-if="isSubVip" class="user-hero__vip-icons">
               <span
-                v-if="user.isLifetimeVip"
-                class="user-hero__vip-icon is-lifetime"
-                title="终身 VIP"
-                @click="lifetimeVipModalVisible = true"
-                style="font-size: 22px; cursor: pointer"
-              >
-                💎
-              </span>
-              <!-- 🌈 订阅 VIP -->
-              <span
-                v-if="isSubVip"
-                class="user-hero__vip-icon is-sub"
-                title="订阅 VIP"
+                class="user-hero__vip-icon is-plus"
+                title="Plus Plan"
                 @click="subVipModalVisible = true"
                 style="font-size: 22px; cursor: pointer"
               >
-                🌈
+                ✦
               </span>
             </div>
 
@@ -655,9 +643,8 @@ useSeoMeta({
             {{ t("user_buy_gift") }}
           </button>
 
-          <!-- VIP 按钮逻辑（暂不做细分，终身VIP且订阅过期后，仍可点击升级订阅） -->
           <button
-            v-if="!user.isLifetimeVip || !isSubActive"
+            v-if="!isSubActive"
             type="button"
             class="btn btn--gold btn--lg"
             @click="upgradeVipModalVisible = true"
@@ -707,54 +694,9 @@ useSeoMeta({
 
     <!-- 管理订阅弹窗 -->
     <ManageSubscriptionModal v-model="manageSubModalVisible" />
+  </div>
 
-    <!-- 💎 终身 VIP 权益说明弹窗 -->
-    <van-popup
-      v-model:show="lifetimeVipModalVisible"
-      round
-      :style="{ width: 'min(340px, 85%)' }"
-      teleport="body"
-    >
-      <div class="vip-popup">
-        <div class="vip-popup__header">
-          <span class="vip-popup__icon" style="font-size: 44px">💎</span>
-          <h3 class="vip-popup__title">
-            {{ t("vip_lifetime_title") || "终身 VIP 权益" }}
-          </h3>
-        </div>
-
-        <ul class="vip-popup__list">
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_lifetime_f1") || "相册照片数量永久提升至 20 张" }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{
-              t("vip_lifetime_f2") || "永久解锁精美背景、节日特效与专属音乐"
-            }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_lifetime_f3") || "支持一键导出 HTML 离线网页" }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_lifetime_f4") || "赠送 10000 积分" }}</span>
-          </li>
-        </ul>
-
-        <button
-          type="button"
-          class="btn btn--primary vip-popup__close"
-          @click="lifetimeVipModalVisible = false"
-        >
-          {{ t("btn_i_know") }}
-        </button>
-      </div>
-    </van-popup>
-
-    <!-- 🌈 订阅 VIP 权益说明弹窗 -->
+    <!-- Plus Plan 权益说明弹窗 -->
     <van-popup
       v-model:show="subVipModalVisible"
       round
@@ -763,28 +705,30 @@ useSeoMeta({
     >
       <div class="vip-popup">
         <div class="vip-popup__header">
-          <span class="vip-popup__icon" style="font-size: 44px">🌈</span>
-          <h3 class="vip-popup__title">
-            {{ t("vip_sub_title") || "尊享订阅 VIP 权益" }}
-          </h3>
+          <span class="vip-popup__icon" style="font-size: 44px">✦</span>
+          <h3 class="vip-popup__title">{{ t('vip_sub_title') }}</h3>
         </div>
 
         <ul class="vip-popup__list">
           <li class="vip-popup__item">
             <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_sub_f1") || "使用 AI 模拟与宠物跨时空对话" }}</span>
+            <span>{{ t('vip_sub_f1') }}</span>
           </li>
           <li class="vip-popup__item">
             <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_sub_f2") || "每月登录获赠随机礼物" }}</span>
+            <span>{{ t('vip_sub_f2') }}</span>
           </li>
           <li class="vip-popup__item">
             <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_sub_f3") || "每周生成专属回忆录并支持导出 PDF" }}</span>
+            <span>{{ t('vip_sub_f3') }}</span>
           </li>
           <li class="vip-popup__item">
             <van-icon name="success" class="vip-popup__item-icon" />
-            <span>{{ t("vip_sub_f4") || "赠送 10000 积分" }}</span>
+            <span>{{ t('vip_sub_f4') }}</span>
+          </li>
+          <li class="vip-popup__item">
+            <van-icon name="success" class="vip-popup__item-icon" />
+            <span>{{ t('vip_sub_f5') }}</span>
           </li>
         </ul>
 
@@ -916,14 +860,8 @@ useSeoMeta({
       transform: scale(0.95);
     }
 
-    // 💎 终身 VIP（蓝钻/星光质感）
-    &.is-lifetime {
-      color: #00bfff;
-      filter: drop-shadow(0 2px 4px rgba(0, 191, 255, 0.4));
-    }
-
-    // 🌈 订阅 VIP（金色/彩虹质感）
-    &.is-sub {
+    // Plus Plan（金色质感）
+    &.is-plus {
       color: #f1c40f;
       filter: drop-shadow(0 2px 4px rgba(241, 196, 15, 0.4));
     }

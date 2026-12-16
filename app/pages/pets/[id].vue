@@ -242,10 +242,8 @@ const isOwner = computed(
   () => !!me.value && !!pet.value && me.value.id === pet.value.owner.id
 );
 
-// 👇 判断是否为终身 VIP 宠物（用于控制背景、特效、音乐）
-const isLifetimeVipPet = computed(() => {
-  return !!pet.value?.owner?.isLifetimeVip;
-});
+// 背景/特效/音乐已下放给所有用户，始终启用
+const isLifetimeVipPet = computed(() => true);
 
 const myPoint = computed<number | undefined>(() => me.value?.point);
 
@@ -289,8 +287,8 @@ function handleCreateVideo() {
     msgHtml += `<p style="margin:0 0 10px 0; font-weight:600; color:#3B2E24;">${t("video_credits_ways_to_earn")}</p>`;
     msgHtml += `<ul style="padding:0; margin:0; list-style:none; display:flex; flex-direction:column; gap:10px;">`;
 
-    msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">1</span><span>${t("video_credits_lifetime")}</span></li>`;
-    msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">2</span><span>${t("video_credits_subscription")}</span></li>`;
+    msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">1</span><span>${t("video_credits_free")}</span></li>`;
+    msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">2</span><span>${t("video_credits_plus")}</span></li>`;
     msgHtml += `<li style="display:flex; align-items:flex-start; gap:10px;"><span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#FFE4CC; color:#C46B2C; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;">3</span><span>${t("video_credits_gift")}</span></li>`;
     msgHtml += `</ul></div>`;
 
@@ -694,7 +692,7 @@ function removeGlobalEvents() {
 
 function initBackgroundMusic() {
   if (import.meta.server) return;
-  if (!isLifetimeVipPet.value || audio.value) return;
+  if (audio.value) return;
 
   let musicUrl = "";
   const festivalName = getCurrentFestivalName();
@@ -750,9 +748,9 @@ function toggleMusic() {
 }
 
 watch(
-  () => isLifetimeVipPet.value,
-  (vip) => {
-    if (vip && import.meta.client) initBackgroundMusic();
+  () => pet.value,
+  () => {
+    if (import.meta.client) initBackgroundMusic();
   },
   { immediate: true }
 );
@@ -1167,14 +1165,6 @@ function handleChat() {
     return;
   }
   const isSubVip = me.value.vipExpiresAt && new Date(me.value.vipExpiresAt) > new Date();
-  if (me.value.isLifetimeVip && !isSubVip) {
-    showDialog({
-      title: t("vip_feature_title"),
-      message: t("lifetime_vip_sub_expired"),
-      confirmButtonText: t("btn_i_know"),
-    });
-    return;
-  }
   chatModalVisible.value = true;
 }
 
@@ -1379,15 +1369,6 @@ function handleMemoir() {
     showDialog({ message: t("msg_please_login") });
     return;
   }
-  if (!isSubVipActive.value) {
-    showToast({
-      message: t("vip_upgrade_subscribe_required"),
-      position: "middle",
-      duration: 2500,
-    });
-    upgradeVipModalVisible.value = true;
-    return;
-  }
   memoirModalVisible.value = true;
 }
 
@@ -1541,14 +1522,6 @@ async function handleExportImage() {
 async function handleExportHtml() {
   if (!me.value) {
     showDialog({ message: t("msg_please_login") });
-    return;
-  }
-  if (!me.value.isLifetimeVip) {
-    showDialog({
-      title: t("vip_feature_title"),
-      message: t("vip_feature_html_desc"),
-      confirmButtonText: t("btn_i_know"),
-    });
     return;
   }
 
@@ -1751,7 +1724,7 @@ useHead(() => {
 
     <!-- 悬浮音乐开关 -->
     <button
-      v-if="isLifetimeVipPet && audio"
+      v-if="audio"
       class="music-toggle"
       :class="{ 'is-playing': isMusicPlaying }"
       @click.stop="toggleMusic"
@@ -1785,7 +1758,7 @@ useHead(() => {
           <!-- 头像包裹层 -->
           <div
             class="pet-hero__avatar-wrap avatar-effect"
-            :class="getEffectClass(isLifetimeVipPet)"
+            :class="getEffectClass(true)"
           >
             <OssImg
               class="pet-hero__avatar"
@@ -1850,25 +1823,17 @@ useHead(() => {
                 {{ pet.owner.nickname }}
               </NuxtLink>
               <div
-                v-if="pet.owner.isVip"
+                v-if="
+                  pet.owner.vipExpiresAt &&
+                  new Date(pet.owner.vipExpiresAt) > new Date()
+                "
                 style="display: flex; align-items: center; gap: 4px; margin-left: 4px"
               >
                 <span
-                  v-if="pet.owner.isLifetimeVip"
-                  :title="t('title_lifetime_vip')"
-                  style="font-size: 16px; cursor: pointer"
-                  @click="lifetimeVipModalVisible = true"
-                  >💎</span
-                >
-                <span
-                  v-if="
-                    pet.owner.vipExpiresAt &&
-                    new Date(pet.owner.vipExpiresAt) > new Date()
-                  "
                   :title="t('title_subscription_vip')"
                   style="font-size: 16px; cursor: pointer"
                   @click="subVipModalVisible = true"
-                  >🌈</span
+                  >✦</span
                 >
               </div>
             </div>
@@ -1917,7 +1882,7 @@ useHead(() => {
             </div>
 
             <span v-if="photos && photos.length" class="pet-album__count">
-              {{ photos.length }} / {{ me?.isLifetimeVip ? 20 : 5 }}
+              {{ photos.length }} / 20
               {{ locale === "en" ? "photos" : "张" }}
             </span>
           </div>
@@ -1960,9 +1925,6 @@ useHead(() => {
           <div v-else class="pet-album__empty">
             <p class="pet-album__empty-text">
               {{ isOwner ? t("pet_album_empty_owner") : t("pet_album_empty_guest") }}
-            </p>
-            <p v-if="isOwner && !me?.isLifetimeVip" class="pet-album__empty-hint">
-              {{ t("free_user_photo_limit") }}
             </p>
             <button
               v-if="isOwner"
@@ -2596,53 +2558,7 @@ useHead(() => {
       </div>
     </van-popup>
 
-    <!-- 终身 VIP 权益说明弹窗 -->
-    <van-popup
-      v-model:show="lifetimeVipModalVisible"
-      round
-      :style="{ width: 'min(340px, 85%)' }"
-      teleport="body"
-    >
-      <div class="vip-popup">
-        <div class="vip-popup__header">
-          <span class="vip-popup__icon" style="font-size: 44px">💎</span>
-          <h3 class="vip-popup__title">
-            {{ t("vip_lifetime_title") || "终身 VIP 权益" }}
-          </h3>
-        </div>
-        <ul class="vip-popup__list">
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_lifetime_f1") || "相册照片数量永久提升至 20 张"
-            }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_lifetime_f2") || "永久解锁精美背景、节日特效与专属音乐"
-            }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_lifetime_f3") || "支持一键导出 HTML 离线网页"
-            }}</span>
-          </li>
-          <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_lifetime_f4") || "赠送 10000 积分"
-            }}</span>
-          </li>
-        </ul>
-        <button
-          type="button"
-          class="btn btn--primary vip-popup__close"
-          @click="lifetimeVipModalVisible = false"
-        >
-          {{ t("btn_i_know") }}
-        </button>
-      </div>
-    </van-popup>
-
-    <!-- 订阅 VIP 权益说明弹窗 -->
+    <!-- Plus Plan 权益说明弹窗 -->
     <van-popup
       v-model:show="subVipModalVisible"
       round
@@ -2651,31 +2567,24 @@ useHead(() => {
     >
       <div class="vip-popup">
         <div class="vip-popup__header">
-          <span class="vip-popup__icon" style="font-size: 44px">🌈</span>
-          <h3 class="vip-popup__title">
-            {{ t("vip_sub_title") || "尊享订阅 VIP 权益" }}
-          </h3>
+          <span class="vip-popup__icon" style="font-size: 44px">✦</span>
+          <h3 class="vip-popup__title">{{ t('vip_sub_title') }}</h3>
         </div>
         <ul class="vip-popup__list">
           <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_sub_f1") || "使用 AI 模拟与宠物跨时空对话"
-            }}</span>
+            <van-icon name="success" class="vip-popup__item-icon" /><span>{{ t('vip_sub_f1') }}</span>
           </li>
           <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_sub_f2") || "每月登录获赠随机礼物"
-            }}</span>
+            <van-icon name="success" class="vip-popup__item-icon" /><span>{{ t('vip_sub_f2') }}</span>
           </li>
           <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_sub_f3") || "每周生成专属回忆录并支持导出 PDF"
-            }}</span>
+            <van-icon name="success" class="vip-popup__item-icon" /><span>{{ t('vip_sub_f3') }}</span>
           </li>
           <li class="vip-popup__item">
-            <van-icon name="success" class="vip-popup__item-icon" /><span>{{
-              t("vip_sub_f4") || "赠送 10000 积分"
-            }}</span>
+            <van-icon name="success" class="vip-popup__item-icon" /><span>{{ t('vip_sub_f4') }}</span>
+          </li>
+          <li class="vip-popup__item">
+            <van-icon name="success" class="vip-popup__item-icon" /><span>{{ t('vip_sub_f5') }}</span>
           </li>
         </ul>
         <button

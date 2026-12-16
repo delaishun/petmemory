@@ -45,7 +45,7 @@ const { $api } = useNuxtApp()
 
 // 👇 动态计算最大可上传数量
 const maxTotal = computed(() => {
-  return me.value?.isLifetimeVip ? 20 : 5
+  return 20
 })
 
 const maxFiles = computed(() => {

@@ -29,59 +29,49 @@ useHead({
 const tiers = computed(() => [
   {
     key: 'free',
-    title: locale.value === 'en' ? 'Free Explorer' : '免费体验版',
+    title: locale.value === 'en' ? 'Free Plan' : 'Free Plan',
     icon: 'smile-o',
     isVip: false,
     features: locale.value === 'en' ? [
       'Create pet memorial page',
-      'Upload up to 5 photos',
+      'Upload up to 20 photos',
       'Unlimited messages & gifts',
-      '3 free interactions with chat'
+      '10 free pet chat credits',
+      'One-click offline HTML export',
+      'Weekly auto memoir generation',
+      '10,000 bonus points included',
+      '1 video credit included',
+      'Premium backgrounds, effects & music'
     ] : [
       '建立专属宠物主页',
-      '上传最多 5 张相片',
-      '无限次留言与赠礼',
-      '3 次免费宠物对话体验'
-    ]
-  },
-  {
-    key: 'lifetime',
-    title: locale.value === 'en' ? 'Lifetime Keepsake' : '终身珍藏版',
-    price: '$8.9',
-    icon: '💎',
-    isVip: true,
-    features: locale.value === 'en' ? [
-      '20 photos album space',
-      'Premium backgrounds, effects & music',
-      'Export offline HTML page',
-      'Get 10,000 bonus points',
-      '3 video credits included'
-    ] : [
-      '相册照片扩展至 20 张',
-      '解锁精美背景、节日特效与音乐',
+      '上传最多 20 张相片',
+      '留言与赠礼',
+      '10 次免费宠物对话体验',
       '一键导出离线 HTML 网页',
+      '每周生成专属回忆录',
       '赠送 10000 积分',
-      '赠送 3 次视频生成'
+      '赠送 1 次视频生成',
+      '精美背景、特效与音乐'
     ]
   },
   {
-    key: 'subscription',
-    title: locale.value === 'en' ? 'Premium Subscription' : '尊享订阅版',
+    key: 'plus',
+    title: locale.value === 'en' ? 'Plus Plan' : 'Plus Plan',
     price: '$5.9 / yr',
-    icon: '🌈',
+    icon: '✦',
     isVip: true,
     features: locale.value === 'en' ? [
-      'Unlimited Cross-Time Pet Chat',
-      'Weekly exclusive memoir (PDF)',
-      'Monthly random gifts(Worth $2–$7)',
-      'Get 10,000 bonus points',
-      '1 video credit included'
+      'Unlimited cross-time pet chat',
+      'Monthly login gifts ($2–$7 value)',
+      '20,000 bonus points included',
+      '3 video credits included',
+      'Handcrafted memorial video for your pet'
     ] : [
       '无限次跨时空宠物对话',
-      '每周生成专属回忆录并支持 PDF 导出',
       '每月登录获赠随机礼物(价值$2-$7)',
-      '赠送 10000 积分',
-      '赠送 1 次视频生成'
+      '赠送 20000 积分',
+      '赠送 3 次视频生成',
+      '为宠物制作纪念视频（手工）'
     ]
   }
 ])
@@ -369,16 +359,8 @@ const tiers = computed(() => [
     .tier-card__icon { color: @ink-2; background: @surface-2; }
   }
 
-  // 终身版 (蓝钻风)
-  &--lifetime {
-    border-color: fade(#00bfff, 30%);
-    background: linear-gradient(180deg, fade(#00bfff, 3%) 0%, @surface 100%);
-    .tier-card__icon { background: fade(#00bfff, 10%); }
-    .check-icon { color: #00bfff; }
-  }
-
-  // 订阅版 (彩虹风)
-  &--subscription {
+  // Plus 版 (金色风)
+  &--plus {
     border-color: fade(#f1c40f, 30%);
     background: linear-gradient(180deg, fade(#f1c40f, 3%) 0%, @surface 100%);
     .tier-card__icon { background: fade(#f1c40f, 10%); }

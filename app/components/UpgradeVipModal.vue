@@ -31,34 +31,8 @@ const visible = computed({
   set: (v) => emit("update:modelValue", v),
 });
 
-// 当前正在处理哪种支付（防止重复点击）
-const submittingPlan = ref<"lifetime" | "subscription" | null>(null);
+const submittingPlan = ref<"subscription" | null>(null);
 
-// ============================================================
-// 判断展示哪些卡片
-// ============================================================
-const isSubActive = computed(() => {
-  return !!props.user?.vipExpiresAt && new Date(props.user.vipExpiresAt) > new Date();
-});
-
-const showLifetime = computed(() => {
-  // 只要不是终身 VIP，就展示终身卡片（哪怕他现在是订阅）
-  return !props.user?.isLifetimeVip;
-});
-
-const showSubscription = computed(() => {
-  // 只要订阅过期了，就展示订阅卡片（哪怕他现在是终身）
-  return !isSubActive.value;
-});
-
-// 👇 如果两者都不展示（理论上不可能），直接关闭
-watch([showLifetime, showSubscription], ([l, s]) => {
-  if (!l && !s && visible.value) visible.value = false;
-});
-
-// ============================================================
-// SDK 初始化（保留原逻辑）
-// ============================================================
 declare global {
   interface Window {
     Paddle: any;
@@ -103,14 +77,11 @@ async function initPaddle() {
   }
 }
 
-// ============================================================
-// 购买逻辑
-// ============================================================
-async function handlePaddleSubscribe(planType: "lifetime" | "subscription") {
+async function handlePaddleSubscribe(planType: "subscription") {
   const paddle = await waitForSDK("Paddle");
   const res = await $api<{ priceId: string; userId: number }>(
     "/api/paddle/checkout-vip",
-    { method: "POST", body: { planType } } // 👈 传给后端的 planType
+    { method: "POST", body: { planType } }
   );
 
   paddle.Checkout.open({
@@ -119,19 +90,19 @@ async function handlePaddleSubscribe(planType: "lifetime" | "subscription") {
   });
 }
 
-async function handleDodoSubscribe(planType: "lifetime" | "subscription") {
+async function handleDodoSubscribe(planType: "subscription") {
   const res = await $api<{ checkout_url: string; session_id: string }>(
     "/api/dodo/create-checkout",
     {
       method: "POST",
-      body: { type: "vip", payload: { planType } }, // 👈 传给后端的 planType
+      body: { type: "vip", payload: { planType } },
     }
   );
 
   if (!res.checkout_url) throw new Error("Failed to get checkout URL");
 
   DodoPayments.Initialize({
-    mode: "test", // 上线时改为 'live'
+    mode: "test",
     displayType: "overlay",
     onEvent: (event: any) => {
       if (event.event_type === "payment.succeeded") {
@@ -157,7 +128,7 @@ function handleSuccess() {
   emit("success");
 }
 
-async function handleSubscribe(planType: "lifetime" | "subscription") {
+async function handleSubscribe(planType: "subscription") {
   if (submittingPlan.value) return;
   submittingPlan.value = planType;
 
@@ -208,43 +179,8 @@ watch(visible, (open) => {
       </div>
 
       <div class="vip-modal__plans">
-        <!-- 🌟 终身 VIP 卡片 -->
-        <div v-if="showLifetime" class="plan-card plan-card--lifetime">
-          <div class="plan-card__badge">💎 Lifetime</div>
-          <h3 class="plan-card__title">{{ t("vip_plan_lifetime_title") }}</h3>
-          <div class="plan-card__price">
-            <span class="symbol">$</span>
-            <span class="amount">8.9</span>
-            <span class="period">{{ t("vip_plan_once") }}</span>
-          </div>
-          <ul class="plan-card__list">
-            <li class="highlight">
-              <strong>{{ t("vip_plan_lifetime_bonus") }}</strong>
-            </li>
-            <li>
-              <van-icon name="success" class="check" />{{ t("vip_plan_lifetime_f1") }}
-            </li>
-            <li>
-              <van-icon name="success" class="check" />{{ t("vip_plan_lifetime_f2") }}
-            </li>
-          </ul>
-          <button
-            type="button"
-            class="btn btn--primary btn--lg plan-card__btn"
-            :disabled="!!submittingPlan"
-            @click="handleSubscribe('lifetime')"
-          >
-            {{
-              submittingPlan === "lifetime"
-                ? t("btn_processing")
-                : t("vip_plan_lifetime_btn")
-            }}
-          </button>
-        </div>
-
-        <!-- 🌈 订阅 VIP 卡片 -->
-        <div v-if="showSubscription" class="plan-card plan-card--subscription">
-          <div class="plan-card__badge">🌈 Subscription</div>
+        <div class="plan-card plan-card--plus">
+          <div class="plan-card__badge">✦ Plus</div>
           <h3 class="plan-card__title">{{ t("vip_plan_sub_title") }}</h3>
           <div class="plan-card__price">
             <span class="symbol">$</span>
@@ -255,6 +191,8 @@ watch(visible, (open) => {
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f1") }}</li>
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f2") }}</li>
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f3") }}</li>
+            <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f4") }}</li>
+            <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f5") }}</li>
           </ul>
           <button
             type="button"
@@ -337,12 +275,7 @@ watch(visible, (open) => {
   background: @surface;
   overflow: hidden;
 
-  &--lifetime {
-    border-color: #00bfff;
-    background: linear-gradient(180deg, fade(#00bfff, 5%) 0%, @surface 100%);
-  }
-
-  &--subscription {
+  &--plus {
     border-color: #f1c40f;
     background: linear-gradient(180deg, fade(#f1c40f, 5%) 0%, @surface 100%);
   }
@@ -360,10 +293,7 @@ watch(visible, (open) => {
     transform: rotate(45deg);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
-    .plan-card--lifetime & {
-      background: #00bfff;
-    }
-    .plan-card--subscription & {
+    .plan-card--plus & {
       background: #f1c40f;
     }
   }
@@ -419,10 +349,6 @@ watch(visible, (open) => {
       font-size: 16px;
       margin-top: 2px;
       flex-shrink: 0;
-    }
-    .highlight {
-      color: #00bfff;
-      font-weight: 600;
     }
   }
 

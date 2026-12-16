@@ -87,12 +87,6 @@ function matchMonthDay(dateStr: string | null | undefined): boolean {
 
 function initFestivalEffect() {
   if (import.meta.server) return
-  // 👇 只有终身 VIP 才触发生日特效
-  if (!props.pet.owner?.isLifetimeVip) {
-    festivalType.value = null
-    festivalParticles.value = []
-    return
-  }
 
   // 生日优先
   if (matchMonthDay(props.pet.birthday)) {
@@ -115,7 +109,7 @@ onMounted(() => {
 })
 
 watch(
-  () => [props.pet.birthday, props.pet.leaveDate, props.pet.owner?.isLifetimeVip] as const,
+  () => [props.pet.birthday, props.pet.leaveDate] as const,
   () => initFestivalEffect()
 )
 </script>
@@ -123,9 +117,8 @@ watch(
 <template>
   <NuxtLink
     :to="getPetUrl(pet)"
-    class="pet-card"
-    :class="{ 'is-vip-panel': pet.owner?.isLifetimeVip }"
-    :style="getEffectStyle(pet.owner?.isLifetimeVip)"
+    class="pet-card is-vip-panel"
+    :style="getEffectStyle(true)"
   >
     <!-- 👇 生日 / 忌日 特效层 -->
     <div
@@ -148,7 +141,7 @@ watch(
     </div>
 
     <!-- 头像带特效边框 -->
-    <div class="pet-card__avatar-wrap avatar-effect" :class="getEffectClass(pet.owner?.isLifetimeVip)">
+    <div class="pet-card__avatar-wrap avatar-effect" :class="getEffectClass(true)">
       <!-- 👇 替换为 OssImg，并传入 80x80 的尺寸 -->
       <OssImg
         class="pet-card__avatar"
@@ -165,17 +158,12 @@ watch(
       <div class="pet-card__name">
         {{ pet.name }}
         
-        <!-- 👇 名字旁的微型 VIP 标识 -->
-        <span v-if="pet.owner?.isVip" class="pet-card__vip-badge">
-          <span
-            v-if="pet.owner.isLifetimeVip"
-            title="终身 VIP"
-          >💎</span>
-          <span
-            v-if="pet.owner.vipExpiresAt && new Date(pet.owner.vipExpiresAt) > new Date()"
-            title="订阅 VIP"
-          >🌈</span>
-        </span>
+        <!-- 👇 名字旁的 Plus Plan 标识 -->
+        <span
+          v-if="pet.owner.vipExpiresAt && new Date(pet.owner.vipExpiresAt) > new Date()"
+          class="pet-card__vip-badge"
+          title="Plus Plan"
+        >✦</span>
       </div>
       <div v-if="petBrief(pet)" class="pet-card__brief">
         {{ petBrief(pet) }}
