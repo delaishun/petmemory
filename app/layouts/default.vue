@@ -16,6 +16,9 @@ const isLoggedIn = computed(() => !!user.value);
 const loginModalVisible = ref(false);
 const loginModalMode = ref<"login" | "register">("login");
 
+// ---------- 问题反馈弹窗 ----------
+const feedbackModalVisible = ref(false);
+
 function openLogin(mode: "login" | "register" = "login") {
   loginModalMode.value = mode;
   loginModalVisible.value = true;
@@ -241,6 +244,17 @@ const year = new Date().getFullYear();
           </div>
         </div>
 
+        <!-- 问题反馈 -->
+        <div class="site-footer__feedback">
+          <button
+            type="button"
+            class="site-footer__feedback-btn"
+            @click="feedbackModalVisible = true"
+          >
+            {{ t("footer_feedback") }}
+          </button>
+        </div>
+
         <!-- 友情链接 -->
         <div class="site-footer__friendly">
           <div class="site-footer__friendly-title">{{ t("footer_friendly_links") }}</div>
@@ -273,6 +287,9 @@ const year = new Date().getFullYear();
       :initial-mode="loginModalMode"
       @success="loginModalVisible = false"
     />
+
+    <!-- ============ 问题反馈弹窗 ============ -->
+    <FeedbackModal v-model="feedbackModalVisible" />
   </div>
 </template>
 
@@ -594,6 +611,32 @@ const year = new Date().getFullYear();
       border-color: @accent;
       transform: translateY(-2px);
       box-shadow: 0 4px 12px fade(@accent, 35%);
+    }
+  }
+
+  &__feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: @sp-2;
+  }
+
+  &__feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    font-family: @font-sans;
+    font-size: @fs-sm;
+    color: @ink-2;
+    background: transparent;
+    border: 1px solid @border-strong;
+    border-radius: @radius;
+    cursor: pointer;
+    transition: all @dur-fast ease;
+
+    &:hover {
+      color: @accent;
+      border-color: @accent;
     }
   }
 
