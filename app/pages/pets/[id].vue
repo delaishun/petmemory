@@ -245,11 +245,12 @@ const isOwner = computed(
 
 // ============================================================
 // 宠物入住 / 拜访宠物 CTA（参考首页）
+// 自己的宠物页不显示这两个按钮
 // 未登录 或 已登录但没有宠物 → 显示「宠物入住」
-// 已登录且已有宠物 → 显示「拜访宠物」
+// 已登录且已有宠物（且不是自己的宠物页） → 显示「拜访宠物」
 // ============================================================
-const showAddPetBtn = computed(() => !me.value || (me.value.petCount ?? 0) === 0);
-const showVisitPetBtn = computed(() => !!me.value && (me.value.petCount ?? 0) > 0);
+const showAddPetBtn = computed(() => !isOwner.value && (!me.value || (me.value.petCount ?? 0) === 0));
+const showVisitPetBtn = computed(() => !isOwner.value && !!me.value && (me.value.petCount ?? 0) > 0);
 const loginModalVisible = ref(false);
 const addPetModalVisible = ref(false);
 
