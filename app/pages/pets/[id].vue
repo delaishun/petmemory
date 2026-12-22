@@ -1538,6 +1538,43 @@ async function handleExportHtml() {
     const exportLayer = documentClone.querySelector("#export-image-container");
     if (exportLayer) exportLayer.remove();
 
+    const collectedCss: string[] = [];
+    for (const styleLink of Array.from(document.querySelectorAll('link[rel="stylesheet"]'))) {
+      const href = styleLink.getAttribute("href");
+      if (!href) continue;
+      try {
+        const absolute = new URL(href, location.href).href;
+        const res = await fetch(absolute, { mode: "cors" });
+        if (!res.ok) continue;
+        const text = (await res.text()).replace(
+          /url\(\s*(['"]?)([^'"\)]+)\1\s*\)/g,
+          (_m, _q: string, u: string) => {
+            if (u.startsWith("data:") || /^https?:\/\//i.test(u)) return `url(${u})`;
+            try {
+              return `url("${new URL(u, absolute).href}")`;
+            } catch {
+              return `url(${u})`;
+            }
+          }
+        );
+        collectedCss.push(`/* ${absolute} */\n${text}`);
+      } catch (err) {
+        console.warn("导出：抓取 CSS 失败", href, err);
+      }
+    }
+    document.querySelectorAll("style").forEach((s) => {
+      if (s.textContent) collectedCss.push(s.textContent);
+    });
+
+    const headClone = documentClone.querySelector("head");
+    headClone?.querySelectorAll('link[rel="stylesheet"], style').forEach((el) => el.remove());
+    if (headClone && collectedCss.length) {
+      const styleEl = document.createElement("style");
+      styleEl.setAttribute("data-exported", "true");
+      styleEl.textContent = collectedCss.join("\n");
+      headClone.insertBefore(styleEl, headClone.firstChild);
+    }
+
     const zip = new JSZip();
     const imgFolder = zip.folder("images");
     const images = Array.from(documentClone.querySelectorAll("img"));
@@ -1569,6 +1606,7 @@ async function handleExportHtml() {
           const filename = `img_${imgIndex++}.${ext}`;
           imgFolder?.file(filename, blob);
           img.setAttribute("src", `./images/${filename}`);
+          img.removeAttribute("srcset");
         }
       } catch (err) {
         console.warn("部分图片下载失败，将保留原链接", src, err);
