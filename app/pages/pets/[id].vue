@@ -14,6 +14,7 @@ import GenerateVideoModal from "~/components/GenerateVideoModal.vue";
 import VideoCoverCard from "~/components/VideoCoverCard.vue";
 import VideoPlayerModal from "~/components/VideoPlayerModal.vue";
 import { uploadToOss, buildFilename } from "~/utils/upload";
+import AddPetModal from "~/components/AddPetModal.vue";
 
 // ============================================================
 // 国际化 & 特效逻辑
@@ -241,6 +242,42 @@ const isLoggedIn = computed(() => !!me.value);
 const isOwner = computed(
   () => !!me.value && !!pet.value && me.value.id === pet.value.owner.id
 );
+
+// ============================================================
+// 宠物入住 / 拜访宠物 CTA（参考首页）
+// 未登录 或 已登录但没有宠物 → 显示「宠物入住」
+// 已登录且已有宠物 → 显示「拜访宠物」
+// ============================================================
+const showAddPetBtn = computed(() => !me.value || (me.value.petCount ?? 0) === 0);
+const showVisitPetBtn = computed(() => !!me.value && (me.value.petCount ?? 0) > 0);
+const loginModalVisible = ref(false);
+const addPetModalVisible = ref(false);
+
+function handleAddPetClick() {
+  if (!me.value) {
+    loginModalVisible.value = true;
+    return;
+  }
+  addPetModalVisible.value = true;
+}
+
+function handleVisitPetClick() {
+  const user = me.value;
+  if (!user) return;
+  const url = getPetUrl({
+    name: user.firstPetName ?? undefined,
+    slug: user.firstPetSlug ?? undefined,
+  });
+  if (url) navigateTo(url);
+}
+
+async function onPetCreated(pet: PetPublic) {
+  try {
+    const fresh = await $api<{ user: AuthUser | null }>("/api/auth/me");
+    if (fresh.user) me.value = fresh.user;
+  } catch {}
+  await navigateTo(`/pets/${pet.slug ?? pet.id}`);
+}
 
 // 背景/特效/音乐已下放给所有用户，始终启用
 const isLifetimeVipPet = computed(() => true);
@@ -2293,6 +2330,22 @@ useHead(() => {
               {{ t("pet_send_gift") }}
             </button>
             <button
+              v-if="showAddPetBtn"
+              type="button"
+              class="btn btn--lg"
+              @click="handleAddPetClick"
+            >
+              {{ t("home_add_pet_cta") }}
+            </button>
+            <button
+              v-else-if="showVisitPetBtn"
+              type="button"
+              class="btn btn--lg"
+              @click="handleVisitPetClick"
+            >
+              {{ t("home_visit_pet_cta") }}
+            </button>
+            <button
               v-if="isOwner"
               type="button"
               class="btn btn--lg"
@@ -2496,6 +2549,10 @@ useHead(() => {
       :user="me"
       @success="onUpgradeVipSuccess"
     />
+
+    <!-- 宠物入住 / 拜访宠物 CTA 相关弹窗 -->
+    <LoginModal v-model="loginModalVisible" />
+    <AddPetModal v-model="addPetModalVisible" @success="onPetCreated" />
 
     <!-- 👇 新增：视频播放弹窗 -->
     <VideoPlayerModal
