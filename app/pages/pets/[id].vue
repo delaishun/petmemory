@@ -1609,7 +1609,26 @@ async function handleExportHtml() {
     if (headClone && collectedCss.length) {
       const styleEl = document.createElement("style");
       styleEl.setAttribute("data-exported", "true");
-      styleEl.textContent = collectedCss.join("\n");
+      // 导出修复样式：OssImg 默认 width:100%/height:100% 在合并 CSS 后会覆盖
+      // 父组件给头像限定的固定尺寸（如聊天气泡 32px 头像），导致头像以固有宽度
+      // 参与 flex 布局（min-width:auto 阻止压缩），把气泡挤成逐字竖排。
+      // 这里用 !important 强制固定尺寸的头像在导出页中正确生效。
+      const exportFixCss = `
+/* === 导出修复（export fix）=== */
+.chat-msg__avatar {
+  width: 32px !important;
+  height: 32px !important;
+  flex-shrink: 0 !important;
+}
+.chat-msg {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.chat-msg__bubble {
+  min-width: 0 !important;
+}
+`;
+      styleEl.textContent = collectedCss.join("\n") + "\n" + exportFixCss;
       headClone.insertBefore(styleEl, headClone.firstChild);
     }
 

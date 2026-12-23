@@ -89,7 +89,7 @@ export default {
   footer_pricing: '价格说明',
   footer_social: '社交媒体',
   footer_friendly_links: '友情链接',
-  footer_feedback: '问题反馈',
+  footer_feedback: '反馈',
   feedback_title: '问题反馈',
   feedback_subtitle: '你的建议会帮助我们做得更好',
   feedback_email_label: '邮箱',
