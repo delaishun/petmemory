@@ -27,16 +27,40 @@ const form = reactive({
   content: '',
   slug: '',
   isPublished: 1, // 1=发布 0=草稿
+  topicId: 1, // 主题（决定所属分类），默认 general
 })
 
 const loading = ref(false)
 const submitting = ref(false)
 
 // ============================================================
+// 主题下拉选项（后台 GET /api/articles/admin/topics）
+// ============================================================
+interface TopicOption {
+  id: number
+  slug: string
+  names: { zh?: string; en?: string; es?: string }
+}
+const topicOptions = ref<TopicOption[]>([])
+
+// ============================================================
 // 初始化：编辑模式回填数据
 // ============================================================
 onMounted(async () => {
   if (!isAdmin.value) return
+
+  // 先拉取全部启用主题（新建/编辑都需要下拉选项）
+  try {
+    const topicsRes = await $api<{ topics?: TopicOption[] } | TopicOption[]>(
+      '/api/articles/admin/topics'
+    )
+    topicOptions.value = Array.isArray(topicsRes)
+      ? topicsRes
+      : topicsRes.topics || []
+  } catch (err) {
+    console.error('加载主题列表失败:', err)
+  }
+
   if (isEditing.value) {
     loading.value = true
     try {
@@ -46,6 +70,7 @@ onMounted(async () => {
         content: string
         slug: string
         isPublished: number
+        topicId?: number
       }>(`/api/articles/admin/${articleId.value}`)
       
       form.title = res.title
@@ -53,6 +78,7 @@ onMounted(async () => {
       form.content = res.content
       form.isPublished = res.isPublished
       form.slug = res.slug
+      form.topicId = res.topicId || 1
     } catch (err: any) {
       showToast(err?.data?.error || '加载文章失败')
       router.push('/petadm')
@@ -122,6 +148,7 @@ async function handleSubmit() {
       content: form.content,
       slug: finalSlug,
       isPublished: form.isPublished,
+      topicId: form.topicId,
     }
 
     if (isEditing.value) {
@@ -204,6 +231,16 @@ useHead({
               placeholder="输入文章标题"
               maxlength="200"
             />
+          </div>
+
+          <div class="field">
+            <label class="field__label">所属主题 <span class="required">*</span></label>
+            <select v-model="form.topicId" class="input">
+              <option v-for="tp in topicOptions" :key="tp.id" :value="tp.id">
+                {{ tp.names?.zh || tp.names?.en || tp.names?.es }}
+              </option>
+            </select>
+            <p class="field__hint">主题决定所属分类；未选择时默认归入“全部文章”。</p>
           </div>
 
           <div class="field">

@@ -540,6 +540,7 @@ export default {
   article_read: '阅读',
   article_load_more: '显示更多文章',
   article_end_tip: '已经到底啦',
+  article_topic_more: '更多',
 
   admin_panel: '管理后台',
   admin_title: '管理控制台',

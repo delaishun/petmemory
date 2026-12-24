@@ -555,6 +555,7 @@ export default {
   article_read: 'Leer',
   article_load_more: 'Mostrar más artículos',
   article_end_tip: 'Has llegado al final',
+  article_topic_more: 'Más',
   article_share_title: 'Compartir este artículo',
   article_comments_title: 'Comentarios',
   article_comment_placeholder: 'Deja un comentario... (Máx. 600 caracteres)',

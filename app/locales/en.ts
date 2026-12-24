@@ -540,6 +540,7 @@ export default {
   article_read: 'Read',
   article_load_more: 'Show more articles',
   article_end_tip: 'You have reached the end',
+  article_topic_more: 'More',
 
   admin_panel: 'Admin Panel',
   admin_title: 'Admin Console',

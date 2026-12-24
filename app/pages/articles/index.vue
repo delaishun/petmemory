@@ -5,10 +5,15 @@ import { useI18n } from '~/composables/useI18n'
 // ============================================================
 // 初始化与类型
 // ============================================================
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { $api } = useNuxtApp()
 
-const PAGE_SIZE = 20
+const PER_TOPIC = 10
+
+// ============================================================
+// 类型：分类 → 主题 → 文章
+// ============================================================
+interface Names { zh?: string; en?: string; es?: string }
 
 interface ArticleListItem {
   id: number
@@ -18,58 +23,70 @@ interface ArticleListItem {
   createdAt: string
 }
 
-interface ArticleListResponse {
+// 主题节点：后端 GET /api/articles?perTopic=10 返回的结构
+interface TopicNode {
+  id: number
+  slug: string
+  names: Names
   items: ArticleListItem[]
   total: number
+  hasMore: boolean
+}
+
+interface CategoryNode {
+  id: number
+  slug: string
+  names: Names
+  topics: TopicNode[]
+}
+
+interface CategoriesResponse {
+  categories: CategoryNode[]
+}
+
+// 后端 names 是 {zh,en,es}；前端 locale 是 en|es|cn，做一次映射
+const NAME_KEY_MAP: Record<string, 'zh' | 'en' | 'es'> = { en: 'en', es: 'es', cn: 'zh' }
+function localizeNames(names: Names): string {
+  return names?.[NAME_KEY_MAP[locale.value]] || names?.en || names?.zh || ''
 }
 
 // ============================================================
-// 数据获取与分页逻辑
+// SSR 初始数据：一次性拿到 分类 → 主题 → 每主题前 10 篇
 // ============================================================
-// 1. 初始获取第一页数据 (SSR)，解构出 pending 状态
-const { data: initialData, pending } = await useAsyncData<ArticleListResponse>(
-  'articles:list:first',
-  () => $api<ArticleListResponse>(`/api/articles?limit=${PAGE_SIZE}&offset=0`)
+const { data, pending } = await useAsyncData<CategoriesResponse>(
+  'articles:tree',
+  () => $api<CategoriesResponse>(`/api/articles?perTopic=${PER_TOPIC}`)
 )
 
-// 2. 用于存放“加载更多”的额外数据
-const extraItems = ref<ArticleListItem[]>([])
-const extraTotal = ref(0)
+const categories = computed(() => data.value?.categories ?? [])
 
-// 3. 组合所有文章列表
-const items = computed(() => {
-  const firstItems = initialData.value?.items || []
-  return [...firstItems, ...extraItems.value]
-})
+// 全空：所有主题都没有文章时显示空状态
+const isCompletelyEmpty = computed(
+  () =>
+    !pending.value &&
+    categories.value.every((c) => c.topics.every((tp) => tp.items.length === 0))
+)
 
-// 4. 组合总数量
-const total = computed(() => {
-  return extraTotal.value || initialData.value?.total || 0
-})
+// ============================================================
+// 每个主题独立的“加载更多”（按主题调 /topics/:id/more）
+// ============================================================
+const loadingTopicIds = ref<number[]>([])
 
-// 加载更多相关状态
-const loadingMore = ref(false)
-
-// 5. 是否还有更多数据
-const hasMore = computed(() => items.value.length < total.value)
-
-// 加载更多
-async function loadMore() {
-  if (loadingMore.value || !hasMore.value) return
-
-  loadingMore.value = true
+async function loadMore(topic: TopicNode) {
+  if (loadingTopicIds.value.includes(topic.id) || !topic.hasMore) return
+  loadingTopicIds.value.push(topic.id)
   try {
-    const res = await $api<ArticleListResponse>(
-      `/api/articles?limit=${PAGE_SIZE}&offset=${items.value.length}`
+    const res = await $api<{ items: ArticleListItem[]; hasMore: boolean }>(
+      `/api/articles/topics/${topic.id}/more`,
+      { params: { offset: topic.items.length, limit: PER_TOPIC } }
     )
-    // 追加数据（用 ref 追加，不修改 computed）
-    extraItems.value = [...extraItems.value, ...res.items]
-    extraTotal.value = res.total
-  } catch (err: any) {
-    // 可以在这里加一个 Toast 提示
+    // ref 内嵌套对象是响应式的，直接往 items 追加即可
+    topic.items.push(...res.items)
+    topic.hasMore = res.hasMore
+  } catch (err) {
     console.error('加载更多文章失败:', err)
   } finally {
-    loadingMore.value = false
+    loadingTopicIds.value = loadingTopicIds.value.filter((id) => id !== topic.id)
   }
 }
 
@@ -131,58 +148,67 @@ useHead({
     </div>
 
     <!-- 空状态 -->
-    <div v-else-if="items.length === 0" class="empty-state">
+    <div v-else-if="isCompletelyEmpty" class="empty-state">
       <van-icon name="notes-o" size="48" class="empty-icon" />
       <p>{{ t('article_empty') }}</p>
     </div>
 
-    <!-- 文章网格列表 -->
-    <div v-else class="article-grid">
-      <NuxtLink
-        v-for="item in items"
-        :key="item.id"
-        :to="`/articles/${item.slug}`"
-        class="article-card"
-      >
-        <div class="article-card__img-wrap">
-          <!-- 👇 替换为 OssImg -->
-          <OssImg 
-            :src="item.imageUrl || defaultArticleCover" 
-            :alt="item.title" 
-            :width="600"
-            aspect-ratio="16/9"
-          />
-        </div>
-        <div class="article-card__content">
-          <h2 class="article-card__title">{{ item.title }}</h2>
-          <div class="article-card__footer">
-            <time class="article-card__date">
-              {{ new Date(item.createdAt).toLocaleDateString() }}
-            </time>
-            <span class="article-card__read-more">
-              {{ t('article_read') }} <van-icon name="arrow" />
-            </span>
+    <!-- 分类 → 主题 → 文章 -->
+    <template v-else>
+      <section v-for="category in categories" :key="category.id" class="category-block">
+        <h2 class="category-title">{{ localizeNames(category.names) }}</h2>
+
+        <div v-for="topic in category.topics" :key="topic.id" class="topic-block">
+          <h3 class="topic-title">{{ localizeNames(topic.names) }}</h3>
+
+          <div class="article-grid">
+            <NuxtLink
+              v-for="item in topic.items"
+              :key="item.id"
+              :to="`/articles/${item.slug}`"
+              class="article-card"
+            >
+              <div class="article-card__img-wrap">
+                <OssImg
+                  :src="item.imageUrl || defaultArticleCover"
+                  :alt="item.title"
+                  :width="600"
+                  aspect-ratio="16/9"
+                />
+              </div>
+              <div class="article-card__content">
+                <h4 class="article-card__title">{{ item.title }}</h4>
+                <div class="article-card__footer">
+                  <time class="article-card__date">
+                    {{ new Date(item.createdAt).toLocaleDateString() }}
+                  </time>
+                  <span class="article-card__read-more">
+                    {{ t('article_read') }} <van-icon name="arrow" />
+                  </span>
+                </div>
+              </div>
+            </NuxtLink>
+          </div>
+
+          <!-- 主题级“更多”按钮：该主题文章超过 10 篇时显示 -->
+          <div v-if="topic.hasMore" class="topic-more-wrap">
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              :disabled="loadingTopicIds.includes(topic.id)"
+              @click="loadMore(topic)"
+            >
+              <van-loading
+                v-if="loadingTopicIds.includes(topic.id)"
+                size="14"
+                color="#fff"
+              />
+              {{ t('article_topic_more') }}
+            </button>
           </div>
         </div>
-      </NuxtLink>
-    </div>
-
-    <!-- 加载更多 -->
-    <div v-if="hasMore" class="load-more-wrap">
-      <button 
-        type="button"
-        class="btn btn--primary btn--lg" 
-        :disabled="loadingMore" 
-        @click="loadMore"
-      >
-        {{ loadingMore ? t('pets_loading') : t('article_load_more') }}
-      </button>
-    </div>
-    
-    <!-- 底部提示 -->
-    <div v-else-if="items.length > 0" class="end-tip">
-      - {{ t('article_end_tip') }} -
-    </div>
+      </section>
+    </template>
   </div>
 </template>
 
@@ -339,19 +365,39 @@ useHead({
 }
 
 // ============================================================
-// 加载更多
+// 分类 / 主题 标题
 // ============================================================
-.load-more-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: @sp-7;
+.category-block {
+  margin-bottom: @sp-8;
 }
 
-.end-tip {
-  text-align: center;
-  margin-top: @sp-7;
-  font-size: @fs-sm;
-  color: @ink-3;
-  letter-spacing: 0.1em;
+.category-title {
+  font-family: @font-serif;
+  font-size: @fs-xl;
+  font-weight: 700;
+  color: @ink-1;
+  margin: 0 0 @sp-5;
+  padding-bottom: @sp-2;
+  border-bottom: 2px solid @accent;
+  display: inline-block;
+}
+
+.topic-block {
+  margin-bottom: @sp-6;
+}
+
+.topic-title {
+  font-size: @fs-base;
+  font-weight: 600;
+  color: @ink-2;
+  margin: 0 0 @sp-3;
+  padding-left: @sp-2;
+  border-left: 3px solid @accent;
+}
+
+.topic-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: @sp-5;
 }
 </style>
