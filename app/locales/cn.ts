@@ -528,6 +528,8 @@ export default {
   article_back_to_list: '返回文章列表',
   article_divider_text: '陪伴是最长情的告白',
   article_read_more: '阅读更多',
+  article_similar_articles: '相关文章',
+  article_related_pets: '相关宠物纪念馆',
   seo_tag_memorial: '宠物纪念',
   seo_tag_past: '宠物往事',
   seo_tag_memory: '宠物回忆',

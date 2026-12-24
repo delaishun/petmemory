@@ -60,11 +60,16 @@ const { data, pending } = await useAsyncData<CategoriesResponse>(
 
 const categories = computed(() => data.value?.categories ?? [])
 
+// 只展示有文章的主题；主题全部为空的分类也一并隐藏
+const visibleCategories = computed(() =>
+  categories.value
+    .map((c) => ({ ...c, topics: c.topics.filter((tp) => tp.items.length > 0) }))
+    .filter((c) => c.topics.length > 0)
+)
+
 // 全空：所有主题都没有文章时显示空状态
 const isCompletelyEmpty = computed(
-  () =>
-    !pending.value &&
-    categories.value.every((c) => c.topics.every((tp) => tp.items.length === 0))
+  () => !pending.value && visibleCategories.value.length === 0
 )
 
 // ============================================================
@@ -155,7 +160,7 @@ useHead({
 
     <!-- 分类 → 主题 → 文章 -->
     <template v-else>
-      <section v-for="category in categories" :key="category.id" class="category-block">
+      <section v-for="category in visibleCategories" :key="category.id" class="category-block">
         <h2 class="category-title">{{ localizeNames(category.names) }}</h2>
 
         <div v-for="topic in category.topics" :key="topic.id" class="topic-block">

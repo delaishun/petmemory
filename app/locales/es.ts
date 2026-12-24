@@ -549,6 +549,8 @@ export default {
   article_back_to_list: 'Volver a artículos',
   article_divider_text: 'La compañía es la confesión más larga',
   article_read_more: 'Leer más',
+  article_similar_articles: 'Artículos similares',
+  article_related_pets: 'Páginas memoriales relacionadas',
   articles_title: 'Artículos de mascotas',
   article_page_desc: 'Historias de amor, memoria y compañía.',
   article_empty: 'Aún no se han publicado artículos.',

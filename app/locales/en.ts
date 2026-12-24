@@ -528,6 +528,8 @@ export default {
   article_back_to_list: 'Back to Articles',
   article_divider_text: 'Companionship is the longest confession',
   article_read_more: 'Read More',
+  article_similar_articles: 'Similar Articles',
+  article_related_pets: 'Related Memorial Pages',
   seo_tag_memorial: 'Pet Memorial',
   seo_tag_past: 'Pet Memories',
   seo_tag_memory: 'Pet Remembrance',

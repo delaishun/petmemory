@@ -4,6 +4,7 @@ import { useI18n } from "~/composables/useI18n";
 import { showToast, showConfirmDialog } from "vant";
 import { MdPreview } from "md-editor-v3";
 import "md-editor-v3/lib/preview.css";
+import { getPetUrl } from "~/utils/petUrl";
 import type { AuthUser } from "~/types/auth";
 
 // ============================================================
@@ -49,7 +50,29 @@ interface ArticleDetail {
   createdAt: string;
   updatedAt: string;
   likeCount: number;
+  // SEO 内链字段（后端 GET /api/articles/:slug 返回，可能缺省）
+  similarArticles?: SimilarArticle[];
+  relatedPets?: RelatedPet[];
 }
+
+// 类似文章卡片：标题即锚文本，链接 /articles/:slug
+interface SimilarArticle {
+  id: number;
+  slug: string;
+  title: string;
+  imageUrl: string;
+}
+
+// 相关宠物卡片：宠物名即锚文本，链接该宠物纪念馆页
+interface RelatedPet {
+  id: number;
+  slug: string;
+  name: string;
+  species: string;
+  avatarUrl: string;
+}
+
+const fallbackPetAvatar = "https://music.petmemory.me/default-avatar.png";
 
 interface ArticleComment {
   id: number;
@@ -550,6 +573,54 @@ async function copyShareLink() {
       <div class="article-contribute">
         <p>{{ t("article_contribute_text") }}</p>
       </div>
+
+      <!-- ============================================ -->
+      <!-- SEO 内链：类似文章（SSR 直出，真实可爬链接）    -->
+      <!-- ============================================ -->
+      <section v-if="article.similarArticles?.length" class="article-related">
+        <h3 class="article-related__title">
+          {{ t("article_similar_articles") || "Similar Articles" }}
+        </h3>
+        <div class="related-grid">
+          <NuxtLink
+            v-for="a in article.similarArticles"
+            :key="a.id"
+            :to="`/articles/${a.slug}`"
+            class="related-card"
+          >
+            <div class="related-card__img">
+              <OssImg :src="a.imageUrl || article.imageUrl" :alt="a.title" :width="200" aspect-ratio="16/9" />
+            </div>
+            <span class="related-card__title">{{ a.title }}</span>
+          </NuxtLink>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SEO 内链：相关宠物纪念馆                       -->
+      <!-- ============================================ -->
+      <section v-if="article.relatedPets?.length" class="article-related">
+        <h3 class="article-related__title">
+          {{ t("article_related_pets") || "Related Memorial Pages" }}
+        </h3>
+        <div class="related-grid related-grid--pets">
+          <NuxtLink
+            v-for="p in article.relatedPets"
+            :key="p.id"
+            :to="getPetUrl(p)"
+            class="related-card related-card--pet"
+          >
+            <OssImg
+              class="related-card__avatar"
+              :src="p.avatarUrl || fallbackPetAvatar"
+              :alt="p.name"
+              :width="56"
+              :height="56"
+            />
+            <span class="related-card__name">{{ p.name }}</span>
+          </NuxtLink>
+        </div>
+      </section>
 
       <!-- ============================================ -->
       <!-- 文章评论模块                                 -->
@@ -1121,6 +1192,99 @@ async function copyShareLink() {
     color: @ink-2;
     line-height: 1.6;
     letter-spacing: 0.02em;
+  }
+}
+
+/* SEO 内链：类似文章 / 相关宠物 */
+.article-related {
+  margin-top: @sp-7;
+
+  &__title {
+    font-family: @font-serif;
+    font-size: @fs-lg;
+    font-weight: 700;
+    color: @ink-1;
+    margin: 0 0 @sp-4;
+  }
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: @sp-3;
+
+  @media (max-width: @bp-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  &--pets {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: @sp-2;
+  background: @surface-2;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: @sp-2;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color @dur-fast ease, transform @dur-fast ease;
+
+  &:hover {
+    border-color: @accent;
+    transform: translateY(-2px);
+
+    .related-card__title,
+    .related-card__name {
+      color: @accent;
+    }
+  }
+
+  &__img {
+    border-radius: @radius-sm;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__title {
+    font-size: @fs-sm;
+    font-weight: 600;
+    color: @ink-1;
+    line-height: 1.4;
+    .line-2();
+    transition: color @dur-fast ease;
+  }
+
+  &--pet {
+    flex-direction: row;
+    align-items: center;
+    gap: @sp-2;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: @surface;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-size: @fs-sm;
+    font-weight: 600;
+    color: @ink-1;
+    transition: color @dur-fast ease;
   }
 }
 

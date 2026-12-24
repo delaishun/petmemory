@@ -35,6 +35,69 @@ const loading = ref(false)
 const submitting = ref(false)
 
 // ============================================================
+// 关联宠物（SEO 内链，手工绑定，上限 6 只）
+// ============================================================
+const MAX_RELATED_PETS = 6
+
+interface BoundPet {
+  id: number
+  slug?: string
+  name: string
+  species?: string
+  avatarUrl?: string
+}
+
+const relatedPets = ref<BoundPet[]>([])
+const petSearchName = ref('')
+const petSearchResults = ref<BoundPet[]>([])
+const petSearching = ref(false)
+// 回显失败时置 true，保存时跳过 PUT，避免误清空已有绑定
+const relatedLoadFailed = ref(false)
+
+function isPetBound(id: number) {
+  return relatedPets.value.some((p) => p.id === id)
+}
+
+function addRelatedPet(pet: BoundPet) {
+  if (isPetBound(pet.id)) return
+  if (relatedPets.value.length >= MAX_RELATED_PETS) {
+    showToast(`最多绑定 ${MAX_RELATED_PETS} 只宠物`)
+    return
+  }
+  relatedPets.value.push(pet)
+}
+
+function removeRelatedPet(id: number) {
+  relatedPets.value = relatedPets.value.filter((p) => p.id !== id)
+}
+
+function moveRelatedPet(index: number, dir: -1 | 1) {
+  const target = index + dir
+  if (target < 0 || target >= relatedPets.value.length) return
+  const list = [...relatedPets.value]
+  ;[list[index], list[target]] = [list[target], list[index]]
+  relatedPets.value = list
+}
+
+async function searchPets() {
+  const name = petSearchName.value.trim()
+  if (!name) {
+    showToast('请输入宠物名字')
+    return
+  }
+  petSearching.value = true
+  try {
+    petSearchResults.value = await $api<BoundPet[]>(
+      `/api/pets/admin/search?name=${encodeURIComponent(name)}`
+    )
+  } catch (err: any) {
+    showToast(err?.data?.error || '搜索失败')
+  } finally {
+    petSearching.value = false
+  }
+}
+
+// ============================================================
 // 分类 / 主题下拉选项（后台 GET /api/articles/admin/categories 与 /admin/topics）
 // ============================================================
 interface I18nNames {
@@ -126,6 +189,17 @@ onMounted(async () => {
     } finally {
       loading.value = false
     }
+
+    // 回显已绑定的关联宠物（失败不阻塞编辑，仅标记避免误清空）
+    try {
+      const res = await $api<{ items: BoundPet[] }>(
+        `/api/articles/admin/${articleId.value}/related-pets`
+      )
+      relatedPets.value = res.items || []
+    } catch (err) {
+      relatedLoadFailed.value = true
+      console.error('加载关联宠物失败:', err)
+    }
   }
 })
 
@@ -197,12 +271,26 @@ async function handleSubmit() {
         method: 'PATCH',
         body: payload,
       })
+      // 同步保存关联宠物（回显失败时跳过，避免误清空已有绑定）
+      if (!relatedLoadFailed.value) {
+        await $api(`/api/articles/admin/${articleId.value}/related-pets`, {
+          method: 'PUT',
+          body: { petIds: relatedPets.value.map((p) => p.id) },
+        })
+      }
       showToast({ type: 'success', message: '文章已更新' })
     } else {
-      await $api('/api/articles', {
+      const created = await $api<{ id: number }>('/api/articles', {
         method: 'POST',
         body: payload,
       })
+      // 新文章仅在管理员已添加关联宠物时才写绑定表
+      if (relatedPets.value.length > 0 && created.id) {
+        await $api(`/api/articles/admin/${created.id}/related-pets`, {
+          method: 'PUT',
+          body: { petIds: relatedPets.value.map((p) => p.id) },
+        })
+      }
       showToast({ type: 'success', message: '文章已发布' })
     }
     router.push('/petadm')
@@ -343,6 +431,54 @@ useHead({
                 存为草稿
               </label>
             </div>
+          </div>
+
+          <!-- 关联宠物：SEO 内链，最多 6 只，列表顺序即详情页展示顺序 -->
+          <div class="field">
+            <label class="field__label">
+              关联宠物 <span class="field__count">{{ relatedPets.length }}/{{ MAX_RELATED_PETS }}</span>
+            </label>
+            <div class="pet-picker">
+              <input
+                v-model="petSearchName"
+                type="text"
+                class="input"
+                placeholder="输入宠物名搜索"
+                @keyup.enter="searchPets"
+              />
+              <button type="button" class="btn btn--sm" :disabled="petSearching" @click="searchPets">
+                {{ petSearching ? '...' : '搜索' }}
+              </button>
+            </div>
+
+            <!-- 搜索结果 -->
+            <ul v-if="petSearchResults.length" class="pet-search-results">
+              <li v-for="p in petSearchResults" :key="p.id">
+                <span class="pet-search-results__name">{{ p.name }}（{{ p.species || 'pet' }}）</span>
+                <button
+                  type="button"
+                  class="btn btn--sm"
+                  :disabled="isPetBound(p.id)"
+                  @click="addRelatedPet(p)"
+                >
+                  {{ isPetBound(p.id) ? '已添加' : '添加' }}
+                </button>
+              </li>
+            </ul>
+
+            <!-- 已绑定列表 -->
+            <ul v-if="relatedPets.length" class="related-pet-list">
+              <li v-for="(p, index) in relatedPets" :key="p.id" class="related-pet-item">
+                <img v-if="p.avatarUrl" :src="p.avatarUrl" class="related-pet-item__avatar" alt="" />
+                <span class="related-pet-item__name">{{ p.name }}</span>
+                <span class="related-pet-item__ops">
+                  <button type="button" :disabled="index === 0" title="上移" @click="moveRelatedPet(index, -1)">↑</button>
+                  <button type="button" :disabled="index === relatedPets.length - 1" title="下移" @click="moveRelatedPet(index, 1)">↓</button>
+                  <button type="button" class="is-danger" title="移除" @click="removeRelatedPet(p.id)">✕</button>
+                </span>
+              </li>
+            </ul>
+            <p class="field__hint">最多绑定 {{ MAX_RELATED_PETS }} 只，按此顺序展示在文章详情页；留空则自动按热度推荐公开宠物。</p>
           </div>
         </aside>
 
@@ -541,6 +677,101 @@ useHead({
   :deep(.md-editor) {
     border: none;
     background: @surface;
+  }
+}
+
+// ============================================================
+// 关联宠物选择器
+// ============================================================
+.field__count {
+  font-weight: 400;
+  color: @ink-3;
+  font-family: @font-mono;
+  font-size: @fs-xs;
+  margin-left: @sp-1;
+}
+
+.pet-picker {
+  display: flex;
+  gap: @sp-2;
+
+  .input { flex: 1; min-width: 0; }
+}
+
+.pet-search-results {
+  list-style: none;
+  margin: @sp-2 0 0;
+  padding: 0;
+  border: 1px solid @border;
+  border-radius: @radius-sm;
+  max-height: 180px;
+  overflow-y: auto;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: @sp-2;
+    padding: @sp-1 @sp-2;
+    font-size: @fs-sm;
+
+    & + li { border-top: 1px dashed @border; }
+  }
+
+  &__name { color: @ink-2; }
+}
+
+.related-pet-list {
+  list-style: none;
+  margin: @sp-2 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: @sp-1;
+}
+
+.related-pet-item {
+  display: flex;
+  align-items: center;
+  gap: @sp-2;
+  padding: @sp-1 @sp-2;
+  background: @surface-2;
+  border-radius: @radius-sm;
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font-size: @fs-sm;
+    color: @ink-1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__ops {
+    display: inline-flex;
+    gap: 2px;
+
+    button {
+      border: none;
+      background: none;
+      color: @ink-3;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 12px;
+      border-radius: @radius-sm;
+
+      &:hover:not(:disabled) { background: @border; color: @ink-1; }
+      &:disabled { opacity: 0.4; cursor: default; }
+      &.is-danger { color: @danger; }
+    }
   }
 }
 </style>
