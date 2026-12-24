@@ -27,6 +27,7 @@ const form = reactive({
   content: '',
   slug: '',
   isPublished: 1, // 1=发布 0=草稿
+  categoryId: 1, // 所属分类（仅用于联动过滤主题下拉，提交时不传）
   topicId: 1, // 主题（决定所属分类），默认 general
 })
 
@@ -34,14 +35,50 @@ const loading = ref(false)
 const submitting = ref(false)
 
 // ============================================================
-// 主题下拉选项（后台 GET /api/articles/admin/topics）
+// 分类 / 主题下拉选项（后台 GET /api/articles/admin/categories 与 /admin/topics）
 // ============================================================
+interface I18nNames {
+  zh?: string
+  en?: string
+  es?: string
+}
+
 interface TopicOption {
   id: number
+  categoryId: number
   slug: string
-  names: { zh?: string; en?: string; es?: string }
+  names: I18nNames
 }
+
+interface CategoryOption {
+  id: number
+  slug: string
+  names: I18nNames
+  isActive: number
+}
+
 const topicOptions = ref<TopicOption[]>([])
+const categoryOptions = ref<CategoryOption[]>([])
+
+// 当前分类下的启用主题（中文显示）
+const topicOptionsForCategory = computed(() =>
+  topicOptions.value.filter((tp) => tp.categoryId === form.categoryId)
+)
+
+// 分类中文名（找不到时回退英文/西语）
+function categoryNameOf(cid: number): string {
+  const c = categoryOptions.value.find((x) => x.id === cid)
+  return c?.names?.zh || c?.names?.en || c?.names?.es || `#${cid}`
+}
+
+// 切换分类时，自动把主题重置为该分类下第一个启用主题
+watch(
+  () => form.categoryId,
+  (cid) => {
+    const first = topicOptions.value.find((tp) => tp.categoryId === cid)
+    form.topicId = first?.id ?? 1
+  }
+)
 
 // ============================================================
 // 初始化：编辑模式回填数据
@@ -49,16 +86,17 @@ const topicOptions = ref<TopicOption[]>([])
 onMounted(async () => {
   if (!isAdmin.value) return
 
-  // 先拉取全部启用主题（新建/编辑都需要下拉选项）
+  // 并行拉取分类 + 启用主题（两个下拉都需要）
   try {
-    const topicsRes = await $api<{ topics?: TopicOption[] } | TopicOption[]>(
-      '/api/articles/admin/topics'
-    )
-    topicOptions.value = Array.isArray(topicsRes)
-      ? topicsRes
-      : topicsRes.topics || []
+    const [catsRes, topicsRes] = await Promise.all([
+      $api<{ items: CategoryOption[] }>('/api/articles/admin/categories'),
+      $api<{ items: TopicOption[] }>('/api/articles/admin/topics'),
+    ])
+    // 分类下拉只保留启用中的
+    categoryOptions.value = (catsRes.items || []).filter((c) => c.isActive === 1)
+    topicOptions.value = topicsRes.items || []
   } catch (err) {
-    console.error('加载主题列表失败:', err)
+    console.error('加载分类/主题列表失败:', err)
   }
 
   if (isEditing.value) {
@@ -79,6 +117,9 @@ onMounted(async () => {
       form.isPublished = res.isPublished
       form.slug = res.slug
       form.topicId = res.topicId || 1
+      // 由主题反推所属分类，让分类下拉正确回显
+      const owner = topicOptions.value.find((tp) => tp.id === form.topicId)
+      if (owner) form.categoryId = owner.categoryId
     } catch (err: any) {
       showToast(err?.data?.error || '加载文章失败')
       router.push('/petadm')
@@ -234,9 +275,19 @@ useHead({
           </div>
 
           <div class="field">
+            <label class="field__label">所属分类 <span class="required">*</span></label>
+            <select v-model="form.categoryId" class="input">
+              <option v-for="c in categoryOptions" :key="c.id" :value="c.id">
+                {{ c.names?.zh || c.names?.en || c.names?.es }}
+              </option>
+            </select>
+            <p class="field__hint">先选择分类，再从该分类下挑选主题。</p>
+          </div>
+
+          <div class="field">
             <label class="field__label">所属主题 <span class="required">*</span></label>
             <select v-model="form.topicId" class="input">
-              <option v-for="tp in topicOptions" :key="tp.id" :value="tp.id">
+              <option v-for="tp in topicOptionsForCategory" :key="tp.id" :value="tp.id">
                 {{ tp.names?.zh || tp.names?.en || tp.names?.es }}
               </option>
             </select>

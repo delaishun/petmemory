@@ -10,6 +10,7 @@ const isAdmin = computed(() => !!user.value && user.value.isAdmin)
 // 👇 菜单配置加入推广管理
 const menuItems = computed(() => [
   { key: 'articles', label: '文章管理', icon: 'notes-o', to: '/petadm' },
+  { key: 'categories', label: '分类主题', icon: 'apps-o', to: '/petadm/categories' },
   { key: 'pets', label: '宠物管理', icon: 'friends-o', to: '/petadm/pets' },
   { key: 'users', label: '用户管理', icon: 'manager-o', to: '/petadm/users' },
   { key: 'orders', label: '订单管理', icon: 'orders-o', to: '/petadm/orders' },
@@ -22,6 +23,7 @@ const route = useRoute()
 
 // 👇 优化当前激活菜单的判断逻辑，加入 promo
 const currentMenu = computed(() => {
+  if (route.path.includes('/petadm/categories')) return 'categories'
   if (route.path.includes('/petadm/feedback')) return 'feedback'
   if (route.path.includes('/petadm/videos')) return 'videos'
   if (route.path.includes('/petadm/promo')) return 'promo' // 👈 新增
