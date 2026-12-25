@@ -243,6 +243,13 @@ const isOwner = computed(
   () => !!me.value && !!pet.value && me.value.id === pet.value.owner.id
 );
 
+// 管理员标识（登录信息 AuthUser 中已包含 isAdmin 字段）
+const isAdmin = computed(() => !!me.value?.isAdmin);
+
+// 动态视频管理：主人或管理员均可进入。
+// 管理员生成视频时，后端扣减的是管理员自己（request.user.id）的 vnum，与宠物主人无关。
+const canManageVideos = computed(() => isOwner.value || isAdmin.value);
+
 // ============================================================
 // 宠物入住 / 拜访宠物 CTA（参考首页）
 // 自己的宠物页不显示这两个按钮
@@ -432,7 +439,7 @@ const pendingVideoData = ref<{ id: number; tempUrl: string; aspectRatio: string 
 );
 
 async function checkPendingVideo() {
-  if (!isOwner.value) return;
+  if (!canManageVideos.value) return;
   try {
     const res = await $api<{ data: any }>(`/api/pets/${slug.value}/videos/pending`);
     if (res?.data) {
@@ -2035,14 +2042,14 @@ useHead(() => {
 
         <!-- Living Memories 动态回忆区 -->
         <section
-          v-if="isOwner || (petVideos && petVideos.length > 0)"
+          v-if="canManageVideos || (petVideos && petVideos.length > 0)"
           class="pet-living-memories"
         >
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("living_memories") }}</h2>
               <button
-                v-if="isOwner && petVideos && petVideos.length"
+                v-if="canManageVideos && petVideos && petVideos.length"
                 type="button"
                 class="pet-album__edit-btn"
                 :class="{ 'is-active': videoEditMode }"
@@ -2055,7 +2062,7 @@ useHead(() => {
           </div>
 
           <div class="video-grid">
-            <div v-if="isOwner && (!petVideos || petVideos.length === 0 || videoEditMode)" class="video-create-card" @click="handleCreateVideo">
+            <div v-if="canManageVideos && (!petVideos || petVideos.length === 0 || videoEditMode)" class="video-create-card" @click="handleCreateVideo">
               <van-icon name="plus" class="create-icon" />
               <span>{{ t('create_memory_video') }}</span>
             </div>
