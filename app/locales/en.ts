@@ -1,4 +1,4 @@
-﻿// app/locales/en.ts
+// app/locales/en.ts
 export default {
   // 全局
   app_name: 'Pet Memory',
@@ -53,6 +53,8 @@ export default {
   pet_album: 'Album',
   pet_gifts: 'Gifts Received',
   pet_messages: 'Messages',
+  pet_related_articles: 'Related Articles',
+  pet_related_pets: 'Related Pets',
   pet_leave_msg: 'Leave a Message',
   pet_send_gift: 'Send Gift',
   pet_edit_info: 'Edit Info',

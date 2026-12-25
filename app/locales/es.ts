@@ -53,6 +53,8 @@ export default {
   pet_album: 'Álbum',
   pet_gifts: 'Regalos recibidos',
   pet_messages: 'Mensajes',
+  pet_related_articles: 'Artículos relacionados',
+  pet_related_pets: 'Mascotas relacionadas',
   pet_leave_msg: 'Dejar un mensaje',
   pet_send_gift: 'Enviar regalo',
   pet_edit_info: 'Editar información',

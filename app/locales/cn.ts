@@ -1,4 +1,4 @@
-﻿// app/locales/cn.ts
+// app/locales/cn.ts
 export default {
   // 全局
   app_name: '宠忆',
@@ -53,6 +53,8 @@ export default {
   pet_album: '相册',
   pet_gifts: '收到的礼物',
   pet_messages: '留言',
+  pet_related_articles: '相关文章',
+  pet_related_pets: '相关宠物',
   pet_leave_msg: '留言',
   pet_send_gift: '赠礼',
   pet_edit_info: '信息编辑',
