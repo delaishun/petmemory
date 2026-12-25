@@ -60,14 +60,22 @@ const mergedStyle = computed(() => {
 })
 
 /**
+ * OSS 域名白名单：官方域名 + 本项目 CDN 自定义域名（img.petmemory.me）
+ * 只有命中的 URL 才追加 image_process 处理参数；其它链接（本地图、外链）原样返回
+ */
+const OSS_HOSTS = ['aliyuncs.com', 'img.petmemory.me']
+function isOssUrl(url: string): boolean {
+  return OSS_HOSTS.some((h) => url.includes(h))
+}
+
+/**
  * 给 OSS URL 追加 image_process 参数
  * @param baseUrl 原始 URL
  * @param dpr     设备像素比（用于生成 1x / 2x / 3x）
  */
 function buildUrl(baseUrl: string, dpr: number): string {
   if (!baseUrl) return ''
-  // 只对阿里云 OSS 链接追加参数；其它链接（本地图、外链）原样返回
-  if (!baseUrl.includes('aliyuncs.com')) return baseUrl
+  if (!isOssUrl(baseUrl)) return baseUrl
 
   const ops: string[] = []
 
@@ -116,7 +124,7 @@ const displaySrc = computed(() => {
 const displaySrcset = computed(() => {
   if (isError.value) return undefined
   if (!props.width || !props.src) return undefined
-  if (!props.src.includes('aliyuncs.com')) return undefined
+  if (!isOssUrl(props.src)) return undefined
 
   // 1x / 2x / 3x 三档
   return [1, 2, 3]
