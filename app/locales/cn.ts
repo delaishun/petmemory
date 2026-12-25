@@ -724,6 +724,11 @@ export default {
   article_comment_no_more: '没有更多评论了',
   article_comment_char_count: '{n}/600',
 
+  article_species_links_label: '探索纪念馆：',
+  article_species_links_dog: '狗狗纪念馆',
+  article_species_links_cat: '猫咪纪念馆',
+  article_species_links_other: '其他宠物',
+
   article_contribute_text: '若您也有关于爱宠的回忆故事，欢迎投稿至 fczx1999@gmail.com，我们将在收到后第一时间为您发布。',
 
   lifetime_vip_sub_expired: '您是终身 VIP，但 宠物对话专属订阅已过期，续费订阅即可继续和 ta 聊天。', // 👈 新增

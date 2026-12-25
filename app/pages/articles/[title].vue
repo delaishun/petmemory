@@ -537,10 +537,10 @@ async function copyShareLink() {
 
         <!-- 物种纪念馆内链：把文章流量导流到纪念馆页 -->
         <div class="article-species-links">
-          <span class="article-species-links__label">Explore memorial pages:</span>
-          <NuxtLink to="/dog-memorial" class="article-species-links__item">🐕 Dog Memorials</NuxtLink>
-          <NuxtLink to="/cat-memorial" class="article-species-links__item">🐈 Cat Memorials</NuxtLink>
-          <NuxtLink to="/bird-memorial" class="article-species-links__item">🐾 Other Pets</NuxtLink>
+          <span class="article-species-links__label">{{ t('article_species_links_label') }}</span>
+          <NuxtLink to="/dog-memorial" class="article-species-links__item">🐕 {{ t('article_species_links_dog') }}</NuxtLink>
+          <NuxtLink to="/cat-memorial" class="article-species-links__item">🐈 {{ t('article_species_links_cat') }}</NuxtLink>
+          <NuxtLink to="/bird-memorial" class="article-species-links__item">🐾 {{ t('article_species_links_other') }}</NuxtLink>
         </div>
 
         <!-- 按钮并排布局 -->
@@ -1147,6 +1147,10 @@ async function copyShareLink() {
       background: @accent-soft;
     }
   }
+}
+
+.article-species-links {
+  margin-bottom: @sp-6;
 }
 
 .article-actions {

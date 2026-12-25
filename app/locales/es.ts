@@ -570,6 +570,12 @@ export default {
   article_comment_load_more: 'Cargar más comentarios',
   article_comment_no_more: 'No hay más comentarios',
   article_comment_char_count: '{n}/600',
+
+  article_species_links_label: 'Explora las páginas memoriales:',
+  article_species_links_dog: 'Monumento de perros',
+  article_species_links_cat: 'Monumento de gatos',
+  article_species_links_other: 'Otras mascotas',
+
   article_contribute_text: 'Si tienes una historia de monumento de mascota para compartir, escríbenos a fczx1999@gmail.com.',
 
   seo_tag_memorial: 'Monumento de mascota',

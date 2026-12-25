@@ -722,6 +722,11 @@ export default {
   article_comment_no_more: 'No more comments',
   article_comment_char_count: '{n}/600',
 
+  article_species_links_label: 'Explore memorial pages:',
+  article_species_links_dog: 'Dog Memorials',
+  article_species_links_cat: 'Cat Memorials',
+  article_species_links_other: 'Other Pets',
+
   article_contribute_text: 'If you have a pet memorial story to share, please email us at fczx1999@gmail.com. We will publish it as soon as we receive it.',
 
   lifetime_vip_sub_expired: 'You are a Lifetime VIP, but your Chat subscription has expired. Renew your subscription to continue chatting with them.', // 👈 新增
