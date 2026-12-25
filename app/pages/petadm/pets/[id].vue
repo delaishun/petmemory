@@ -90,7 +90,7 @@ function isArticleBound(id: number) {
 function addRelatedArticle(article: BoundArticle) {
   if (isArticleBound(article.id)) return
   if (relatedArticles.value.length >= MAX_RELATED) {
-    showToast(最多绑定  篇文章)
+    showToast(`最多绑定 ${MAX_RELATED} 篇文章`)
     return
   }
   relatedArticles.value.push(article)
@@ -117,7 +117,7 @@ async function searchArticles() {
   }
   articleSearching.value = true
   try {
-    const res = await <{ items: BoundArticle[] }>('/api/articles/admin/list?limit=50&offset=0')
+    const res = await $api<{ items: BoundArticle[] }>('/api/articles/admin/list?limit=50&offset=0')
     const kw = title.toLowerCase()
     articleSearchResults.value = (res.items || [])
       .filter((a) => (a.title || '').toLowerCase().includes(kw))
@@ -136,7 +136,7 @@ function isPetBound(id: number) {
 function addRelatedPet(pet: BoundPet) {
   if (isPetBound(pet.id)) return
   if (relatedPets.value.length >= MAX_RELATED) {
-    showToast(最多绑定  只宠物)
+    showToast(`最多绑定 ${MAX_RELATED} 只宠物`)
     return
   }
   relatedPets.value.push(pet)
@@ -162,8 +162,8 @@ async function searchPets() {
   }
   petSearching.value = true
   try {
-    petSearchResults.value = await <BoundPet[]>(
-      /api/pets/admin/search?name=
+    petSearchResults.value = await $api<BoundPet[]>(
+      `/api/pets/admin/search?name=${encodeURIComponent(name)}`
     )
   } catch (err: any) {
     showToast(err?.data?.error || '搜索失败')
@@ -174,8 +174,8 @@ async function searchPets() {
 
 async function loadRelations() {
   try {
-    const res = await <{ items?: BoundArticle[] } | BoundArticle[]>(
-      /api/pets/admin//related-articles
+    const res = await $api<{ items?: BoundArticle[] } | BoundArticle[]>(
+      `/api/pets/admin/${petId}/related-articles`
     )
     relatedArticles.value = unwrapList<BoundArticle>(res)
   } catch (err) {
@@ -183,8 +183,8 @@ async function loadRelations() {
     console.error('加载关联文章失败:', err)
   }
   try {
-    const res = await <{ items?: BoundPet[] } | BoundPet[]>(
-      /api/pets/admin//related-pets
+    const res = await $api<{ items?: BoundPet[] } | BoundPet[]>(
+      `/api/pets/admin/${petId}/related-pets`
     )
     relatedPets.value = unwrapList<BoundPet>(res)
   } catch (err) {
@@ -202,11 +202,11 @@ async function saveRelations() {
   savingRelations.value = true
   try {
     await Promise.all([
-      (/api/pets/admin//related-articles, {
+      $api(`/api/pets/admin/${petId}/related-articles`, {
         method: 'PUT',
         body: { articleIds: relatedArticles.value.map((a) => a.id) },
       }),
-      (/api/pets/admin//related-pets, {
+      $api(`/api/pets/admin/${petId}/related-pets`, {
         method: 'PUT',
         body: { petIds: relatedPets.value.map((p) => p.id) },
       }),
