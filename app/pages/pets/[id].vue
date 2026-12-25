@@ -2325,57 +2325,6 @@ useHead(() => {
             </p>
           </div>
         </section>
-        <!-- ============================================ -->
-        <!-- SEO 内链：相关文章（SSR 直出，真实可爬链接）     -->
-        <!-- ============================================ -->
-        <section v-if="pet.relatedArticles?.length" class="pet-related">
-          <div class="section-title">
-            <div class="section-title__left">
-              <h2 class="section-title__main">{{ t("pet_related_articles") }}</h2>
-            </div>
-          </div>
-          <div class="related-grid">
-            <NuxtLink
-              v-for="a in pet.relatedArticles"
-              :key="a.id"
-              :to="/articles/"
-              class="related-card"
-            >
-              <div v-if="a.imageUrl" class="related-card__img">
-                <OssImg :src="a.imageUrl" :alt="a.title" :width="200" aspect-ratio="16/9" />
-              </div>
-              <span class="related-card__title">{{ a.title }}</span>
-            </NuxtLink>
-          </div>
-        </section>
-
-        <!-- ============================================ -->
-        <!-- SEO 内链：相关宠物纪念馆                        -->
-        <!-- ============================================ -->
-        <section v-if="pet.relatedPets?.length" class="pet-related">
-          <div class="section-title">
-            <div class="section-title__left">
-              <h2 class="section-title__main">{{ t("pet_related_pets") }}</h2>
-            </div>
-          </div>
-          <div class="related-grid related-grid--pets">
-            <NuxtLink
-              v-for="p in pet.relatedPets"
-              :key="p.id"
-              :to="getPetUrl(p)"
-              class="related-card related-card--pet"
-            >
-              <OssImg
-                class="related-card__avatar"
-                :src="p.avatarUrl || defaultPetAvatar"
-                :alt="p.name"
-                :width="56"
-                :height="56"
-              />
-              <span class="related-card__name">{{ p.name }}</span>
-            </NuxtLink>
-          </div>
-        </section>
         <!-- 操作区 -->
         <div class="pet-actions">
           <div class="pet-actions__row">
@@ -2474,6 +2423,58 @@ useHead(() => {
             </button>
           </div>
         </div>
+
+        <!-- ============================================ -->
+        <!-- SEO 内链：相关文章（SSR 直出，真实可爬链接）     -->
+        <!-- ============================================ -->
+        <section v-if="pet.relatedArticles?.length" class="pet-related">
+          <div class="section-title">
+            <div class="section-title__left">
+              <h2 class="section-title__main">{{ t("pet_related_articles") }}</h2>
+            </div>
+          </div>
+          <div class="related-grid">
+            <NuxtLink
+              v-for="a in pet.relatedArticles"
+              :key="a.id"
+              :to="`/articles/${a.slug}`"
+              class="related-card"
+            >
+              <div v-if="a.imageUrl" class="related-card__img">
+                <OssImg :src="a.imageUrl" :alt="a.title" :width="200" aspect-ratio="16/9" />
+              </div>
+              <span class="related-card__title">{{ a.title }}</span>
+            </NuxtLink>
+          </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SEO 内链：相关宠物纪念馆                        -->
+        <!-- ============================================ -->
+        <section v-if="pet.relatedPets?.length" class="pet-related">
+          <div class="section-title">
+            <div class="section-title__left">
+              <h2 class="section-title__main">{{ t("pet_related_pets") }}</h2>
+            </div>
+          </div>
+          <div class="related-grid related-grid--pets">
+            <NuxtLink
+              v-for="p in pet.relatedPets"
+              :key="p.id"
+              :to="getPetUrl(p)"
+              class="related-card related-card--pet"
+            >
+              <OssImg
+                class="related-card__avatar"
+                :src="p.avatarUrl || defaultPetAvatar"
+                :alt="p.name"
+                :width="56"
+                :height="56"
+              />
+              <span class="related-card__name">{{ p.name }}</span>
+            </NuxtLink>
+          </div>
+        </section>
       </template>
     </div>
 
