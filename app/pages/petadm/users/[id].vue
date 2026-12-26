@@ -1,6 +1,6 @@
 <!-- app/pages/petadm/users/[id].vue -->
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { showToast, showConfirmDialog } from 'vant'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -12,6 +12,14 @@ const userId = Number(route.params.id)
 // ============================================================
 // 类型
 // ============================================================
+interface AdminUserPet {
+  id: number
+  name: string
+  avatarUrl: string | null
+  bgpic: string | null
+  slug: string
+}
+
 interface AdminUserDetail {
   id: number
   nickname: string
@@ -24,6 +32,7 @@ interface AdminUserDetail {
   point: number
   vnum: number
   createdAt: string
+  pets: AdminUserPet[]
 }
 
 interface GiftItem {
@@ -60,13 +69,21 @@ const gifts = ref<GiftItem[]>([])
 const selectedGiftId = ref<number | ''>('')
 const giftQuantity = ref(1)
 
+// 发送欢迎邮件相关
+const pets = ref<AdminUserPet[]>([])
+const selectedPetId = ref<number | null>(null)
+const sendingEmail = ref(false)
+
 // ============================================================
 // 初始化加载
 // ============================================================
 async function loadUser() {
   loading.value = true
   try {
-    user.value = await $api<AdminUserDetail>(`/api/users/admin/${userId}`)
+    const detail = await $api<AdminUserDetail>(`/api/users/admin/${userId}`)
+    user.value = detail
+    pets.value = detail.pets || []
+    selectedPetId.value = pets.value.length ? pets.value[0].id : null
   } catch (err: any) {
     showToast(err?.data?.error || '加载用户信息失败')
     router.push('/petadm/users')
@@ -272,6 +289,75 @@ async function handleSendGift() {
   }
 }
 
+// ============================================================
+// 6. 发送欢迎邮件
+// ============================================================
+const selectedPet = computed(
+  () => pets.value.find(p => p.id === selectedPetId.value) || null
+)
+
+function escapeHtml(s: string) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+const emailContent = computed(() => {
+  const pet = selectedPet.value
+  const name = pet?.name || 'your beloved companion'
+  const safeName = escapeHtml(name)
+  const memorialUrl = pet?.slug ? `https://petmemory.me/pet/${pet.slug}` : null
+  const hasBg = !!pet?.bgpic
+
+  const text = [
+    'Hello,',
+    '',
+    `Thank you for bringing your beloved pet ${name} to Pet Memory. Even as time passes, we know how deeply you still miss them—grief has no timeline, and that love lasts forever.`,
+    '',
+    `Whenever you want to feel close to ${name} again, you're welcome to visit their memorial page.`,
+    `You can leave ${name} a message, chat with ${name}, and send ${name} little gifts.`,
+    memorialUrl ? `${name}'s memorial: ${memorialUrl}` : '',
+    '',
+    'Warmly,',
+    'The Pet Memory Team',
+  ].join('\n')
+
+  const html = `
+    <div style="background:#FBEEDF;padding:32px;font-family:Georgia,'Times New Roman',serif;color:#3a2e24;max-width:560px;margin:0 auto;border-radius:8px;line-height:1.7;">
+      <p style="margin:0 0 16px;">Hello,</p>
+      <p style="margin:0 0 16px;">Thank you for bringing your beloved pet <strong style="color:#A66039;">${safeName}</strong> to Pet Memory. Even as time passes, we know how deeply you still miss them—grief has no timeline, and that love lasts forever.</p>
+      <p style="margin:0 0 16px;">Whenever you want to feel close to ${safeName} again, you're welcome to visit their memorial page.</p>
+      <p style="margin:0 0 16px;">You can leave ${safeName} a message, chat with ${safeName}, and send ${safeName} little gifts.</p>
+      ${memorialUrl ? `<p style="margin:0 0 16px;">${safeName}'s memorial: <a href="${memorialUrl}" style="color:#A66039;text-decoration:underline;">${memorialUrl}</a></p>` : ''}
+      ${hasBg ? `<img src="cid:petbg" alt="pet background" style="width:100%;border-radius:8px;margin:8px 0 16px;display:block;" />` : ''}
+      <p style="margin:0;">Warmly,<br/>The Pet Memory Team</p>
+    </div>
+  `
+
+  return { subject: 'Thinking of you and your sweet pet', html, text }
+})
+
+async function handleSendWelcomeEmail() {
+  if (!user.value?.email) return showToast('该用户暂无邮箱，无法发送')
+  if (sendingEmail.value) return
+  sendingEmail.value = true
+  try {
+    const email = emailContent.value
+    await $api(`/api/users/admin/${userId}/welcome-email`, {
+      method: 'POST',
+      body: {
+        petId: selectedPet.value?.id ?? null,
+        subject: email.subject,
+        html: email.html,
+        text: email.text,
+      },
+    })
+    showToast({ type: 'success', message: '欢迎邮件已发送' })
+  } catch (err: any) {
+    showToast(err?.data?.error || '发送失败')
+  } finally {
+    sendingEmail.value = false
+  }
+}
+
 // 头像兜底
 const defaultAvatar = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#F5EEE4"/><circle cx="20" cy="16" r="7" fill="#DCD0BF"/><path d="M6 40c0-8 6-12 14-12s14 4 14 12z" fill="#DCD0BF"/></svg>`)
 </script>
@@ -435,6 +521,47 @@ const defaultAvatar = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmln
             赠送
           </button>
         </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 6. 发送欢迎邮件区 -->
+      <div class="manage-section">
+        <div class="section-title">
+          <h3>发送欢迎邮件</h3>
+          <span class="section-desc">向用户发送一封温暖的欢迎邮件，可附上宠物背景图。</span>
+        </div>
+
+        <div class="email-user-info">
+          <van-icon name="en-o" />
+          <span>{{ user.email || '该用户暂无邮箱' }}</span>
+        </div>
+
+        <div v-if="pets.length" class="pet-list">
+          <button
+            v-for="p in pets"
+            :key="p.id"
+            class="pet-card"
+            :class="{ active: selectedPetId === p.id }"
+            @click="selectedPetId = p.id"
+          >
+            <img :src="p.avatarUrl || defaultAvatar" class="pet-card__avatar" />
+            <div class="pet-card__info">
+              <div class="pet-card__name">{{ p.name }}</div>
+              <div class="pet-card__bg">背景图：{{ p.bgpic || '暂无背景图' }}</div>
+            </div>
+          </button>
+        </div>
+        <div v-else class="pet-empty">暂无宠物（邮件将使用通用称呼，无背景图附件）</div>
+
+        <div class="email-preview">
+          <div class="email-preview__subject"><strong>标题：</strong>{{ emailContent.subject }}</div>
+          <div class="email-preview__body" v-html="emailContent.html"></div>
+        </div>
+
+        <button class="btn btn--primary" :disabled="sendingEmail || !user.email" @click="handleSendWelcomeEmail">
+          {{ sendingEmail ? '发送中...' : '发送欢迎邮件' }}
+        </button>
       </div>
 
     </div>
@@ -643,6 +770,88 @@ const defaultAvatar = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmln
   .gift-select {
     min-width: 200px;
     cursor: pointer;
+  }
+}
+
+// 发送欢迎邮件
+.email-user-info {
+  display: flex;
+  align-items: center;
+  gap: @sp-2;
+  margin-bottom: @sp-4;
+  font-size: @fs-sm;
+  color: @ink-2;
+}
+
+.pet-list {
+  display: flex;
+  gap: @sp-3;
+  flex-wrap: wrap;
+  margin-bottom: @sp-4;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  gap: @sp-3;
+  padding: @sp-2 @sp-3;
+  background: @surface;
+  border: 2px solid @border;
+  border-radius: @radius;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color @dur-fast ease;
+
+  &:hover { border-color: fade(@accent, 40%); }
+  &.active { border-color: @accent; background: fade(@accent, 6%); }
+
+  &__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid @border;
+  }
+  &__name {
+    font-size: @fs-sm;
+    font-weight: 600;
+    color: @ink-1;
+  }
+  &__bg {
+    font-size: 11px;
+    color: @ink-3;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.pet-empty {
+  padding: @sp-3 @sp-4;
+  background: @surface-2;
+  border: 1px dashed @border;
+  border-radius: @radius;
+  font-size: @fs-sm;
+  color: @ink-3;
+  margin-bottom: @sp-4;
+}
+
+.email-preview {
+  border: 1px solid @border;
+  border-radius: @radius;
+  overflow: hidden;
+  margin-bottom: @sp-4;
+
+  &__subject {
+    padding: @sp-2 @sp-3;
+    background: @surface-2;
+    font-size: @fs-sm;
+    color: @ink-2;
+    border-bottom: 1px solid @border;
+  }
+  &__body {
+    font-size: @fs-sm;
   }
 }
 </style>
