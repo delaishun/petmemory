@@ -25,22 +25,23 @@ interface AdminUserListResponse {
 // ============================================================
 const { $api } = useNuxtApp()
 const searchName = ref('')
+const activeQuery = ref('')
 const users = ref<AdminUserItem[]>([])
 const total = ref(0)
 const loading = ref(false)
 
 const currentPage = ref(1)
-const PAGE_SIZE = 20
+const PAGE_SIZE_INITIAL = 10
+const PAGE_SIZE_SEARCH = 20
+const pageSize = computed(() =>
+  activeQuery.value ? PAGE_SIZE_SEARCH : PAGE_SIZE_INITIAL
+)
 
 // ============================================================
 // 数据加载
 // ============================================================
 async function handleSearch() {
-  if (!searchName.value.trim()) {
-    showToast('请输入用户昵称')
-    return
-  }
-  loading.value = true
+  activeQuery.value = searchName.value.trim()
   currentPage.value = 1
   await loadUsers()
 }
@@ -48,9 +49,14 @@ async function handleSearch() {
 async function loadUsers() {
   loading.value = true
   try {
-    const offset = (currentPage.value - 1) * PAGE_SIZE
+    const offset = (currentPage.value - 1) * pageSize.value
+    const params = new URLSearchParams({
+      limit: String(pageSize.value),
+      offset: String(offset),
+    })
+    if (activeQuery.value) params.set('nickname', activeQuery.value)
     const res = await $api<AdminUserListResponse>(
-      `/api/users/admin/search?nickname=${encodeURIComponent(searchName.value.trim())}&limit=${PAGE_SIZE}&offset=${offset}`
+      `/api/users/admin/search?${params.toString()}`
     )
     users.value = res.items
     total.value = res.total
@@ -101,7 +107,7 @@ const defaultAvatar =
 // ============================================================
 // 分页
 // ============================================================
-const totalPages = computed(() => Math.ceil(total.value / PAGE_SIZE))
+const totalPages = computed(() => Math.ceil(total.value / pageSize.value))
 
 function changePage(page: number) {
   if (page < 1 || page > totalPages.value) return
@@ -109,10 +115,9 @@ function changePage(page: number) {
   loadUsers()
 }
 
-// 初始化清空状态
+// 初始加载：拉取最近注册的 10 个用户
 onMounted(() => {
-  searchName.value = ''
-  users.value = []
+  loadUsers()
 })
 </script>
 
@@ -145,7 +150,7 @@ onMounted(() => {
     </div>
 
     <!-- 空状态 -->
-    <div v-else-if="users.length === 0 && searchName" class="admin-empty">
+    <div v-else-if="users.length === 0" class="admin-empty">
       <van-icon name="search" size="48" color="#ccc" />
       <p>没有找到匹配的用户</p>
     </div>
