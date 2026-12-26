@@ -8,10 +8,11 @@
  * 生成的处理命令通过 x-oss-process 参数传给 OSS：
  *   https://img.petmemory.me/pet_photos/xxx.webp?x-oss-process=image/crop,center,200,200
  *
- * 注意：本项目 <OssImg> 组件用的是 image_process（下划线），
- * 但 OSS 标准协议是 x-oss-process。两者等价：
- *   x-oss-process=image/crop,center,200,200
- *   x-oss-process=image/resize,w_800
+ * 重要：x-oss-process 是 OSS 原生图片处理参数。
+ *   image_process（下划线）是阿里云 DCDN/全站加速 的参数，
+ *   本项目 img.petmemory.me 是 OSS 直连自定义域名（CDN 加速未配置），
+ *   只认 x-oss-process，不认 image_process。
+ *   <OssImg> 组件现已统一使用 x-oss-process，与本文件保持一致。
  */
 
 const OSS_PROCESS_PARAM = 'x-oss-process='

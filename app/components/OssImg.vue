@@ -4,7 +4,7 @@ import { computed, onMounted, ref, watch, useAttrs } from 'vue'
 
 /**
  * OSS 图片组件
- * - 自动为 OSS 链接追加 image_process 参数（resize / format / quality）
+ * - 自动为 OSS 链接追加 x-oss-process 参数（crop / resize / quality / format）
  * - 根据 width 自动生成 1x/2x/3x srcset，Retina 屏自动加载高清图
  * - 加载效果：骨架屏波浪 + 图片从模糊到清晰的 1 秒过渡
  * - 非 OSS 链接（如本地图片、外链）优雅降级，不加任何参数
@@ -61,7 +61,7 @@ const mergedStyle = computed(() => {
 
 /**
  * OSS 域名白名单：官方域名 + 本项目 CDN 自定义域名（img.petmemory.me）
- * 只有命中的 URL 才追加 image_process 处理参数；其它链接（本地图、外链）原样返回
+ * 只有命中的 URL 才追加 x-oss-process 处理参数；其它链接（本地图、外链）原样返回
  */
 const OSS_HOSTS = ['aliyuncs.com', 'img.petmemory.me']
 function isOssUrl(url: string): boolean {
@@ -69,7 +69,7 @@ function isOssUrl(url: string): boolean {
 }
 
 /**
- * 给 OSS URL 追加 image_process 参数
+ * 给 OSS URL 追加 x-oss-process 参数
  * @param baseUrl 原始 URL
  * @param dpr     设备像素比（用于生成 1x / 2x / 3x）
  */
@@ -79,23 +79,13 @@ function buildUrl(baseUrl: string, dpr: number): string {
 
   const ops: string[] = []
 
-  // 1. 格式转换
-  if (props.format) {
-    ops.push(`format,${props.format}`)
-  }
-
-  // 2. 质量
-  if (props.quality) {
-    ops.push(`quality,q_${props.quality}`)
-  }
-
-  // 3. 中心裁剪（必须在 resize 之前执行）
+  // 1. 中心裁剪（必须在 resize 之前执行）
   if (props.crop) {
     const size = props.crop === true ? 200 : props.crop
     ops.push(`crop,center,${size},${size}`)
   }
 
-  // 4. 尺寸
+  // 2. 尺寸
   if (props.width || props.height) {
     const w = props.width ? `w_${Math.round(props.width * dpr)}` : ''
     const h = props.height ? `h_${Math.round(props.height * dpr)}` : ''
@@ -109,9 +99,21 @@ function buildUrl(baseUrl: string, dpr: number): string {
     }
   }
 
+  // 3. 质量
+  if (props.quality) {
+    ops.push(`quality,q_${props.quality}`)
+  }
+
+  // 4. 格式转换
+  if (props.format) {
+    ops.push(`format,${props.format}`)
+  }
+
   if (ops.length === 0) return baseUrl
   const sep = baseUrl.includes('?') ? '&' : '?'
-  return `${baseUrl}${sep}image_process=${ops.join('/')}`
+  // img.petmemory.me 绑定 OSS 直连（非 DCDN），须用 OSS 原生 x-oss-process
+  // 操作链必须以 image/ 开头，与 oss-crop.ts 对齐
+  return `${baseUrl}${sep}x-oss-process=image/${ops.join('/')}`
 }
 
 // 主 src（1x）
