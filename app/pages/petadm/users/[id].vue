@@ -83,7 +83,7 @@ async function loadUser() {
     const detail = await $api<AdminUserDetail>(`/api/users/admin/${userId}`)
     user.value = detail
     pets.value = detail.pets || []
-    selectedPetId.value = pets.value.length ? pets.value[0].id : null
+    selectedPetId.value = pets.value[0]?.id ?? null
   } catch (err: any) {
     showToast(err?.data?.error || '加载用户信息失败')
     router.push('/petadm/users')
@@ -304,7 +304,7 @@ const emailContent = computed(() => {
   const pet = selectedPet.value
   const name = pet?.name || 'your beloved companion'
   const safeName = escapeHtml(name)
-  const memorialUrl = pet?.slug ? `https://petmemory.me/pet/${pet.slug}` : null
+  const memorialUrl = pet?.slug ? `https://petmemory.me/pets/${pet.slug}` : null
   const hasBg = !!pet?.bgpic
 
   const text = [
