@@ -60,6 +60,8 @@ export default {
   pet_edit_info: '信息编辑',
   pet_upload_photo: '相册上传',
   pet_chat: '和 ta 说句话',
+  pet_chat_action: '聊天',
+  pet_write_action: '留言',
   pet_hidden: '已隐藏',
   pet_no_bio: '主人还没有填写 ta 的信息',
 

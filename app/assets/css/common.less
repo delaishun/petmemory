@@ -327,6 +327,34 @@ a {
 
     &:hover { color: @accent; }
   }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    gap: @sp-2;
+  }
+}
+
+// 章节标题右侧的胶囊行动按钮（如「聊天」「留言」）
+.section-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  font-size: @fs-xs;
+  font-weight: 600;
+  color: @accent;
+  background: @accent-soft;
+  border: none;
+  border-radius: @radius-pill;
+  cursor: pointer;
+  transition: all @dur-fast ease;
+
+  &:hover {
+    background: @accent;
+    color: #fff;
+  }
 }
 
 // ------------------------------------------------------------

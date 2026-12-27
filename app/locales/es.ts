@@ -60,6 +60,8 @@ export default {
   pet_edit_info: 'Editar información',
   pet_upload_photo: 'Subir foto',
   pet_chat: 'Chatear',
+  pet_chat_action: 'Chatear',
+  pet_write_action: 'Escribir',
   pet_hidden: 'Oculto',
   pet_no_bio: 'El dueño aún no ha completado la información',
   pet_banned: 'Prohibido',

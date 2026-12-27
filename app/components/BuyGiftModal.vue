@@ -372,9 +372,11 @@ async function handleExchange() {
     v-model:show="visible"
     round
     position="bottom"
-    :style="{ maxHeight: '90vh', width: 'min(500px, 100%)', left: '50%', right: 'auto', translate: '-50% 0' }"
+    class="buy-gift-popup"
+    :style="{ width: 'min(500px, 100%)', left: '50%', right: 'auto', translate: '-50% 0' }"
     teleport="body"
     :close-on-click-overlay="!submitting"
+    safe-area-inset-bottom
   >
     <div class="buy-gift">
       <header class="buy-gift__header">
@@ -496,10 +498,16 @@ async function handleExchange() {
 /* 样式部分完全不变 */
 @import "~/assets/css/common.less";
 
+.buy-gift-popup {
+  max-height: 90vh;
+  max-height: 90svh;
+}
+
 .buy-gift {
   display: flex;
   flex-direction: column;
   max-height: 90vh;
+  max-height: 90svh;
   padding: @sp-5 @sp-5 @sp-4;
 
   @media (max-width: @bp-sm) {

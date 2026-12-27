@@ -60,6 +60,8 @@ export default {
   pet_edit_info: 'Edit Info',
   pet_upload_photo: 'Upload Photo',
   pet_chat: 'Chat',
+  pet_chat_action: 'Chat',
+  pet_write_action: 'Write',
   pet_hidden: 'Hidden',
   pet_no_bio: 'Owner hasn\'t filled in info yet',
 

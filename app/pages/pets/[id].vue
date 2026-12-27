@@ -2145,14 +2145,25 @@ useHead(() => {
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_chat_title") }}</h2>
             </div>
-            <button
-              v-if="isOwner && publicChat?.hasConversation"
-              type="button"
-              class="btn btn--sm pet-public-chat__toggle"
-              @click="toggleChatVisibility"
-            >
-              {{ isChatPublic ? t("chat_hide") : t("chat_show") }}
-            </button>
+            <div class="section-title__right">
+              <button
+                v-if="isOwner"
+                type="button"
+                class="section-action"
+                @click="handleChat"
+              >
+                <van-icon name="chat-o" />
+                <span>{{ t("pet_chat_action") }}</span>
+              </button>
+              <button
+                v-if="isOwner && publicChat?.hasConversation"
+                type="button"
+                class="btn btn--sm pet-public-chat__toggle"
+                @click="toggleChatVisibility"
+              >
+                {{ isChatPublic ? t("chat_hide") : t("chat_show") }}
+              </button>
+            </div>
           </div>
 
           <div class="pet-expression">
@@ -2245,9 +2256,19 @@ useHead(() => {
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_messages") }}</h2>
             </div>
-            <span v-if="messages && messages.total" class="pet-messages__count">
-              {{ t("pet_messages_count", { n: messages.total }) }}
-            </span>
+            <div class="section-title__right">
+              <button
+                type="button"
+                class="section-action"
+                @click="handleMessage"
+              >
+                <van-icon name="edit" />
+                <span>{{ t("pet_write_action") }}</span>
+              </button>
+              <span v-if="messages && messages.total" class="pet-messages__count">
+                {{ t("pet_messages_count", { n: messages.total }) }}
+              </span>
+            </div>
           </div>
 
           <div v-if="messages && messages.items.length" class="msg-list">
@@ -2351,15 +2372,6 @@ useHead(() => {
             <button
               v-if="isOwner"
               type="button"
-              class="btn btn--lg pet-actions__chat"
-              @click="handleChat"
-            >
-              <van-icon name="chat-o" />
-              <span>{{ t("pet_chat") }}</span>
-            </button>
-            <button
-              v-if="isOwner"
-              type="button"
               class="btn btn--lg pet-actions__share"
               @click="handleShare"
             >
@@ -2369,9 +2381,6 @@ useHead(() => {
           </div>
 
           <div class="pet-actions__row">
-            <button type="button" class="btn btn--lg" @click="handleMessage">
-              {{ t("pet_leave_msg") }}
-            </button>
             <button type="button" class="btn btn--lg" @click="handleGift">
               {{ t("pet_send_gift") }}
             </button>

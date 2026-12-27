@@ -76,7 +76,6 @@ const error = ref('')
 // 弹窗样式
 // ============================================================
 const popupStyle = {
-  maxHeight: '92vh',
   width: 'min(500px, 100%)',
   left: '50%',
   right: 'auto',
@@ -197,9 +196,11 @@ watch(visible, async (open) => {
     v-model:show="visible"
     round
     position="bottom"
+    class="gift-modal-popup"
     :style="popupStyle"
     :close-on-click-overlay="!submitting"
     teleport="body"
+    safe-area-inset-bottom
   >
     <div class="gift-modal">
       <header class="gift-modal__header">
@@ -288,10 +289,16 @@ watch(visible, async (open) => {
 <style scoped lang="less">
 @import "~/assets/css/common.less";
 
+.gift-modal-popup {
+  max-height: 92vh;
+  max-height: 92svh;
+}
+
 .gift-modal {
   display: flex;
   flex-direction: column;
   max-height: 92vh;
+  max-height: 92svh;
   padding: @sp-5 @sp-5 @sp-4;
 
   @media (max-width: @bp-sm) {
@@ -357,6 +364,7 @@ watch(visible, async (open) => {
   gap: @sp-2;
   overflow-y: auto;
   max-height: 52vh;
+  max-height: 52svh;
 }
 
 .gift-row {
