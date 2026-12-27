@@ -39,6 +39,8 @@ export interface AuthUser {
   firstPetSlug?: string | null
   /** 当前用户第一只宠物的名字（用于生成友好 URL） */
   firstPetName?: string | null
+  /** 当前用户第一只非隐藏宠物的头像 URL（用于"拜访宠物"按钮的圆形小头像，无头像时为 null） */
+  firstPetAvatarUrl?: string | null
 }
 
 // ============================================================

@@ -2417,6 +2417,16 @@ useHead(() => {
               class="btn btn--lg"
               @click="handleVisitPetClick"
             >
+              <OssImg
+                v-if="me?.firstPetAvatarUrl"
+                class="visit-btn__avatar"
+                :src="me.firstPetAvatarUrl"
+                :alt="me.firstPetName ?? ''"
+                :width="24"
+                :height="24"
+                :crop="24"
+                :lazy="false"
+              />
               {{ t("home_visit_pet_cta") }}
             </button>
             <button
@@ -4947,4 +4957,13 @@ useHead(() => {
     color: @ink-1;
     transition: color @dur-fast ease;
   }
+}
+
+.visit-btn__avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
 }</style>

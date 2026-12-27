@@ -627,6 +627,16 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
             class="btn btn--primary pet-cta__btn"
             @click="handleVisitPetClick"
           >
+            <OssImg
+              v-if="me?.firstPetAvatarUrl"
+              class="pet-cta__btn-avatar"
+              :src="me.firstPetAvatarUrl"
+              :alt="me.firstPetName ?? ''"
+              :width="24"
+              :height="24"
+              :crop="24"
+              :lazy="false"
+            />
             {{ t('home_visit_pet_cta') }}
             <van-icon name="arrow" />
           </button>
@@ -2359,6 +2369,15 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
     font-size: @fs-md;
     font-weight: 600;
     letter-spacing: 0.03em;
+  }
+
+  &__btn-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
   }
 }
 
