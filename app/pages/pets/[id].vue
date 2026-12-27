@@ -2246,6 +2246,15 @@ useHead(() => {
                   ownerNickname: publicChat?.ownerNickname || "",
                 })
               }}
+              <button
+                v-if="isOwner"
+                type="button"
+                class="pet-empty-link"
+                @click="handleChat"
+              >
+                <van-icon name="chat-o" />
+                <span>{{ t("pet_chat_action") }}</span>
+              </button>
             </p>
           </div>
         </section>
@@ -2343,6 +2352,10 @@ useHead(() => {
           <div v-else class="pet-messages__empty">
             <p class="pet-messages__empty-text">
               {{ isLoggedIn ? t("pet_msg_empty_owner") : t("pet_msg_empty_guest") }}
+              <button type="button" class="pet-empty-link" @click="handleMessage">
+                <van-icon name="edit" />
+                <span>{{ t("pet_write_action") }}</span>
+              </button>
             </p>
           </div>
         </section>
@@ -4003,6 +4016,30 @@ useHead(() => {
     display: flex;
     justify-content: center;
     margin-top: @sp-3;
+  }
+}
+
+// 空状态文字右侧的行动链接（如「留言」「聊天」）
+.pet-empty-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: @sp-2;
+  padding: 2px 10px;
+  font-size: @fs-sm;
+  font-weight: 600;
+  font-style: normal;
+  color: @accent;
+  background: @accent-soft;
+  border: none;
+  border-radius: @radius-pill;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: all @dur-fast ease;
+
+  &:hover {
+    background: @accent;
+    color: #fff;
   }
 }
 

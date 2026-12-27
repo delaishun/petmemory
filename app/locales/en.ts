@@ -463,6 +463,7 @@ export default {
   gift_total: 'Total: ',
   gift_min_purchase_tip: 'Min amount',
   gift_btn_pay: 'Pay Now',
+  gift_btn_hide: 'Hide',
   gift_btn_exchange: 'Exchange',
   gift_exchange_total: 'Points Cost:',
 

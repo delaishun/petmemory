@@ -250,6 +250,7 @@ export default {
   gift_total: 'Total: ',
   gift_min_purchase_tip: 'Monto mínimo',
   gift_btn_pay: 'Pagar ahora',
+  gift_btn_hide: 'Ocultar',
   gift_btn_exchange: 'Canjear',
   gift_exchange_total: 'Costo de puntos:',
   gift_no_stock: 'Agotado, compra primero',

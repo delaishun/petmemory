@@ -463,6 +463,7 @@ export default {
   gift_total: '合计：',
   gift_min_purchase_tip: '最低支付金额',
   gift_btn_pay: '去支付',
+  gift_btn_hide: '收起',
   gift_btn_exchange: '确认兑换',
   gift_exchange_total: '需消耗积分：',
 

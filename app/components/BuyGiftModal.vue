@@ -54,6 +54,12 @@ const gifts = ref<GiftPublic[]>([])
 const loading = ref(false)
 const submitting = ref(false)
 
+// 安卓移动端：面板改为全屏，确保 Pay / 兑换按钮始终可见
+const isAndroidMobile = ref(false)
+onMounted(() => {
+  isAndroidMobile.value = /Android/i.test(navigator.userAgent || '')
+})
+
 const quantities = ref<Record<string, number>>({})
 const exchangeSelections = ref<Record<string, number>>({})
 
@@ -373,6 +379,7 @@ async function handleExchange() {
     round
     position="bottom"
     class="buy-gift-popup"
+    :class="{ 'buy-gift-popup--fullscreen': isAndroidMobile }"
     :style="{ width: 'min(500px, 100%)', left: '50%', right: 'auto', translate: '-50% 0' }"
     teleport="body"
     :close-on-click-overlay="!submitting"
@@ -464,13 +471,23 @@ async function handleExchange() {
               {{ t('gift_min_purchase_tip') }} ($5.00)
             </div>
           </div>
-          <button 
-            class="btn btn--primary btn--lg buy-gift__btn" 
-            :disabled="!isPurchaseValid || submitting"
-            @click="handlePurchase"
-          >
-            {{ submitting ? t('gift_btn_sending') : t('gift_btn_pay') }}
-          </button>
+          <div class="buy-gift__actions">
+            <button
+              v-if="isAndroidMobile"
+              type="button"
+              class="btn btn--lg buy-gift__btn buy-gift__btn--ghost"
+              @click="visible = false"
+            >
+              {{ t('gift_btn_hide') }}
+            </button>
+            <button
+              class="btn btn--primary btn--lg buy-gift__btn"
+              :disabled="!isPurchaseValid || submitting"
+              @click="handlePurchase"
+            >
+              {{ submitting ? t('gift_btn_sending') : t('gift_btn_pay') }}
+            </button>
+          </div>
         </template>
 
         <template v-else>
@@ -481,13 +498,23 @@ async function handleExchange() {
               积分不足
             </div>
           </div>
-          <button 
-            class="btn btn--primary btn--lg buy-gift__btn" 
-            :disabled="!isExchangeValid || submitting"
-            @click="handleExchange"
-          >
-            {{ submitting ? t('gift_btn_sending') : t('gift_btn_exchange') }}
-          </button>
+          <div class="buy-gift__actions">
+            <button
+              v-if="isAndroidMobile"
+              type="button"
+              class="btn btn--lg buy-gift__btn buy-gift__btn--ghost"
+              @click="visible = false"
+            >
+              {{ t('gift_btn_hide') }}
+            </button>
+            <button
+              class="btn btn--primary btn--lg buy-gift__btn"
+              :disabled="!isExchangeValid || submitting"
+              @click="handleExchange"
+            >
+              {{ submitting ? t('gift_btn_sending') : t('gift_btn_exchange') }}
+            </button>
+          </div>
         </template>
       </div>
     </div>
@@ -501,6 +528,23 @@ async function handleExchange() {
 .buy-gift-popup {
   max-height: 90vh;
   max-height: 90svh;
+}
+
+// 安卓移动端：面板全屏，顶到底铺满可见区域，Pay/兑换按钮始终可见
+.buy-gift-popup--fullscreen {
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-height: none !important;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  border-radius: 0;
+
+  .buy-gift {
+    height: 100%;
+    max-height: none;
+  }
 }
 
 .buy-gift {
@@ -594,6 +638,22 @@ async function handleExchange() {
     padding-top: @sp-4;
     border-top: 1px solid @border;
     margin-top: auto;
+    gap: @sp-2;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: @sp-2;
+  }
+
+  &__btn--ghost {
+    background: @surface-2;
+    color: @ink-2;
+
+    &:hover {
+      background: @border;
+    }
   }
 
   &__total {
