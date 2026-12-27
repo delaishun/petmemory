@@ -2108,13 +2108,13 @@ useHead(() => {
           </div>
         </section>
 
-        <!-- 礼物陈列区 -->
-        <section v-if="giftItems.length" class="pet-gifts">
+        <!-- 礼物陈列区（即使无礼物也显示，末尾提供 + 入口） -->
+        <section class="pet-gifts">
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_gifts") }}</h2>
             </div>
-            <span class="pet-gifts__total">
+            <span v-if="totalGiftCount" class="pet-gifts__total">
               {{ t("pet_gifts_total", { n: totalGiftCount }) }}
             </span>
           </div>
@@ -2136,6 +2136,15 @@ useHead(() => {
                 :height="56"
               />
             </button>
+            <!-- 带圆圈的 + 按钮：点击打开赠送礼物面板 -->
+            <button
+              type="button"
+              class="gift-cell gift-cell--add"
+              :title="t('pet_send_gift')"
+              @click="handleGift"
+            >
+              <van-icon name="plus" size="26" color="#5D8A66" />
+            </button>
           </div>
         </section>
 
@@ -2144,8 +2153,6 @@ useHead(() => {
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_chat_title") }}</h2>
-            </div>
-            <div class="section-title__right">
               <button
                 v-if="isOwner"
                 type="button"
@@ -2155,6 +2162,8 @@ useHead(() => {
                 <van-icon name="chat-o" />
                 <span>{{ t("pet_chat_action") }}</span>
               </button>
+            </div>
+            <div class="section-title__right">
               <button
                 v-if="isOwner && publicChat?.hasConversation"
                 type="button"
@@ -2264,8 +2273,6 @@ useHead(() => {
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_messages") }}</h2>
-            </div>
-            <div class="section-title__right">
               <button
                 type="button"
                 class="section-action"
@@ -2274,6 +2281,8 @@ useHead(() => {
                 <van-icon name="edit" />
                 <span>{{ t("pet_write_action") }}</span>
               </button>
+            </div>
+            <div class="section-title__right">
               <span v-if="messages && messages.total" class="pet-messages__count">
                 {{ t("pet_messages_count", { n: messages.total }) }}
               </span>
@@ -2394,9 +2403,6 @@ useHead(() => {
           </div>
 
           <div class="pet-actions__row">
-            <button type="button" class="btn btn--lg" @click="handleGift">
-              {{ t("pet_send_gift") }}
-            </button>
             <button
               v-if="showAddPetBtn"
               type="button"
@@ -3864,6 +3870,18 @@ useHead(() => {
     width: 48px;
     height: 48px;
     padding: 5px;
+  }
+
+  // 带圆圈的 + 按钮：虚线边框，提示可点击赠送礼物
+  &--add {
+    border-style: dashed;
+    background: transparent;
+
+    &:hover {
+      border-color: #5D8A66;
+      background: fade(#5D8A66, 6%);
+      box-shadow: none;
+    }
   }
 }
 
