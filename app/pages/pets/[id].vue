@@ -3872,14 +3872,14 @@ useHead(() => {
     padding: 5px;
   }
 
-  // 带圆圈的 + 按钮：绿色虚线边框，提示可点击赠送礼物
+  // 带圆圈的 + 按钮：淡绿虚线边框，提示可点击赠送礼物
   &--add {
-    border: 2px dashed #5D8A66;
-    background: fade(#5D8A66, 8%);
+    border: 1px dashed fade(#5D8A66, 40%);
+    background: transparent;
 
     &:hover {
-      border-color: #4a7054;
-      background: fade(#5D8A66, 16%);
+      border-color: #5D8A66;
+      background: fade(#5D8A66, 5%);
       box-shadow: none;
     }
   }
