@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { useI18n } from '~/composables/useI18n'
+import { useVisualViewport } from '~/composables/useVisualViewport'
 import type { AuthUser } from '~/types/auth'
 // 👇 1. 直接从 npm 包导入 DodoPayments 对象
 import { DodoPayments } from 'dodopayments-checkout'
@@ -58,6 +59,28 @@ const submitting = ref(false)
 const isAndroidMobile = ref(false)
 onMounted(() => {
   isAndroidMobile.value = /Android/i.test(navigator.userAgent || '')
+})
+
+// 实测可视视口：兼容 QQ 浏览器等对 svh/dvh 支持不全的浏览器
+const { visualHeight, visualTop, visualBottom, measure } = useVisualViewport()
+
+const popupStyle = computed(() => {
+  const base: Record<string, string> = {
+    width: isAndroidMobile.value ? '100%' : 'min(500px, 100%)',
+    left: '50%',
+    right: 'auto',
+    translate: '-50% 0',
+  }
+  if (!visualHeight.value) return base
+  // JS 实测：面板精确对齐真实可见区域
+  base['--sheet-h'] = `${visualHeight.value}px`
+  base['--sheet-max-h'] = `${Math.floor(visualHeight.value * 0.9)}px`
+  base.bottom = `${visualBottom.value}px`
+  if (isAndroidMobile.value) {
+    // 全屏模式：顶部对齐到可视区顶部（避开浏览器地址栏）
+    base.top = `${visualTop.value}px`
+  }
+  return base
 })
 
 const quantities = ref<Record<string, number>>({})
@@ -119,6 +142,7 @@ function formatExpireTime(seconds: number) {
 watch(visible, async (open) => {
   if (open) {
     activeTab.value = 'purchase'
+    measure()
     await loadGifts()
     initDefaultSelection()
     if (paymentProvider === 'paddle') {
@@ -380,7 +404,7 @@ async function handleExchange() {
     position="bottom"
     class="buy-gift-popup"
     :class="{ 'buy-gift-popup--fullscreen': isAndroidMobile }"
-    :style="{ width: 'min(500px, 100%)', left: '50%', right: 'auto', translate: '-50% 0' }"
+    :style="popupStyle"
     teleport="body"
     :close-on-click-overlay="!submitting"
     safe-area-inset-bottom
@@ -528,17 +552,20 @@ async function handleExchange() {
 .buy-gift-popup {
   max-height: 90vh;
   max-height: 90svh;
+  max-height: var(--sheet-max-h, 90svh);
 }
 
 // 安卓移动端：面板全屏，顶到底铺满可见区域，Pay/兑换按钮始终可见
 .buy-gift-popup--fullscreen {
-  top: 0 !important;
-  bottom: 0 !important;
-  width: 100% !important;
-  max-height: none !important;
+  /* 不使用 !important：内联 style（JS 实测可视区域）优先覆盖 */
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  max-height: none;
   height: 100vh;
   height: 100svh;
   height: 100dvh;
+  height: var(--sheet-h, 100dvh);
   border-radius: 0;
 
   .buy-gift {
@@ -552,6 +579,7 @@ async function handleExchange() {
   flex-direction: column;
   max-height: 90vh;
   max-height: 90svh;
+  max-height: var(--sheet-max-h, 90svh);
   padding: @sp-5 @sp-5 @sp-4;
 
   @media (max-width: @bp-sm) {

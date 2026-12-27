@@ -2,12 +2,16 @@
 <script setup lang="ts">
 import { showToast } from 'vant'
 import { useI18n } from '~/composables/useI18n'
+import { useVisualViewport } from '~/composables/useVisualViewport'
 import type { AuthUser } from '~/types/auth'
 
 // ============================================================
 // 国际化
 // ============================================================
 const { t } = useI18n()
+
+// 实测可视视口：兼容 QQ 浏览器等对 svh/vh 支持不全的浏览器
+const { visualHeight, visualBottom, measure } = useVisualViewport()
 
 // ============================================================
 // 类型
@@ -75,12 +79,20 @@ const error = ref('')
 // ============================================================
 // 弹窗样式
 // ============================================================
-const popupStyle = {
+const popupStyle = computed(() => ({
   width: 'min(500px, 100%)',
   left: '50%',
   right: 'auto',
   translate: '-50% 0',
-} as const
+  // JS 实测可视区域：面板高度按真实可见高度计算，并避开浏览器底部工具栏
+  ...(visualHeight.value
+    ? {
+        '--sheet-h': `${visualHeight.value}px`,
+        '--sheet-max-h': `${Math.floor(visualHeight.value * 0.92)}px`,
+        bottom: `${visualBottom.value}px`,
+      }
+    : {}),
+}))
 
 // ============================================================
 // 工具方法：格式化过期时间
@@ -187,6 +199,7 @@ watch(visible, async (open) => {
     selectedCode.value = ''
     return
   }
+  measure()
   await loadData()
 })
 </script>
@@ -292,6 +305,7 @@ watch(visible, async (open) => {
 .gift-modal-popup {
   max-height: 92vh;
   max-height: 92svh;
+  max-height: var(--sheet-max-h, 92svh);
 }
 
 .gift-modal {
@@ -299,6 +313,7 @@ watch(visible, async (open) => {
   flex-direction: column;
   max-height: 92vh;
   max-height: 92svh;
+  max-height: var(--sheet-max-h, 92svh);
   padding: @sp-5 @sp-5 @sp-4;
 
   @media (max-width: @bp-sm) {
@@ -363,8 +378,9 @@ watch(visible, async (open) => {
   flex-direction: column;
   gap: @sp-2;
   overflow-y: auto;
-  max-height: 52vh;
-  max-height: 52svh;
+  /* 在 flex 容器内自适应剩余空间滚动，不再依赖 52vh（兼容旧浏览器） */
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .gift-row {
