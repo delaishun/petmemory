@@ -2163,16 +2163,6 @@ useHead(() => {
                 <span>{{ t("pet_chat_action") }}</span>
               </button>
             </div>
-            <div class="section-title__right">
-              <button
-                v-if="isOwner && publicChat?.hasConversation"
-                type="button"
-                class="btn btn--sm pet-public-chat__toggle"
-                @click="toggleChatVisibility"
-              >
-                {{ isChatPublic ? t("chat_hide") : t("chat_show") }}
-              </button>
-            </div>
           </div>
 
           <div class="pet-expression">
