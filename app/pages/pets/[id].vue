@@ -2154,7 +2154,7 @@ useHead(() => {
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_chat_title") }}</h2>
               <button
-                v-if="isOwner"
+                v-if="isOwner && publicChat?.hasConversation && publicChat?.messages.length"
                 type="button"
                 class="section-action"
                 @click="handleChat"
@@ -2274,6 +2274,7 @@ useHead(() => {
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_messages") }}</h2>
               <button
+                v-if="messages && messages.items.length"
                 type="button"
                 class="section-action"
                 @click="handleMessage"
