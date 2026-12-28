@@ -841,39 +841,6 @@ onBeforeUnmount(() => {
 });
 
 // ============================================================
-// 对话可见性控制
-// ============================================================
-const isChatPublic = ref(true);
-
-watch(
-  publicChat,
-  (v) => {
-    if (v) isChatPublic.value = v.isPublic;
-  },
-  { immediate: true }
-);
-
-async function toggleChatVisibility() {
-  if (!pet.value) return;
-  try {
-    await $api(`/api/pets/${pet.value.slug}/chat/visibility`, {
-      method: "POST",
-      body: { isPublic: !isChatPublic.value },
-    });
-    isChatPublic.value = !isChatPublic.value;
-    showToast({
-      type: "success",
-      message: isChatPublic.value
-        ? t("chat_visibility_public")
-        : t("chat_visibility_private"),
-    });
-    await refreshPublicChat();
-  } catch (err: any) {
-    showToast(err?.data?.error || t("msg_operation_failed"));
-  }
-}
-
-// ============================================================
 // VIP 权益弹窗 & 编辑弹窗
 // ============================================================
 const lifetimeVipModalVisible = ref(false);
