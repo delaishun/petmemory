@@ -132,6 +132,8 @@ interface GiftRecordPublic {
   giftCode: string;
   giftName: string;
   giftImageUrl: string;
+  bigImageUrl?: string;
+  isVip?: boolean;
   expireSeconds: number;
   sender: {
     id: number | null;
@@ -683,7 +685,7 @@ let currentGiftIdx = 0;
 const activeGifts = computed(() => {
   const records = giftRecords.value ?? [];
   const seen = new Set<number>();
-  const result: { giftId: number; name: string; imageUrl: string }[] = [];
+  const result: { giftId: number; name: string; imageUrl: string; bigImageUrl: string; isVip: boolean }[] = [];
   for (const r of records) {
     if (r.expireSeconds && r.createdAt) {
       const sentTime = new Date(r.createdAt).getTime();
@@ -692,20 +694,47 @@ const activeGifts = computed(() => {
     }
     if (!seen.has(r.giftId)) {
       seen.add(r.giftId);
-      result.push({ giftId: r.giftId, name: r.giftName, imageUrl: r.giftImageUrl });
+      result.push({
+        giftId: r.giftId,
+        name: r.giftName,
+        imageUrl: r.giftImageUrl,
+        bigImageUrl: r.bigImageUrl || '',
+        isVip: !!r.isVip,
+      });
     }
   }
   return result;
 });
 
+// 普通礼物（非 VIP 大图）：继续走随机位置小图标粒子
+const activeNormalGifts = computed(() =>
+  activeGifts.value.filter((g) => !(g.isVip && g.bigImageUrl))
+);
+// VIP 礼物（带大图）：走独立的全屏居中大图展示
+const activeVipGifts = computed(() =>
+  activeGifts.value.filter((g) => g.isVip && g.bigImageUrl)
+);
+
+// ---------- VIP 大图"神迹浮现"展示 ----------
+type VipShowcase = { id: number; giftIndex: number };
+const vipGiftShowcases = ref<VipShowcase[]>([]);
+let vipShowcaseTimer: ReturnType<typeof setInterval> | null = null;
+let vipShowcaseId = 0;
+let currentVipGiftIdx = 0;
+// 与 CSS @keyframes vip-showcase-inout 时长一致
+const VIP_SHOWCASE_DURATION = 8000;
+
 function stopGiftAnim() {
   if (giftAnimTimer) { clearInterval(giftAnimTimer); giftAnimTimer = null; }
   giftParticles.value = [];
+  stopVipShowcase();
 }
 
-function isPremiumGift(giftName?: string) {
-  if (!giftName) return false;
-  const lower = giftName.toLowerCase();
+type ActiveGift = { name?: string; bigImageUrl?: string; isVip?: boolean };
+function isPremiumGift(gift?: ActiveGift) {
+  if (!gift) return false;
+  if (!gift.name) return false;
+  const lower = gift.name.toLowerCase();
   return lower.includes('wings') ||
          lower.includes('crown') ||
          lower.includes('天使之翼') ||
@@ -713,12 +742,12 @@ function isPremiumGift(giftName?: string) {
 }
 
 function spawnNextGiftParticle() {
-  const gifts = activeGifts.value;
+  const gifts = activeNormalGifts.value;
   if (!gifts || gifts.length === 0) return;
   const giftIdx = currentGiftIdx % gifts.length;
   const currentGift = gifts[giftIdx];
   if (!currentGift) return;
-  const premium = isPremiumGift(currentGift.name);
+  const premium = isPremiumGift(currentGift);
   const particle: GiftParticle = {
     id: giftParticleId++,
     giftIndex: giftIdx,
@@ -733,15 +762,45 @@ function spawnNextGiftParticle() {
   currentGiftIdx++;
 }
 
+// VIP 大图：居中低频浮现，缓慢淡入 -> 呼吸停留 -> 缓慢淡出
+function spawnNextVipShowcase() {
+  const gifts = activeVipGifts.value;
+  if (!gifts || gifts.length === 0) return;
+  const giftIdx = currentVipGiftIdx % gifts.length;
+  const showcase: VipShowcase = { id: vipShowcaseId++, giftIndex: giftIdx };
+  vipGiftShowcases.value.push(showcase);
+  setTimeout(() => {
+    vipGiftShowcases.value = vipGiftShowcases.value.filter(s => s.id !== showcase.id);
+  }, VIP_SHOWCASE_DURATION);
+  currentVipGiftIdx++;
+}
+
+function startVipShowcase() {
+  if (import.meta.server) return;
+  stopVipShowcase();
+  const gifts = activeVipGifts.value;
+  if (!gifts || gifts.length === 0) return;
+  spawnNextVipShowcase();
+  // VIP 低频展示：每 12 秒浮现一次（远低于普通礼物粒子频率）
+  vipShowcaseTimer = setInterval(spawnNextVipShowcase, 12000);
+}
+
+function stopVipShowcase() {
+  if (vipShowcaseTimer) { clearInterval(vipShowcaseTimer); vipShowcaseTimer = null; }
+  vipGiftShowcases.value = [];
+}
+
 function startGiftAnim() {
   if (import.meta.server) return;
   stopGiftAnim();
-  const gifts = activeGifts.value;
-  if (!gifts || gifts.length === 0) return;
-  const baseInterval = gifts.length >= 3 ? 1000 : gifts.length === 2 ? 1500 : 3000;
-  const interval = Math.max(400, baseInterval / giftAnimSpeed);
-  spawnNextGiftParticle();
-  giftAnimTimer = setInterval(spawnNextGiftParticle, interval);
+  const gifts = activeNormalGifts.value;
+  if (gifts && gifts.length > 0) {
+    const baseInterval = gifts.length >= 3 ? 1000 : gifts.length === 2 ? 1500 : 3000;
+    const interval = Math.max(400, baseInterval / giftAnimSpeed);
+    spawnNextGiftParticle();
+    giftAnimTimer = setInterval(spawnNextGiftParticle, interval);
+  }
+  startVipShowcase();
 }
 
 onMounted(() => { startGiftAnim(); });
@@ -1825,9 +1884,9 @@ useHead(() => {
 
 <template>
   <div class="page">
-    <!-- 礼物循环飘屏动画 -->
+    <!-- 普通礼物：随机位置小图标飘屏（保持原生 img，避免骨架屏闪烁） -->
     <div
-      v-if="giftParticles.length && activeGifts.length"
+      v-if="giftParticles.length && activeNormalGifts.length"
       class="gift-float-layer"
       aria-hidden="true"
     >
@@ -1835,9 +1894,9 @@ useHead(() => {
         v-for="p in giftParticles"
         :key="p.id"
         class="gift-float-item"
-        :class="{ 'gift-float-item--premium': isPremiumGift(activeGifts[p.giftIndex]?.name) }"
-        :src="activeGifts[p.giftIndex]?.imageUrl"
-        :alt="activeGifts[p.giftIndex]?.name"
+        :class="{ 'gift-float-item--premium': isPremiumGift(activeNormalGifts[p.giftIndex]) }"
+        :src="activeNormalGifts[p.giftIndex]?.bigImageUrl || activeNormalGifts[p.giftIndex]?.imageUrl"
+        :alt="activeNormalGifts[p.giftIndex]?.name"
         :style="{
           left: p.left + '%',
           top: p.top + '%',
@@ -1846,6 +1905,28 @@ useHead(() => {
         }"
         draggable="false"
       />
+    </div>
+
+    <!-- VIP 礼物：全屏居中大图"神迹浮现"（用 OssImg 享受 OSS 压缩/Retina srcset） -->
+    <div
+      v-if="vipGiftShowcases.length"
+      class="vip-showcase-layer"
+      aria-hidden="true"
+    >
+      <div
+        v-for="s in vipGiftShowcases"
+        :key="s.id"
+        class="vip-showcase-item"
+      >
+        <div class="vip-showcase-glow" />
+        <OssImg
+          class="vip-showcase-img"
+          :src="activeVipGifts[s.giftIndex]?.bigImageUrl || activeVipGifts[s.giftIndex]?.imageUrl || ''"
+          :alt="activeVipGifts[s.giftIndex]?.name"
+          :width="460"
+          :lazy="false"
+        />
+      </div>
     </div>
 
     <!-- 悬浮音乐开关 -->
@@ -3059,6 +3140,85 @@ useHead(() => {
   100% {
     opacity: 0;
     transform: scale(0.7) rotate(0deg);
+  }
+}
+
+// ============================================================
+// VIP 礼物大图"神迹浮现"
+// ============================================================
+.vip-showcase-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vip-showcase-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(70vw, 460px);
+  height: min(70vw, 460px);
+  animation: vip-showcase-inout 8s ease-in-out forwards;
+  filter: drop-shadow(0 10px 40px rgba(255, 200, 80, 0.35));
+}
+
+.vip-showcase-glow {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 130, 0.45) 0%, rgba(255, 200, 90, 0.18) 45%, transparent 70%);
+  filter: blur(12px);
+  animation: vip-showcase-glow-pulse 2.4s ease-in-out infinite;
+}
+
+.vip-showcase-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+@keyframes vip-showcase-inout {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(30px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    transform: scale(1.04) translateY(-6px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-10px);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+}
+
+@keyframes vip-showcase-glow-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 

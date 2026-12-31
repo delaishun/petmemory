@@ -661,6 +661,11 @@ export default {
   gift_candle: 'Candle',
   gift_wings: 'Wings',
   gift_crown: 'Crown',
+  gift_holycross: 'Holy Cross',
+  gift_holydove: 'Holy Dove',
+  gift_vip_badge: 'VIP Only',
+  gift_vip_required: 'This gift is VIP-only. Please upgrade to VIP first.',
+  gift_vip_required_send: 'This gift is VIP-only. Only VIP members can send it.',
 
   pricing_portraits_section: 'Custom Pet Portrait Keepsakes',
   pricing_portrait_1: 'Digital Custom Pet Portrait', // 移除了 $60 实体版

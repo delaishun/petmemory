@@ -56,6 +56,8 @@ interface GiftPublic {
   id: number;
   name: string;
   imageUrl: string;
+  isVip?: boolean;
+  bigImageUrl?: string;
 }
 
 interface InventoryItem {
@@ -568,7 +570,9 @@ useSeoMeta({
               </div>
               <span
                 class="inventory-item__name"
-                >{{ item.gift!.name.split('/')[0] }}</span
+                >{{ item.gift!.name.split('/')[0] }}
+                <span v-if="item.gift!.isVip" class="inventory-item__vip">VIP</span>
+              </span
               >
             </div>
           </div>
@@ -1126,6 +1130,19 @@ useSeoMeta({
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  &__vip {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 4px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #c9a24b, #e6c876);
+    border-radius: @radius-pill;
+    vertical-align: middle;
   }
 }
 

@@ -23,7 +23,9 @@ export interface GiftPublic {
   imageUrl: string
   price: number
   moodValue?: number
-  expireSeconds?: number // 👈 新增：礼物有效期（秒）
+  expireSeconds?: number // 礼物有效期（秒）
+  isVip?: boolean
+  bigImageUrl?: string
 }
 
 export interface PetGiftSummary {
@@ -33,6 +35,8 @@ export interface PetGiftSummary {
   imageUrl: string
   price: number
   count: number
+  isVip?: boolean
+  bigImageUrl?: string
 }
 
 // ============================================================
@@ -74,6 +78,7 @@ const inventory = ref<Record<string, number>>({}) // 用户礼物库存 { [code]
 const selectedCode = ref<string>('') // 当前选中的礼物
 const loading = ref(false)
 const submitting = ref(false)
+const isVipUser = computed(() => !!me.value?.isVip)
 const error = ref('')
 
 // ============================================================
@@ -144,6 +149,11 @@ async function loadData() {
 // 交互逻辑
 // ============================================================
 function handleSelect(gift: GiftPublic) {
+  if (gift.isVip && !isVipUser.value) {
+    showToast({ message: t('gift_vip_required_send') })
+    return
+  }
+
   const stock = inventory.value[gift.code] || 0
   
   if (stock <= 0) {
@@ -255,7 +265,10 @@ watch(visible, async (open) => {
           
           <!-- 礼物信息 -->
           <div class="gift-row__info">
-            <span class="gift-row__name">{{ gift.name }}</span>
+            <span class="gift-row__name">
+              {{ gift.name }}
+              <span v-if="gift.isVip" class="gift-row__vip-badge">VIP</span>
+            </span>
             <!-- 显示库存数量、心情值与有效期 -->
             <div class="gift-row__meta">
               <span>{{ t('gift_stock_count', { n: inventory[gift.code] || 0 }) }}</span>
@@ -448,6 +461,19 @@ watch(visible, async (open) => {
     padding: 0px 4px;
     border-radius: 4px;
     margin-left: 2px;
+  }
+
+  &__vip-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #c9a24b, #e6c876);
+    border-radius: @radius-pill;
+    vertical-align: middle;
   }
 
   &__check {

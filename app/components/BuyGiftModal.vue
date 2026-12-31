@@ -26,6 +26,8 @@ interface GiftPublic {
   price: number
   moodValue: number
   expireSeconds: number
+  isVip?: boolean
+  bigImageUrl?: string
 }
 
 interface Props {
@@ -103,6 +105,12 @@ declare global {
 // ============================================================
 const currentPoint = computed(() => me.value?.point ?? 0)
 
+const isVipUser = computed(() => !!me.value?.isVip)
+function canPurchaseGift(gift: GiftPublic) {
+  if (!gift.isVip) return true
+  return isVipUser.value
+}
+
 const totalDbPrice = computed(() => {
   if (activeTab.value !== 'purchase') return 0
   return Object.entries(quantities.value).reduce((sum, [code, qty]) => {
@@ -175,14 +183,14 @@ function initDefaultSelection() {
 
   gifts.value.forEach(gift => {
     const presetQty = presetQuantities[gift.code]
-    if (presetQty) {
+    if (presetQty && canPurchaseGift(gift)) {
       quantities.value[gift.code] = presetQty
       currentTotal += gift.price * presetQty
     }
   })
 
   if (currentTotal < MIN_PURCHASE_PRICE) {
-    const sortedGifts = [...gifts.value].sort((a, b) => b.price - a.price)
+    const sortedGifts = [...gifts.value].filter(canPurchaseGift).sort((a, b) => b.price - a.price)
     for (const gift of sortedGifts) {
       if (currentTotal >= MIN_PURCHASE_PRICE) break
       if (!quantities.value[gift.code]) {
@@ -351,7 +359,16 @@ async function handlePurchase() {
     showToast(`最低支付金额为 $5.00，当前仅 $${totalDollarPrice.value}`)
     return
   }
-  
+
+  const vipSelected = Object.keys(quantities.value).some((code) => {
+    if ((quantities.value[code] || 0) <= 0) return false
+    return gifts.value.find((g) => g.code === code)?.isVip
+  })
+  if (vipSelected && !isVipUser.value) {
+    showToast(t('gift_vip_required'))
+    return
+  }
+
   submitting.value = true
   try {
     if (paymentProvider === 'dodo') {
@@ -437,22 +454,26 @@ async function handleExchange() {
 
       <div class="buy-gift__list" v-if="!loading">
         <template v-if="activeTab === 'purchase'">
-          <div v-for="gift in gifts" :key="gift.code" class="gift-row">
+          <div v-for="gift in gifts" :key="gift.code" class="gift-row" :class="{ 'gift-row--vip': gift.isVip }">
             <OssImg :src="gift.imageUrl" :alt="gift.name" class="gift-row__img" :width="48" :height="48" />
             <div class="gift-row__info">
-              <span class="gift-row__name">{{ gift.name }}</span>
+              <span class="gift-row__name">
+                {{ gift.name }}
+                <span v-if="gift.isVip" class="gift-row__vip-badge">VIP</span>
+              </span>
               <div class="gift-row__meta">
                 <span class="gift-row__price">${{ (gift.price / 100).toFixed(2) }}</span>
                 <span class="gift-row__mood">+{{ gift.moodValue }} 心情</span>
                 <span class="gift-row__expire" v-if="gift.expireSeconds">
                   有效期: {{ formatExpireTime(gift.expireSeconds) }}
                 </span>
+                <span v-if="gift.isVip && !isVipUser" class="gift-row__vip-lock">{{ t('gift_vip_badge') }}</span>
               </div>
             </div>
             <div class="stepper">
               <button type="button" class="stepper-btn" :disabled="(quantities[gift.code] || 0) <= 0 || submitting" @click="dec(gift.code)">−</button>
               <span class="stepper-value">{{ quantities[gift.code] || 0 }}</span>
-              <button type="button" class="stepper-btn" :disabled="submitting" @click="inc(gift.code)">+</button>
+              <button type="button" class="stepper-btn" :disabled="submitting || (gift.isVip && !isVipUser)" @click="inc(gift.code)">+</button>
             </div>
           </div>
         </template>
@@ -759,6 +780,24 @@ async function handleExchange() {
     padding: 1px 6px;
     border-radius: 4px;
     white-space: nowrap;
+  }
+
+  &__vip-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #c9a24b, #e6c876);
+    border-radius: @radius-pill;
+    vertical-align: middle;
+  }
+
+  &__vip-lock {
+    color: #c9a24b;
+    font-weight: 600;
   }
 
   &--exchange {

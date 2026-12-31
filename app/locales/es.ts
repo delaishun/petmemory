@@ -269,6 +269,11 @@ export default {
   gift_candle: 'Vela',
   gift_wings: 'Alas',
   gift_crown: 'Corona',
+  gift_holycross: 'Cruz Sagrada',
+  gift_holydove: 'Paloma Sagrada',
+  gift_vip_badge: 'Solo VIP',
+  gift_vip_required: 'Este regalo es solo para VIP. Primero actualiza a VIP.',
+  gift_vip_required_send: 'Este regalo es solo para VIP. Solo los miembros VIP pueden enviarlo.',
 
   gift_bonus_points: '¡Regalo enviado con éxito! Ganaste 200 puntos.',
   msg_bonus_earned: '¡Mensaje enviado! Ganaste 50 puntos extra.',

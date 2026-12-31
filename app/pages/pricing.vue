@@ -80,7 +80,7 @@ useHead({
 
 type I18nKey = Parameters<typeof t>[0]
 
-const gifts: { key: I18nKey; price: number }[] = [
+const gifts: { key: I18nKey; price: number; vip?: boolean }[] = [
   { key: 'gift_flower', price: 1.00 },
   { key: 'gift_ball', price: 1.00 },
   { key: 'gift_bone', price: 0.50 },
@@ -94,6 +94,8 @@ const gifts: { key: I18nKey; price: number }[] = [
   { key: 'gift_candle', price: 2.50 },
   { key: 'gift_wings', price: 5.00 },
   { key: 'gift_crown', price: 5.00 },
+  { key: 'gift_holycross', price: 5.00, vip: true },
+  { key: 'gift_holydove', price: 5.00, vip: true },
 ]
 
 const portraits: { key: I18nKey; price: number }[] = [
@@ -182,7 +184,10 @@ const portraits: { key: I18nKey; price: number }[] = [
         <h2 class="pricing-section__title">{{ t('pricing_gifts_section') }}</h2>
         <div class="gift-grid">
           <div v-for="gift in gifts" :key="gift.key" class="gift-item">
-            <span class="gift-item__name">{{ t(gift.key) }}</span>
+            <span class="gift-item__name">
+              {{ t(gift.key) }}
+              <span v-if="gift.vip" class="gift-item__vip">VIP</span>
+            </span>
             <span class="gift-item__price">${{ gift.price.toFixed(2) }}</span>
           </div>
         </div>
@@ -410,6 +415,19 @@ const portraits: { key: I18nKey; price: number }[] = [
     font-size: @fs-sm;
     color: @ink-1;
     font-weight: 500;
+  }
+
+  &__vip {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #c9a24b, #e6c876);
+    border-radius: @radius-pill;
+    vertical-align: middle;
   }
 
   &__price {

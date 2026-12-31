@@ -663,6 +663,11 @@ export default {
   gift_candle: '烛光',
   gift_wings: '天使之翼',
   gift_crown: '王冠',
+  gift_holycross: '圣十字',
+  gift_holydove: '圣鸽',
+  gift_vip_badge: 'VIP 专属',
+  gift_vip_required: '该礼物为 VIP 专属，请先开通 VIP',
+  gift_vip_required_send: '该礼物为 VIP 专属，仅 VIP 用户可赠送',
   
   pricing_portraits_section: '定制宠物画像纪念品',
   pricing_portrait_1: '纯手工定制电子版画像',

@@ -45,6 +45,8 @@ interface HomeGift {
     code: string;
     name: string;
     imageUrl: string;
+    isVip?: boolean;
+    bigImageUrl?: string;
   };
   pet: {
     id: number;
@@ -848,11 +850,12 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
           >
             <OssImg
               class="gift-chip__img"
-              :src="item.gift.imageUrl"
+              :src="item.gift.bigImageUrl || item.gift.imageUrl"
               :alt="item.gift.name"
               :width="64"
               :height="64"
             />
+            <span v-if="item.gift.isVip" class="gift-chip__vip">VIP</span>
             <span class="gift-chip__pet">
               <OssImg
                 :src="item.pet.avatarUrl || defaultPetAvatar"
@@ -1597,6 +1600,20 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
     height: 100%;
     object-fit: contain;
     display: block;
+  }
+
+  &__vip {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #c9a24b, #e6c876);
+    border-radius: @radius-pill;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   }
 
   &__pet {
