@@ -680,20 +680,31 @@ function stopGiftAnim() {
   giftParticles.value = [];
 }
 
+function isPremiumGift(giftName?: string) {
+  if (!giftName) return false;
+  const lower = giftName.toLowerCase();
+  return lower.includes('wings') ||
+         lower.includes('crown') ||
+         lower.includes('天使之翼') ||
+         lower.includes('王冠');
+}
+
 function spawnNextGiftParticle() {
   const gifts = activeGifts.value;
   if (!gifts || gifts.length === 0) return;
+  const giftIdx = currentGiftIdx % gifts.length;
+  const premium = isPremiumGift(gifts[giftIdx].name);
   const particle: GiftParticle = {
     id: giftParticleId++,
-    giftIndex: currentGiftIdx % gifts.length,
+    giftIndex: giftIdx,
     left: 5 + Math.random() * 85,
     top: 10 + Math.random() * 75,
-    size: 48 + Math.random() * 24,
+    size: premium ? 96 + Math.random() * 32 : 48 + Math.random() * 24,
   };
   giftParticles.value.push(particle);
   setTimeout(() => {
     giftParticles.value = giftParticles.value.filter(p => p.id !== particle.id);
-  }, 4000);
+  }, premium ? 5500 : 4000);
   currentGiftIdx++;
 }
 
@@ -1799,6 +1810,7 @@ useHead(() => {
         v-for="p in giftParticles"
         :key="p.id"
         class="gift-float-item"
+        :class="{ 'gift-float-item--premium': isPremiumGift(activeGifts[p.giftIndex]?.name) }"
         :src="activeGifts[p.giftIndex]?.imageUrl"
         :alt="activeGifts[p.giftIndex]?.name"
         :style="{
@@ -2969,6 +2981,11 @@ useHead(() => {
   object-fit: contain;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.18));
   animation: gift-float-inout 4s ease-in-out forwards;
+
+  &--premium {
+    filter: drop-shadow(0 8px 24px rgba(255, 200, 80, 0.3));
+    animation: gift-float-inout-premium 5.5s ease-in-out forwards;
+  }
 }
 
 @keyframes gift-float-inout {
@@ -2991,6 +3008,32 @@ useHead(() => {
   100% {
     opacity: 0;
     transform: scale(0.8) rotate(0deg);
+  }
+}
+
+@keyframes gift-float-inout-premium {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-18deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.2) rotate(8deg);
+  }
+  35% {
+    transform: scale(1.05) rotate(-3deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1) rotate(2deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.02) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(0deg);
   }
 }
 
