@@ -707,6 +707,9 @@ export default {
   bg_generating: '图片生成...',
   bg_error: '发生错误',
   rainbow_bg_btn: '生成彩虹图',
+  rainbow_bg_btn_regen: '重新生成彩虹图',
+  bgpic_confirm_title: '重新生成背景图',
+  bgpic_confirm_msg: '当前宠物已有背景图，重新生成将覆盖现有图片。是否继续？',
 
     // 支付成功
   payment_success_title: '支付成功',

@@ -694,6 +694,9 @@ export default {
   bg_generating: 'Generando...',
   bg_error: 'Error',
   rainbow_bg_btn: 'Fondo Arcoíris',
+  rainbow_bg_btn_regen: 'Regenerar Fondo',
+  bgpic_confirm_title: 'Regenerar Fondo',
+  bgpic_confirm_msg: 'Esta mascota ya tiene una imagen de fondo. Regenerarla sobrescribirá la actual. ¿Continuar?',
 
   payment_success_title: 'Pago exitoso',
   payment_success_desc: 'Gracias por tu apoyo. Tu pedido ha sido creado y será procesado en breve.',

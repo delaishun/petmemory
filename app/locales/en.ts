@@ -705,6 +705,9 @@ export default {
   bg_generating: 'Generating...',
   bg_error: 'Error',
   rainbow_bg_btn: 'Rainbow Background',
+  rainbow_bg_btn_regen: 'Regenerate Background',
+  bgpic_confirm_title: 'Regenerate Background',
+  bgpic_confirm_msg: 'This pet already has a background image. Regenerating will overwrite the existing one. Continue?',
 
     // Payment Success
   payment_success_title: 'Payment Successful',

@@ -502,32 +502,55 @@ async function blobToWebpBlob(blob: Blob, quality = 0.85): Promise<Blob> {
 
 const canGenerateBgpic = computed(() => {
   if (!pet.value) return false;
-  if (pet.value.bgpic) return false;
-  return isOwner.value || !!me.value?.isAdmin;
+  // 已有背景图：仅管理员可见（用于重新生成替换）
+  if (pet.value.bgpic) return isAdmin.value;
+  // 无背景图：主人或管理员均可生成
+  return isOwner.value || isAdmin.value;
 });
 
 async function initBgpic() {
   if (import.meta.server) return;
   await nextTick();
   if (!pet.value) return;
-  if (pet.value.bgpic) return;
+  // 已有背景图时，仅管理员可重新生成（覆盖）
+  if (pet.value.bgpic && !isAdmin.value) return;
+
+  // 管理员覆盖现有背景图前二次确认，避免误触
+  if (pet.value.bgpic && isAdmin.value) {
+    try {
+      await showConfirmDialog({
+        title: t("bgpic_confirm_title"),
+        message: t("bgpic_confirm_msg"),
+        confirmButtonText: t("rainbow_bg_btn_regen"),
+        cancelButtonText: t("btn_cancel"),
+      });
+    } catch {
+      return;
+    }
+  }
 
   bgpicLoading.value = true;
   bgpicIsError.value = false;
 
   try {
-    // 2) 先看看是否有未过期的临时 URL
+    // 2) 管理员重新生成（已有 bgpic）：跳过本地临时图复用，强制后端全新合成
+    const isRegen = isAdmin.value && !!pet.value.bgpic;
     let tempUrl = pet.value.bgpicTempUrl || "";
     const expiresAt = pet.value.bgpicTempExpiresAt;
     const hasValidTemp =
-      tempUrl && expiresAt && new Date(expiresAt).getTime() > Date.now();
+      !isRegen &&
+      tempUrl &&
+      expiresAt &&
+      new Date(expiresAt).getTime() > Date.now();
 
     if (!hasValidTemp) {
-      // 3) 没有有效临时 URL → 调后端合成
-      const res = await $api<{ tempUrl: string; expiresAt: string }>(
-        `/api/pets/${slug.value}/bgpic/check`,
-        { method: "GET" }
-      );
+      // 3) 没有有效临时 URL → 调后端合成（管理员带 force=1 触发覆盖式重合成）
+      const checkUrl = isRegen
+        ? `/api/pets/${slug.value}/bgpic/check?force=1`
+        : `/api/pets/${slug.value}/bgpic/check`;
+      const res = await $api<{ tempUrl: string; expiresAt: string }>(checkUrl, {
+        method: "GET",
+      });
       tempUrl = res.tempUrl;
       if (!tempUrl) throw new Error("后端未返回临时图片地址");
     }
@@ -693,7 +716,9 @@ function spawnNextGiftParticle() {
   const gifts = activeGifts.value;
   if (!gifts || gifts.length === 0) return;
   const giftIdx = currentGiftIdx % gifts.length;
-  const premium = isPremiumGift(gifts[giftIdx].name);
+  const currentGift = gifts[giftIdx];
+  if (!currentGift) return;
+  const premium = isPremiumGift(currentGift.name);
   const particle: GiftParticle = {
     id: giftParticleId++,
     giftIndex: giftIdx,
@@ -2349,7 +2374,7 @@ useHead(() => {
               :disabled="bgpicLoading"
               @click="initBgpic"
             >
-              🌈 {{ t("rainbow_bg_btn") }}
+              🌈 {{ pet.bgpic ? t("rainbow_bg_btn_regen") : t("rainbow_bg_btn") }}
             </button>
             <button v-if="isOwner" type="button" class="btn btn--lg" @click="handleEdit">
               {{ t("pet_edit_info") }}
