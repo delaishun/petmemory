@@ -1,4 +1,4 @@
-<!-- app/pages/index.vue -->
+﻿<!-- app/pages/index.vue -->
 <script setup lang="ts">
 import { showToast } from "vant";
 import { useI18n } from "~/composables/useI18n";
@@ -174,6 +174,7 @@ const homeTiers = computed(() => [
       t("tier_plus_f3"),
       t("tier_plus_f4"),
       t("tier_plus_f5"),
+      t("tier_plus_f6"),
     ],
   },
 ]);
