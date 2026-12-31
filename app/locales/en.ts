@@ -642,9 +642,10 @@ export default {
   pricing_vip_section: 'Plus Plan',
   pricing_vip_name: 'PetMemory Plus Plan',
   pricing_vip_f1: 'Unlimited cross-time pet chat',
-  pricing_vip_f2: 'Monthly login gifts ($2–$7 value)',
+  pricing_vip_f2: 'One gift per month upon login',
   pricing_vip_f3: '20,000 bonus points included',
   pricing_vip_f4: '3 video credits included',
+  pricing_vip_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
   pricing_vip_period: '/year',
 
   pricing_gifts_section: 'Virtual Memorial Tributes',
@@ -747,10 +748,11 @@ export default {
   vip_upgrade_subtitle: 'Choose the plan that suits you best',
   vip_plan_sub_title: 'Plus Plan',
   vip_plan_sub_f1: 'Unlimited cross-time pet chat',
-  vip_plan_sub_f2: 'Monthly login gifts ($2–$7 value)',
+  vip_plan_sub_f2: 'One gift per month upon login',
   vip_plan_sub_f3: 'Get 20,000 bonus points',
   vip_plan_sub_f4: '3 video credits included',
   vip_plan_sub_f5: 'Handcrafted memorial video for your pet',
+  vip_plan_sub_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
   vip_plan_sub_btn: 'Subscribe ($9.9/yr)',
   vip_upgrade_tips: 'By purchasing, you agree to our Terms of Service. Subscription can be canceled anytime.',
 
@@ -773,10 +775,11 @@ export default {
 
   vip_sub_title: 'Plus Plan Privileges',
   vip_sub_f1: 'Chat with your pet across time and space',
-  vip_sub_f2: 'Receive random gifts every month upon login ($2–$7)',
+  vip_sub_f2: 'One gift per month upon login',
   vip_sub_f3: 'Get 20,000 bonus points',
   vip_sub_f4: '3 video credits included',
   vip_sub_f5: 'Handcrafted memorial video for your pet',
+  vip_sub_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
 
   pet_chat_heaven_hint: 'Chatting across time and space with your beloved in heaven',
 
@@ -873,10 +876,11 @@ export default {
   tier_free_f9: 'Premium backgrounds, effects & music',
   tier_plus_title: 'Plus Plan',
   tier_plus_f1: 'Unlimited cross-time pet chat',
-  tier_plus_f2: 'Monthly login gifts ($2–$7 value)',
+  tier_plus_f2: 'One gift per month upon login',
   tier_plus_f3: '20,000 bonus points included',
   tier_plus_f4: '3 video credits included',
   tier_plus_f5: 'Handcrafted memorial video for your pet',
+  tier_plus_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
 
   home_hero_title:"Pet Memorial",
 

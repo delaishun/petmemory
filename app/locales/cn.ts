@@ -644,9 +644,10 @@ export default {
   pricing_vip_section: 'Plus Plan',
   pricing_vip_name: 'PetMemory Plus Plan',
   pricing_vip_f1: '无限次跨时空宠物对话',
-  pricing_vip_f2: '每月登录获赠随机礼物(价值$2-$7)',
+  pricing_vip_f2: '每月登录获赠一个礼物',
   pricing_vip_f3: '赠送 20000 积分',
   pricing_vip_f4: '赠送 3 次视频生成',
+  pricing_vip_f6: '可购买圣十字/圣鸽专属礼物',
   pricing_vip_period: '/年',
   
   pricing_gifts_section: '虚拟纪念贡品',
@@ -749,10 +750,11 @@ export default {
   vip_upgrade_subtitle: '选择最适合您的方案',
   vip_plan_sub_title: 'Plus Plan',
   vip_plan_sub_f1: '无限次跨时空宠物对话',
-  vip_plan_sub_f2: '每月登录获赠随机礼物(价值$2-$7)',
+  vip_plan_sub_f2: '每月登录获赠一个礼物',
   vip_plan_sub_f3: '赠送 20000 积分',
   vip_plan_sub_f4: '赠送 3 次视频生成',
   vip_plan_sub_f5: '为宠物手工制作纪念视频',
+  vip_plan_sub_f6: '可购买圣十字/圣鸽专属礼物',
   vip_plan_sub_btn: '订阅 Plus ($9.9/年)',
   vip_upgrade_tips: '点击购买即代表同意《服务条款》，订阅版支持随时取消。',
 
@@ -775,10 +777,11 @@ export default {
 
   vip_sub_title: 'Plus Plan 权益',
   vip_sub_f1: '宠物跨时空对话',
-  vip_sub_f2: '每月登录获赠随机礼物(价值$2-$7)',
+  vip_sub_f2: '每月登录获赠一个礼物',
   vip_sub_f3: '赠送 20000 积分',
   vip_sub_f4: '赠送 3 次视频生成',
   vip_sub_f5: '为宠物手工制作纪念视频',
+  vip_sub_f6: '可购买圣十字/圣鸽专属礼物',
 
   pet_chat_heaven_hint: '跨越时空，正在与身处天堂的 ta 对话',
 
@@ -875,10 +878,11 @@ export default {
   tier_free_f9: '精美背景、特效与音乐',
   tier_plus_title: 'Plus Plan',
   tier_plus_f1: '无限次跨时空宠物对话',
-  tier_plus_f2: '每月登录获赠随机礼物(价值$2-$7)',
+  tier_plus_f2: '每月登录获赠一个礼物',
   tier_plus_f3: '赠送 20000 积分',
   tier_plus_f4: '赠送 3 次视频生成',
   tier_plus_f5: '为宠物制作纪念视频（手工）',
+  tier_plus_f6: '可购买圣十字/圣鸽专属礼物',
 
   home_hero_title:"宠物纪念馆",
 
