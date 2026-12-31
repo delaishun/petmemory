@@ -1,4 +1,4 @@
-<!-- app/pages/pets/[id].vue -->
+﻿<!-- app/pages/pets/[id].vue -->
 <script setup lang="ts">
 import type { AuthUser, MeResponse } from "~/types/auth";
 import type { EditablePet } from "~/components/EditPetModal.vue";
@@ -710,18 +710,39 @@ const activeGifts = computed(() => {
 const activeNormalGifts = computed(() =>
   activeGifts.value.filter((g) => !(g.isVip && g.bigImageUrl))
 );
-// VIP 礼物（带大图）：走独立的全屏居中大图展示
-const activeVipGifts = computed(() =>
-  activeGifts.value.filter((g) => g.isVip && g.bigImageUrl)
-);
 
-// ---------- VIP 大图"神迹浮现"展示 ----------
-type VipShowcase = { id: number; giftIndex: number };
+// ---------- VIP 大图"神迹浮现"：每条记录展示一次，播完即止 ----------
+type VipQueueItem = {
+  recordId: number;
+  name: string;
+  bigImageUrl: string;
+  imageUrl: string;
+};
+const vipGiftQueue = computed<VipQueueItem[]>(() => {
+  const records = giftRecords.value ?? [];
+  const now = Date.now();
+  return records
+    .filter((r) => r.isVip && r.bigImageUrl)
+    .filter((r) => {
+      if (r.expireSeconds && r.createdAt) {
+        const sentTime = new Date(r.createdAt).getTime();
+        if (now - sentTime >= r.expireSeconds * 1000) return false;
+      }
+      return true;
+    })
+    .map((r) => ({
+      recordId: r.id,
+      name: r.giftName,
+      bigImageUrl: r.bigImageUrl || "",
+      imageUrl: r.giftImageUrl,
+    }));
+});
+
+type VipShowcase = { id: number; queueIndex: number };
 const vipGiftShowcases = ref<VipShowcase[]>([]);
-let vipShowcaseTimer: ReturnType<typeof setInterval> | null = null;
 let vipShowcaseId = 0;
-let currentVipGiftIdx = 0;
-// 与 CSS @keyframes vip-showcase-inout 时长一致
+let vipQueueTimer: ReturnType<typeof setTimeout> | null = null;
+let vipQueueIndex = 0;
 const VIP_SHOWCASE_DURATION = 8000;
 
 function stopGiftAnim() {
@@ -735,10 +756,7 @@ function isPremiumGift(gift?: ActiveGift) {
   if (!gift) return false;
   if (!gift.name) return false;
   const lower = gift.name.toLowerCase();
-  return lower.includes('wings') ||
-         lower.includes('crown') ||
-         lower.includes('天使之翼') ||
-         lower.includes('王冠');
+  return lower.includes("wings") || lower.includes("crown") || lower.includes("天使之翼") || lower.includes("王冠");
 }
 
 function spawnNextGiftParticle() {
@@ -756,37 +774,31 @@ function spawnNextGiftParticle() {
     size: premium ? 96 + Math.random() * 32 : 48 + Math.random() * 24,
   };
   giftParticles.value.push(particle);
-  setTimeout(() => {
-    giftParticles.value = giftParticles.value.filter(p => p.id !== particle.id);
-  }, premium ? 5500 : 4000);
+  setTimeout(() => { giftParticles.value = giftParticles.value.filter(p => p.id !== particle.id); }, premium ? 5500 : 4000);
   currentGiftIdx++;
 }
 
-// VIP 大图：居中低频浮现，缓慢淡入 -> 呼吸停留 -> 缓慢淡出
-function spawnNextVipShowcase() {
-  const gifts = activeVipGifts.value;
-  if (!gifts || gifts.length === 0) return;
-  const giftIdx = currentVipGiftIdx % gifts.length;
-  const showcase: VipShowcase = { id: vipShowcaseId++, giftIndex: giftIdx };
+function playNextFromQueue() {
+  const queue = vipGiftQueue.value;
+  if (vipQueueIndex >= queue.length) return;
+  const showcase: VipShowcase = { id: vipShowcaseId++, queueIndex: vipQueueIndex };
   vipGiftShowcases.value.push(showcase);
-  setTimeout(() => {
-    vipGiftShowcases.value = vipGiftShowcases.value.filter(s => s.id !== showcase.id);
-  }, VIP_SHOWCASE_DURATION);
-  currentVipGiftIdx++;
+  setTimeout(() => { vipGiftShowcases.value = vipGiftShowcases.value.filter(s => s.id !== showcase.id); }, VIP_SHOWCASE_DURATION);
+  vipQueueIndex++;
+  vipQueueTimer = setTimeout(playNextFromQueue, VIP_SHOWCASE_DURATION);
 }
 
 function startVipShowcase() {
   if (import.meta.server) return;
   stopVipShowcase();
-  const gifts = activeVipGifts.value;
-  if (!gifts || gifts.length === 0) return;
-  spawnNextVipShowcase();
-  // VIP 低频展示：每 12 秒浮现一次（远低于普通礼物粒子频率）
-  vipShowcaseTimer = setInterval(spawnNextVipShowcase, 12000);
+  const queue = vipGiftQueue.value;
+  if (queue.length === 0) return;
+  vipQueueIndex = 0;
+  playNextFromQueue();
 }
 
 function stopVipShowcase() {
-  if (vipShowcaseTimer) { clearInterval(vipShowcaseTimer); vipShowcaseTimer = null; }
+  if (vipQueueTimer) { clearTimeout(vipQueueTimer); vipQueueTimer = null; }
   vipGiftShowcases.value = [];
 }
 
@@ -1921,8 +1933,8 @@ useHead(() => {
         <div class="vip-showcase-glow" />
         <OssImg
           class="vip-showcase-img"
-          :src="activeVipGifts[s.giftIndex]?.bigImageUrl || activeVipGifts[s.giftIndex]?.imageUrl || ''"
-          :alt="activeVipGifts[s.giftIndex]?.name"
+          :src="vipGiftQueue[s.queueIndex]?.bigImageUrl || vipGiftQueue[s.queueIndex]?.imageUrl || ''"
+          :alt="vipGiftQueue[s.queueIndex]?.name"
           :width="460"
           :lazy="false"
         />
