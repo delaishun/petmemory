@@ -57,7 +57,7 @@ const tiers = computed(() => [
   {
     key: 'plus',
     title: locale.value === 'en' ? 'Plus Plan' : 'Plus Plan',
-    price: '$5.9 / yr',
+    price: '$9.9 / yr',
     icon: '✦',
     isVip: true,
     features: locale.value === 'en' ? [
@@ -175,6 +175,8 @@ const tiers = computed(() => [
             </ul>
           </section>
         </div>
+
+        <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
 
       </div>
     </div>

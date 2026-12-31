@@ -165,7 +165,7 @@ const homeTiers = computed(() => [
     id: "plus",
     icon: "✦",
     title: t("tier_plus_title"),
-    price: "$5.9 / yr",
+    price: "$9.9 / yr",
     features: [
       t("tier_plus_f1"),
       t("tier_plus_f2"),
@@ -869,6 +869,8 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
         <div v-else class="home-section__empty">
           <p>{{ t("home_empty_gifts") }}</p>
         </div>
+
+        <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
       </section>
 
       <!-- ============================================ -->

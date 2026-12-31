@@ -37,7 +37,7 @@ const vipPlans = computed(() => [
     id: 'plus',
     icon: '✦',
     title: locale.value === 'en' ? 'Plus Plan' : 'Plus Plan',
-    price: '$5.9',
+    price: '$9.9',
     period: locale.value === 'en' ? '/ year' : '/ 年',
     theme: 'gold',
     features: locale.value === 'en' ? [
@@ -186,6 +186,8 @@ const portraits: { key: I18nKey; price: number }[] = [
             <span class="gift-item__price">${{ gift.price.toFixed(2) }}</span>
           </div>
         </div>
+
+        <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
       </section>
 
       <!-- 底部退款政策提示 -->

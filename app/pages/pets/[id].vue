@@ -2113,6 +2113,8 @@ useHead(() => {
               <van-icon name="plus" size="26" color="#5D8A66" />
             </button>
           </div>
+
+          <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
         </section>
 
         <!-- 对话展示区 -->

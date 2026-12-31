@@ -376,6 +376,7 @@ export default {
   pet_expression_please_wait: '请等待',
   pet_expression_done: '表情生成完毕',
   pet_expression_mood_hint: '赠送礼物会使 {name} 心情更好。',
+  gift_effect_note: '每消费 $5 购买礼物，即赠 1 次视频生成次数；送出的每份礼物，都会让天堂中的宠物更加开心。',
 
   user_points: '积分',
   mood_calm: '平静',
@@ -484,7 +485,6 @@ export default {
   vip_terms_tip: '订阅即代表同意服务条款，可随时在支付平台取消续费。',
   user_upgrade_vip: '升级 Plus',
   user_renew_vip: '续费 VIP',
-  vip_price_yearly: '$9.90 / 年',
   vip_auto_renew_tip: '支持自动续费，随时可取消',
   vip_subscribe_btn: '立即订阅',
   vip_bonus_points_tip: '订阅或续费即赠 10000 积分',
@@ -647,7 +647,6 @@ export default {
   pricing_vip_f2: '每月登录获赠随机礼物(价值$2-$7)',
   pricing_vip_f3: '赠送 20000 积分',
   pricing_vip_f4: '赠送 3 次视频生成',
-  pricing_vip_price: '5.9',
   pricing_vip_period: '/年',
   
   pricing_gifts_section: '虚拟纪念贡品',
@@ -746,7 +745,7 @@ export default {
   vip_plan_sub_f3: '赠送 20000 积分',
   vip_plan_sub_f4: '赠送 3 次视频生成',
   vip_plan_sub_f5: '为宠物手工制作纪念视频',
-  vip_plan_sub_btn: '订阅 Plus ($5.9/年)',
+  vip_plan_sub_btn: '订阅 Plus ($9.9/年)',
   vip_upgrade_tips: '点击购买即代表同意《服务条款》，订阅版支持随时取消。',
 
   upload_quota_full: '您的相册额度已满（最多可传 {max} 张）。',

@@ -419,6 +419,7 @@ export default {
   pet_expression_please_wait: 'Por favor, espera',
   pet_expression_done: 'Expresión generada',
   pet_expression_mood_hint: 'Enviar regalos hará que {name} sea más feliz.',
+  gift_effect_note: 'Por cada $5 en regalos, obtienes 1 crédito de video gratis; cada regalo que envías hace más felices a las mascotas en el cielo.',
 
   user_points: 'Puntos',
   user_points_tip: 'Los puntos se pueden canjear por regalos',
@@ -499,7 +500,6 @@ export default {
   vip_terms_tip: 'Al suscribirte, aceptas nuestros Términos de servicio. Cancela en cualquier momento a través de la plataforma de pago.',
   user_upgrade_vip: 'Actualizar a Plus',
   user_renew_vip: 'Renovar VIP',
-  vip_price_yearly: '$9.90 / Año',
   vip_auto_renew_tip: 'Renovación automática, cancela en cualquier momento',
   vip_subscribe_btn: 'Suscribirse ahora',
   vip_bonus_points_tip: 'Obtén 10,000 puntos con VIP',
@@ -668,7 +668,6 @@ export default {
   pricing_vip_f2: 'Regalos mensuales al iniciar sesión ($2–$7)',
   pricing_vip_f3: '20,000 puntos extra incluidos',
   pricing_vip_f4: '3 créditos de video incluidos',
-  pricing_vip_price: '5.9',
   pricing_vip_period: '/año',
   pricing_gifts_section: 'Tributos de monumento virtuales',
   pricing_portraits_section: 'Recuerdos de retrato de mascota personalizado',
@@ -710,7 +709,7 @@ export default {
   vip_plan_sub_f2: '20,000 puntos extra',
   vip_plan_sub_f3: '3 créditos de video incluidos',
   vip_plan_sub_f4: 'Video conmemorativo hecho a mano para tu mascota',
-  vip_plan_sub_btn: 'Suscribirse ($5.9/año)',
+  vip_plan_sub_btn: 'Suscribirse ($9.9/año)',
   vip_upgrade_tips: 'Al comprar, aceptas nuestros Términos de servicio. La suscripción se puede cancelar en cualquier momento.',
 
   export_image_btn: 'Tarjeta de monumento',

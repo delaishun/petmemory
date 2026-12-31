@@ -184,7 +184,7 @@ watch(visible, (open) => {
           <h3 class="plan-card__title">{{ t("vip_plan_sub_title") }}</h3>
           <div class="plan-card__price">
             <span class="symbol">$</span>
-            <span class="amount">5.9</span>
+            <span class="amount">9.9</span>
             <span class="period">/ {{ t("year") }}</span>
           </div>
           <ul class="plan-card__list">

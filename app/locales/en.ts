@@ -376,6 +376,7 @@ export default {
   pet_expression_please_wait: 'Please wait',
   pet_expression_done: 'Expression generated',
   pet_expression_mood_hint: 'Gifting will make {name} happier.',
+  gift_effect_note: 'Every $5 spent on gifts earns 1 free video credit; every gift you send makes the pets in heaven happier.',
 
   user_points: 'Points',
   mood_calm: 'Calm',
@@ -484,7 +485,6 @@ export default {
   vip_terms_tip: 'By subscribing, you agree to our Terms of Service. Cancel anytime via the payment platform.',
   user_upgrade_vip: 'Upgrade to Plus',
   user_renew_vip: 'Renew VIP',
-  vip_price_yearly: '$9.90 / Year',
   vip_auto_renew_tip: 'Auto-renews, cancel anytime',
   vip_subscribe_btn: 'Subscribe Now',
   vip_bonus_points_tip: 'Get 10,000 points with VIP',
@@ -645,7 +645,6 @@ export default {
   pricing_vip_f2: 'Monthly login gifts ($2–$7 value)',
   pricing_vip_f3: '20,000 bonus points included',
   pricing_vip_f4: '3 video credits included',
-  pricing_vip_price: '5.9',
   pricing_vip_period: '/year',
 
   pricing_gifts_section: 'Virtual Memorial Tributes',
@@ -744,7 +743,7 @@ export default {
   vip_plan_sub_f3: 'Get 20,000 bonus points',
   vip_plan_sub_f4: '3 video credits included',
   vip_plan_sub_f5: 'Handcrafted memorial video for your pet',
-  vip_plan_sub_btn: 'Subscribe ($5.9/yr)',
+  vip_plan_sub_btn: 'Subscribe ($9.9/yr)',
   vip_upgrade_tips: 'By purchasing, you agree to our Terms of Service. Subscription can be canceled anytime.',
 
   upload_quota_full: 'Your album is full ({max} photos max).',
