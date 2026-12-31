@@ -2080,6 +2080,7 @@ useHead(() => {
           <div class="section-title">
             <div class="section-title__left">
               <h2 class="section-title__main">{{ t("pet_gifts") }}</h2>
+              <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
             </div>
             <span v-if="totalGiftCount" class="pet-gifts__total">
               {{ t("pet_gifts_total", { n: totalGiftCount }) }}
@@ -2113,8 +2114,6 @@ useHead(() => {
               <van-icon name="plus" size="26" color="#5D8A66" />
             </button>
           </div>
-
-          <p class="gift-effect-note">{{ t('gift_effect_note') }}</p>
         </section>
 
         <!-- 对话展示区 -->
@@ -3785,6 +3784,11 @@ useHead(() => {
     display: flex;
     align-items: center;
     gap: @sp-2;
+
+    .gift-effect-note {
+      flex-basis: 100%;
+      margin-top: @sp-1;
+    }
   }
 
   &__total {
