@@ -2805,6 +2805,7 @@ useHead(() => {
       :avatar-url="pet.avatarUrl"
       :photos="photos || []"
       :user-vnum="me?.vnum || 0"
+      :is-vip="!!me?.isVip"
       :resume-data="pendingVideoData"
       @success="onVideoGenerated"
     />

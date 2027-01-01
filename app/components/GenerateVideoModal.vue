@@ -22,6 +22,7 @@ interface Props {
   avatarUrl: string
   photos: Photo[]
   userVnum?: number
+  isVip?: boolean
   resumeData?: { id: number, tempUrl: string, aspectRatio: string } | null // 👈 新增
 }
 
@@ -39,13 +40,32 @@ const visible = computed({
 // ============================================================
 // 数据与配置
 // ============================================================
-// 背景配置（6种）
-const BG_CODES = ['heaven', 'grass', 'flower', 'house', 'snow', 'beach']
+// 背景配置（8种，gate/garden 为 VIP 专属）
+const BG_CODES = ['heaven', 'grass', 'flower', 'house', 'snow', 'beach', 'gate', 'garden']
 const ACTION_IDS = ['joyful_sweet', 'joyful_run', 'playful_hop', 'gentle_petting', 'tender_gaze', 'sweet_nap', 'friendly_wave', 'happy_spin', 'loving_glance', 'basking_sun']
 const RATIO_VALUES = ['9:16', '1:1', '16:9']
 
-const BACKGROUNDS = computed(() => BG_CODES.map(code => ({ code, name: t(`video_bg_${code}`) })))
+// VIP 场景 → 固定动作（场景与动作绑定，选中场景后动作不可改）
+const VIP_BG_ACTION: Record<string, string> = {
+  gate: 'divine_blessing',
+  garden: 'heavenly_smile',
+}
+
+const BACKGROUNDS = computed(() => BG_CODES.map(code => ({ code, name: t(`video_bg_${code}`), vip: !!VIP_BG_ACTION[code] })))
 const ACTIONS = computed(() => ACTION_IDS.map(id => ({ id, name: t(`video_action_${id}`) })))
+
+// 当前选中场景是否为 VIP 绑定场景（动作锁定）
+const isFixedAction = computed(() => !!VIP_BG_ACTION[selectedBg.value])
+
+// 动作下拉选项：VIP 绑定场景下只展示配对动作，否则展示全部普通动作
+const actionOptions = computed(() => {
+  const fixedAction = VIP_BG_ACTION[selectedBg.value]
+  if (fixedAction) {
+    return [{ id: fixedAction, name: t(`video_action_${fixedAction}`) }]
+  }
+  return ACTIONS.value
+})
+
 const RATIOS = computed(() => [
   { value: '9:16', label: t('video_ratio_916') },
   { value: '1:1', label: t('video_ratio_11') },
@@ -90,8 +110,10 @@ watch(visible, (open) => {
 
     // 正常初始化
     selectedImage.value = photoList.value[0]?.imageUrl || ''
-    const randomIdx = Math.floor(Math.random() * BACKGROUNDS.value.length)
-    selectedBg.value = BACKGROUNDS.value[randomIdx]?.code || 'heaven'
+    // 非 VIP 用户随机背景时排除 VIP 专属场景
+    const availableBgs = BACKGROUNDS.value.filter(bg => !bg.vip || !!props.isVip)
+    const randomIdx = Math.floor(Math.random() * availableBgs.length)
+    selectedBg.value = availableBgs[randomIdx]?.code || 'heaven'
     selectedAction.value = ACTIONS.value[0]?.id || 'joyful_sweet'
     selectedRatio.value = '9:16'
     step.value = 'config'
@@ -103,6 +125,20 @@ watch(visible, (open) => {
     stopPolling()
   }
 })
+
+// ============================================================
+// 场景选择（VIP 访控 + 动作绑定）
+// ============================================================
+function handleSelectBg(bg: { code: string, vip: boolean }) {
+  // VIP 专属场景：非 VIP 用户点击时提示且不选中
+  if (bg.vip && !props.isVip) {
+    showToast(t('video_vip_only'))
+    return
+  }
+  selectedBg.value = bg.code
+  // VIP 场景动作固定；普通场景恢复为默认动作
+  selectedAction.value = VIP_BG_ACTION[bg.code] || ACTIONS.value[0]?.id || 'joyful_sweet'
+}
 
 // ============================================================
 // 轮询逻辑
@@ -296,10 +332,11 @@ onBeforeUnmount(() => stopPolling())
               v-for="bg in BACKGROUNDS"
               :key="bg.code"
               class="bg-item"
-              :class="{ 'is-selected': selectedBg === bg.code }"
-              @click="selectedBg = bg.code"
+              :class="{ 'is-selected': selectedBg === bg.code, 'is-vip-locked': bg.vip && !isVip }"
+              @click="handleSelectBg(bg)"
             >
               <OssImg :src="bgImgUrl(bg.code)" :width="120" :height="80" aspect-ratio="3/2" />
+              <span v-if="bg.vip" class="bg-vip-badge">👑 VIP</span>
               <span class="bg-name">{{ bg.name }}</span>
             </div>
           </div>
@@ -308,8 +345,8 @@ onBeforeUnmount(() => stopPolling())
         <!-- 3. 选动作 -->
         <div class="section">
           <h3 class="section__title">{{ t('video_step_action') }}</h3>
-          <select v-model="selectedAction" class="action-select">
-            <option v-for="act in ACTIONS" :key="act.id" :value="act.id">
+          <select v-model="selectedAction" class="action-select" :disabled="isFixedAction">
+            <option v-for="act in actionOptions" :key="act.id" :value="act.id">
               {{ act.name }}
             </option>
           </select>
@@ -479,9 +516,10 @@ onBeforeUnmount(() => stopPolling())
   overflow: hidden;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: border-color @dur-fast;
+  transition: border-color @dur-fast, opacity @dur-fast;
 
   &.is-selected { border-color: @accent; }
+  &.is-vip-locked { opacity: 0.55; }
 
   .bg-name {
     position: absolute;
@@ -491,6 +529,17 @@ onBeforeUnmount(() => stopPolling())
     font-size: 12px;
     text-align: center;
     padding: 2px 0;
+  }
+
+  .bg-vip-badge {
+    position: absolute;
+    top: 4px; right: 4px;
+    background: rgba(180, 140, 40, 0.9);
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    padding: 3px 5px;
+    border-radius: @radius-sm;
   }
 }
 
@@ -505,6 +554,10 @@ onBeforeUnmount(() => stopPolling())
   color: @ink-1;
   outline: none;
   &:focus { border-color: @accent; }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 // 比例选择
