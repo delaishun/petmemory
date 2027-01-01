@@ -138,10 +138,12 @@ const { data: recentArticles, pending: articlesPending } = await useAsyncData<{
   $api<{ items: HomeArticle[]; total: number }>(`/api/articles?limit=${ARTICLE_LIMIT}`)
 );
 
-const { data: recentVideos, pending: videosPending } = await useAsyncData<HomeVideo[]>(
+const { data: videosData, pending: videosPending } = await useAsyncData<{ normal: HomeVideo[]; vip: HomeVideo[] }>(
   "home:videos",
-  () => $api<HomeVideo[]>("/api/home/videos?limit=4")
-);
+  () => $api<{ normal: HomeVideo[]; vip: HomeVideo[] }>("/api/home/videos?limit=4")
+)
+const recentVideos = computed(() => videosData.value?.normal ?? [])
+const vipVideos = computed(() => videosData.value?.vip ?? []);
 
 // ============================================================
 // ?? ��������ҳȨ��Ա�����
@@ -175,6 +177,7 @@ const homeTiers = computed(() => [
       t("tier_plus_f4"),
       t("tier_plus_f5"),
       t("tier_plus_f6"),
+      t("tier_plus_f7"),
     ],
   },
 ]);
@@ -726,7 +729,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
       <!-- ============================================ -->
       <section
         class="home-section"
-        v-if="videosPending || (recentVideos && recentVideos.length > 0)"
+        v-if="videosPending || recentVideos.length > 0 || vipVideos.length > 0"
         aria-labelledby="living-memories-title"
       >
         <div class="section-title">
@@ -748,17 +751,35 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
 
         <!-- ��Ƶ�б� -->
         <div v-else class="video-grid-home">
-          <VideoCoverCard
-            v-for="video in recentVideos"
-            :key="video.id"
-            :video-url="video.videoUrl"
-            :aspect-ratio="video.aspectRatio"
-            :pet-name="video.pet.name"
-            @play="handlePlayVideo(video)"
-            @download="() => me?.id === video.pet.ownerId ? handleDownloadVideo(video.videoUrl, video.pet.name) : showToast(t('only_owner_can_download'))"
-          />
-        </div>
-      </section>
+      <VideoCoverCard
+        v-for="video in recentVideos"
+        :key="video.id"
+        :video-url="video.videoUrl"
+        :aspect-ratio="video.aspectRatio"
+        :pet-name="video.pet.name"
+        @play="handlePlayVideo(video)"
+        @download="() => me?.id === video.pet.ownerId ? handleDownloadVideo(video.videoUrl, video.pet.name) : showToast(t('only_owner_can_download'))"
+      />
+    </div>
+
+    <div v-if="vipVideos.length > 0" class="video-subsection">
+      <div class="video-subsection__title">
+        <span class="video-subsection__badge">✨</span>
+        {{ t("home_vip_videos_title") }}
+      </div>
+      <div class="video-grid-home">
+        <VideoCoverCard
+          v-for="video in vipVideos"
+          :key="video.id"
+          :video-url="video.videoUrl"
+          :aspect-ratio="video.aspectRatio"
+          :pet-name="video.pet.name"
+          @play="handlePlayVideo(video)"
+          @download="() => me?.id === video.pet.ownerId ? handleDownloadVideo(video.videoUrl, video.pet.name) : showToast(t('only_owner_can_download'))"
+        />
+      </div>
+    </div>
+  </section>
 
       <!-- ============================================ -->
       <!-- 2. ���ڳ��� & ��ԱȨ��Ա� (������)            -->
@@ -818,6 +839,34 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
                 <span>{{ f }}</span>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <!-- 👇 VIP 专属礼物展示（与 tier 卡片同宽，占前两列） -->
+        <div class="vip-gifts-showcase">
+          <div class="vip-gift-item">
+            <OssImg
+              class="vip-gift-item__img"
+              src="https://img.petmemory.me/pet_gifts/HolyCross.webp"
+              :alt="t('gift_holycross')"
+              :width="120"
+              :height="120"
+              :crop="120"
+              :lazy="true"
+            />
+            <p class="vip-gift-item__label">{{ t('gift_holycross') }}</p>
+          </div>
+          <div class="vip-gift-item">
+            <OssImg
+              class="vip-gift-item__img"
+              src="https://img.petmemory.me/pet_gifts/HolyDove.webp"
+              :alt="t('gift_holydove')"
+              :width="120"
+              :height="120"
+              :crop="120"
+              :lazy="true"
+            />
+            <p class="vip-gift-item__label">{{ t('gift_holydove') }}</p>
           </div>
         </div>
       </section>
@@ -1899,6 +1948,38 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
   }
 }
 
+.vip-gifts-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: @sp-4;
+  margin-top: @sp-4;
+
+  @media (max-width: @bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vip-gift-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: @sp-2;
+
+  &__img {
+    width: 120px;
+    height: 120px;
+    border-radius: @radius-md;
+    background: @surface-2;
+    padding: @sp-2;
+  }
+
+  &__label {
+    font-size: @fs-sm;
+    font-weight: 600;
+    color: #b48c28;
+  }
+}
+
 .tier-card {
   background: @surface;
   border: 1px solid @border;
@@ -2330,6 +2411,23 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
   }
   @media (max-width: @bp-sm) {
     grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.video-subsection {
+  margin-top: @sp-5;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: @fs-sm;
+    font-weight: 600;
+    color: #b48c28;
+  }
+
+  .video-grid-home {
+    margin-top: @sp-2;
   }
 }
 

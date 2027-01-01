@@ -787,6 +787,7 @@ export default {
   vip_sub_f4: '赠送 3 次视频生成',
   vip_sub_f5: '为宠物手工制作纪念视频',
   vip_sub_f6: '可购买圣十字/圣鸽专属礼物',
+  vip_sub_f7: '可生成圣光赐福视频',
 
   pet_chat_heaven_hint: '跨越时空，正在与身处天堂的 ta 对话',
 
@@ -843,6 +844,7 @@ export default {
 
   living_memories: '动态回忆',
   all_videos: '全部视频',
+  home_vip_videos_title: '圣光赐福 · Plus',
 
   music_play: '播放音乐',
   music_pause: '暂停音乐',
@@ -888,6 +890,7 @@ export default {
   tier_plus_f4: '赠送 3 次视频生成',
   tier_plus_f5: '为宠物制作纪念视频（手工）',
   tier_plus_f6: '可购买圣十字/圣鸽专属礼物',
+  tier_plus_f7: '可生成圣光赐福视频',
 
   home_hero_title:"宠物纪念馆",
 

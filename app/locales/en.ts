@@ -785,6 +785,7 @@ export default {
   vip_sub_f4: '3 video credits included',
   vip_sub_f5: 'Handcrafted memorial video for your pet',
   vip_sub_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
+  vip_sub_f7: 'Can generate Blessing of Light videos',
 
   pet_chat_heaven_hint: 'Chatting across time and space with your beloved in heaven',
 
@@ -841,6 +842,7 @@ export default {
 
   living_memories: 'Living Memories',
   all_videos: 'All Videos',
+  home_vip_videos_title: 'Blessing of Light · Plus',
 
   music_play: 'Play music',
   music_pause: 'Pause music',
@@ -886,6 +888,7 @@ export default {
   tier_plus_f4: '3 video credits included',
   tier_plus_f5: 'Handcrafted memorial video for your pet',
   tier_plus_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
+  tier_plus_f7: 'Can generate Blessing of Light videos',
 
   home_hero_title:"Pet Memorial",
 

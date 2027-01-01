@@ -66,14 +66,16 @@ const tiers = computed(() => [
       '20,000 bonus points included',
       '3 video credits included',
       'Handcrafted memorial video for your pet',
-      'Can purchase HolyCross / HolyDove VIP gifts'
+      'Can purchase HolyCross / HolyDove VIP gifts',
+      'Can generate Blessing of Light videos'
     ] : [
       '无限次跨时空宠物对话',
       '每月登录获赠一个礼物',
       '赠送 20000 积分',
       '赠送 3 次视频生成',
       '为宠物制作纪念视频（手工）',
-      '可购买圣十字/圣鸽专属礼物'
+      '可购买圣十字/圣鸽专属礼物',
+      '可生成圣光赐福视频'
     ]
   }
 ])
