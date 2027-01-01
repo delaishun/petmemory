@@ -1968,7 +1968,7 @@ onBeforeUnmount(() => { stopEmojiAnim(); });
   &__img {
     width: 120px;
     height: 120px;
-    border-radius: @radius-md;
+    border-radius: @radius-lg;
     background: @surface-2;
     padding: @sp-2;
   }
