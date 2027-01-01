@@ -47,7 +47,8 @@ const vipPlans = computed(() => [
       '3 video credits included',
       'Handcrafted memorial video for your pet',
       'Can purchase HolyCross / HolyDove VIP gifts',
-      'Can generate Blessing of Light videos'
+      'Can generate Blessing of Light videos',
+      'Receive a random HolyCross or HolyDove gift upon subscription'
     ] : [
       '无限次跨时空宠物对话',
       '每月登录获赠一个礼物',
@@ -55,7 +56,8 @@ const vipPlans = computed(() => [
       '赠送 3 次视频生成',
       '为宠物手工制作纪念视频',
       '可购买圣十字/圣鸽专属礼物',
-      '可生成圣光赐福视频'
+      '可生成圣光赐福视频',
+      '订阅成功即随机赠送圣十字或圣鸽礼物'
     ]
   }
 ])

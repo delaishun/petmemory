@@ -758,6 +758,7 @@ export default {
   vip_plan_sub_f4: '3 video credits included',
   vip_plan_sub_f5: 'Handcrafted memorial video for your pet',
   vip_plan_sub_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
+  vip_plan_sub_f7: 'Receive a random HolyCross or HolyDove gift upon subscription',
   vip_plan_sub_btn: 'Subscribe ($9.9/yr)',
   vip_upgrade_tips: 'By purchasing, you agree to our Terms of Service. Subscription can be canceled anytime.',
 
@@ -786,6 +787,7 @@ export default {
   vip_sub_f5: 'Handcrafted memorial video for your pet',
   vip_sub_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
   vip_sub_f7: 'Can generate Blessing of Light videos',
+  vip_sub_f8: 'Receive a random HolyCross or HolyDove gift upon subscription',
 
   pet_chat_heaven_hint: 'Chatting across time and space with your beloved in heaven',
 
@@ -889,6 +891,7 @@ export default {
   tier_plus_f5: 'Handcrafted memorial video for your pet',
   tier_plus_f6: 'Can purchase HolyCross / HolyDove VIP gifts',
   tier_plus_f7: 'Can generate Blessing of Light videos',
+  tier_plus_f8: 'Receive a random HolyCross or HolyDove gift upon subscription',
 
   home_hero_title:"Pet Memorial",
 

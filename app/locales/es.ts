@@ -725,6 +725,7 @@ export default {
   vip_plan_sub_f4: '3 créditos de video incluidos',
   vip_plan_sub_f5: 'Video conmemorativo hecho a mano para tu mascota',
   vip_plan_sub_f6: 'Puedes comprar regalos VIP: Cruz Sagrada / Paloma Sagrada',
+  vip_plan_sub_f7: 'Recibe un regalo VIP aleatorio (Cruz Sagrada o Paloma Sagrada) al suscribirte',
   vip_plan_sub_btn: 'Suscribirse ($9.9/año)',
   vip_upgrade_tips: 'Al comprar, aceptas nuestros Términos de servicio. La suscripción se puede cancelar en cualquier momento.',
 
@@ -751,6 +752,7 @@ export default {
   vip_sub_f5: 'Video conmemorativo hecho a mano para tu mascota',
   vip_sub_f6: 'Puedes comprar regalos VIP: Cruz Sagrada / Paloma Sagrada',
   vip_sub_f7: 'Puede generar videos de Bendición de Luz',
+  vip_sub_f8: 'Recibe un regalo VIP aleatorio (Cruz Sagrada o Paloma Sagrada) al suscribirte',
 
   downloading: 'Descargando, por favor espera...',
   download_success: 'Descargado con éxito',
@@ -842,6 +844,7 @@ export default {
   tier_plus_f5: 'Video conmemorativo hecho a mano para tu mascota',
   tier_plus_f6: 'Puedes comprar regalos VIP: Cruz Sagrada / Paloma Sagrada',
   tier_plus_f7: 'Puede generar videos de Bendición de Luz',
+  tier_plus_f8: 'Recibe un regalo VIP aleatorio (Cruz Sagrada o Paloma Sagrada) al suscribirte',
 
   dog_memorial_h1: 'Monumento para perros: Siempre en nuestros corazones',
   dog_memorial_subtitle: 'Un cielo de perros en línea pacífico y santuario de monumento para honrar y recordar a los perros que cambiaron nuestras vidas.',

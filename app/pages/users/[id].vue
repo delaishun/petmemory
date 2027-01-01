@@ -741,6 +741,10 @@ useSeoMeta({
             <van-icon name="success" class="vip-popup__item-icon" />
             <span>{{ t('vip_sub_f7') }}</span>
           </li>
+          <li class="vip-popup__item">
+            <van-icon name="success" class="vip-popup__item-icon" />
+            <span>{{ t('vip_sub_f8') }}</span>
+          </li>
         </ul>
 
         <button

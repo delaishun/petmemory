@@ -193,6 +193,8 @@ watch(visible, (open) => {
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f3") }}</li>
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f4") }}</li>
             <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f5") }}</li>
+            <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f6") }}</li>
+            <li><van-icon name="success" class="check" />{{ t("vip_plan_sub_f7") }}</li>
           </ul>
           <button
             type="button"

@@ -760,6 +760,7 @@ export default {
   vip_plan_sub_f4: '赠送 3 次视频生成',
   vip_plan_sub_f5: '为宠物手工制作纪念视频',
   vip_plan_sub_f6: '可购买圣十字/圣鸽专属礼物',
+  vip_plan_sub_f7: '订阅成功即随机赠送圣十字或圣鸽礼物',
   vip_plan_sub_btn: '订阅 Plus ($9.9/年)',
   vip_upgrade_tips: '点击购买即代表同意《服务条款》，订阅版支持随时取消。',
 
@@ -788,6 +789,7 @@ export default {
   vip_sub_f5: '为宠物手工制作纪念视频',
   vip_sub_f6: '可购买圣十字/圣鸽专属礼物',
   vip_sub_f7: '可生成圣光赐福视频',
+  vip_sub_f8: '订阅成功即随机赠送圣十字或圣鸽礼物',
 
   pet_chat_heaven_hint: '跨越时空，正在与身处天堂的 ta 对话',
 
@@ -891,6 +893,7 @@ export default {
   tier_plus_f5: '为宠物制作纪念视频（手工）',
   tier_plus_f6: '可购买圣十字/圣鸽专属礼物',
   tier_plus_f7: '可生成圣光赐福视频',
+  tier_plus_f8: '订阅成功即随机赠送圣十字或圣鸽礼物',
 
   home_hero_title:"宠物纪念馆",
 

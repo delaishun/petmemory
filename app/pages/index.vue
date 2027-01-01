@@ -178,6 +178,7 @@ const homeTiers = computed(() => [
       t("tier_plus_f5"),
       t("tier_plus_f6"),
       t("tier_plus_f7"),
+      t("tier_plus_f8"),
     ],
   },
 ]);
