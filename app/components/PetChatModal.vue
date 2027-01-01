@@ -239,9 +239,17 @@ async function handleSend() {
       err?.message ||
       t('pet_chat_send_failed')
       
-    // 👇 如果是 429（额度用完），强制刷新一下 remaining 状态，让 UI 显示升级提示
+    // 👇 429 有两种：①免费额度用完 ②发消息间隔太快（后端限流，间隔需 ≥4 秒）。
+    // 重新拉取一次真实 remaining：额度真用完时 GET 也返回 0，UI 行为不变；
+    // 间隔太快时 GET 返回真实剩余次数，避免误禁用发送按钮 / 误弹升级 Banner。
     if (err?.status === 429) {
-      remaining.value = 0
+      try {
+        const fresh = await $api<ChatHistoryResponse>(`/api/pets/${props.slug}/chat`)
+        remaining.value = fresh.remaining
+        limit.value = fresh.limit
+      } catch {
+        remaining.value = 0
+      }
     }
     
     showToast({ type: 'fail', message: errorMsg.value })
