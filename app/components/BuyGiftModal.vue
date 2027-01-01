@@ -106,8 +106,15 @@ declare global {
 const currentPoint = computed(() => me.value?.point ?? 0)
 
 const isVipUser = computed(() => !!me.value?.isVip)
+
+// 前端硬编码 VIP 专属礼物（后端暂不下发 isVip 标记，前端兜底访控）
+const VIP_GIFT_CODES = ['holycross', 'holydove']
+function isVipGift(gift?: GiftPublic) {
+  if (!gift) return false
+  return !!gift.isVip || VIP_GIFT_CODES.includes(gift.code)
+}
 function canPurchaseGift(gift: GiftPublic) {
-  if (!gift.isVip) return true
+  if (!isVipGift(gift)) return true
   return isVipUser.value
 }
 
@@ -362,7 +369,7 @@ async function handlePurchase() {
 
   const vipSelected = Object.keys(quantities.value).some((code) => {
     if ((quantities.value[code] || 0) <= 0) return false
-    return gifts.value.find((g) => g.code === code)?.isVip
+    return isVipGift(gifts.value.find((g) => g.code === code))
   })
   if (vipSelected && !isVipUser.value) {
     showToast(t('gift_vip_required'))
@@ -454,12 +461,12 @@ async function handleExchange() {
 
       <div class="buy-gift__list" v-if="!loading">
         <template v-if="activeTab === 'purchase'">
-          <div v-for="gift in gifts" :key="gift.code" class="gift-row" :class="{ 'gift-row--vip': gift.isVip }">
+          <div v-for="gift in gifts" :key="gift.code" class="gift-row" :class="{ 'gift-row--vip': isVipGift(gift) }">
             <OssImg :src="gift.imageUrl" :alt="gift.name" class="gift-row__img" :width="48" :height="48" />
             <div class="gift-row__info">
               <span class="gift-row__name">
                 {{ gift.name }}
-                <span v-if="gift.isVip" class="gift-row__vip-badge">VIP</span>
+                <span v-if="isVipGift(gift)" class="gift-row__vip-badge">VIP</span>
               </span>
               <div class="gift-row__meta">
                 <span class="gift-row__price">${{ (gift.price / 100).toFixed(2) }}</span>
@@ -467,13 +474,13 @@ async function handleExchange() {
                 <span class="gift-row__expire" v-if="gift.expireSeconds">
                   有效期: {{ formatExpireTime(gift.expireSeconds) }}
                 </span>
-                <span v-if="gift.isVip && !isVipUser" class="gift-row__vip-lock">{{ t('gift_vip_badge') }}</span>
+                <span v-if="isVipGift(gift) && !isVipUser" class="gift-row__vip-lock">{{ t('gift_vip_badge') }}</span>
               </div>
             </div>
             <div class="stepper">
               <button type="button" class="stepper-btn" :disabled="(quantities[gift.code] || 0) <= 0 || submitting" @click="dec(gift.code)">−</button>
               <span class="stepper-value">{{ quantities[gift.code] || 0 }}</span>
-              <button type="button" class="stepper-btn" :disabled="submitting || (gift.isVip && !isVipUser)" @click="inc(gift.code)">+</button>
+              <button type="button" class="stepper-btn" :disabled="submitting || (isVipGift(gift) && !isVipUser)" @click="inc(gift.code)">+</button>
             </div>
           </div>
         </template>

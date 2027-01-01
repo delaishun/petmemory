@@ -79,6 +79,13 @@ const selectedCode = ref<string>('') // 当前选中的礼物
 const loading = ref(false)
 const submitting = ref(false)
 const isVipUser = computed(() => !!me.value?.isVip)
+
+// 前端硬编码 VIP 专属礼物（后端暂不下发 isVip 标记，前端兜底访控）
+const VIP_GIFT_CODES = ['holycross', 'holydove']
+function isVipGift(gift?: GiftPublic) {
+  if (!gift) return false
+  return !!gift.isVip || VIP_GIFT_CODES.includes(gift.code)
+}
 const error = ref('')
 
 // ============================================================
@@ -149,7 +156,7 @@ async function loadData() {
 // 交互逻辑
 // ============================================================
 function handleSelect(gift: GiftPublic) {
-  if (gift.isVip && !isVipUser.value) {
+  if (isVipGift(gift) && !isVipUser.value) {
     showToast({ message: t('gift_vip_required_send') })
     return
   }
@@ -267,7 +274,7 @@ watch(visible, async (open) => {
           <div class="gift-row__info">
             <span class="gift-row__name">
               {{ gift.name }}
-              <span v-if="gift.isVip" class="gift-row__vip-badge">VIP</span>
+              <span v-if="isVipGift(gift)" class="gift-row__vip-badge">VIP</span>
             </span>
             <!-- 显示库存数量、心情值与有效期 -->
             <div class="gift-row__meta">
