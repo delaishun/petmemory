@@ -478,7 +478,83 @@ async function checkPendingVideo() {
 // ============================================================
 const bgpicLoading = ref(false);
 const bgpicIsError = ref(false);
+const bgpicTimedOut = ref(false);
 const heroBgpic = computed(() => pet.value?.bgpic || "");
+
+let bgpicPollTimer: ReturnType<typeof setInterval> | null = null;
+const BGPIC_CHECK_TIMEOUT_MS = 45000;
+const BGPIC_POLL_INTERVAL_MS = 5000;
+const BGPIC_POLL_MAX_TIMES = 36;
+
+function clearBgpicPolling() {
+  if (bgpicPollTimer) { clearInterval(bgpicPollTimer); bgpicPollTimer = null; }
+}
+
+async function runBgpicPipeline(tempUrl: string) {
+  const response = await fetch(tempUrl);
+  if (!response.ok) throw new Error(`下载失败: ${response.status}`);
+  const rawBlob = await response.blob();
+  const webpBlob = await blobToWebpBlob(rawBlob);
+  const filename = buildFilename("webp");
+  const { url: ossUrl } = await uploadToOss(webpBlob, filename, {
+    fdir: "pet_pbgs",
+  });
+  await $api(`/api/pets/${slug.value}/bgpic`, {
+    method: "POST",
+    body: { bgpicUrl: ossUrl },
+  });
+  if (pet.value) pet.value.bgpic = ossUrl;
+  await refreshPet();
+  bgpicLoading.value = false;
+  bgpicTimedOut.value = false;
+}
+
+async function startBgpicPolling(checkUrl: string) {
+  clearBgpicPolling();
+  bgpicLoading.value = false;
+  bgpicTimedOut.value = true;
+  let polls = 0;
+  let inFlight = false;
+  bgpicPollTimer = setInterval(async () => {
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      polls++;
+      const res = await $api<{ tempUrl?: string; expiresAt?: string; generating?: boolean }>(checkUrl, {
+        method: "GET",
+      });
+      if (res?.tempUrl) {
+        clearBgpicPolling();
+        bgpicTimedOut.value = false;
+        bgpicLoading.value = true;
+        await runBgpicPipeline(res.tempUrl);
+        return;
+      }
+      if (!res?.generating) {
+        clearBgpicPolling();
+        bgpicTimedOut.value = false;
+        try { await refreshPet(); } catch { /* 刷新失败留给用户手动刷新 */ }
+        return;
+      }
+      if (polls >= BGPIC_POLL_MAX_TIMES) {
+        clearBgpicPolling();
+        bgpicTimedOut.value = false;
+        bgpicIsError.value = true;
+        setTimeout(() => (bgpicIsError.value = false), 1500);
+      }
+    } catch (err: any) {
+      const status = err?.statusCode ?? err?.response?.status;
+      if (status) {
+        clearBgpicPolling();
+        bgpicTimedOut.value = false;
+        bgpicIsError.value = true;
+        setTimeout(() => (bgpicIsError.value = false), 1500);
+      }
+    } finally {
+      inFlight = false;
+    }
+  }, BGPIC_POLL_INTERVAL_MS);
+}
 
 /** 将下载到的图片 Blob 转为 webp Blob */
 async function blobToWebpBlob(blob: Blob, quality = 0.85): Promise<Blob> {
@@ -533,62 +609,66 @@ async function initBgpic() {
 
   bgpicLoading.value = true;
   bgpicIsError.value = false;
+  bgpicTimedOut.value = false;
+
+  // 2) 管理员重新生成（已有 bgpic）：跳过本地临时图复用，强制后端全新合成
+  const isRegen = isAdmin.value && !!pet.value.bgpic;
+  let tempUrl = pet.value.bgpicTempUrl || "";
+  const expiresAt = pet.value.bgpicTempExpiresAt;
+  const hasValidTemp =
+    !isRegen &&
+    tempUrl &&
+    expiresAt &&
+    new Date(expiresAt).getTime() > Date.now();
+
+  if (!hasValidTemp) {
+    // 3) 没有有效临时 URL → 调后端合成（管理员带 force=1 触发覆盖式重合成）
+    const checkUrl = isRegen
+      ? `/api/pets/${slug.value}/bgpic/check?force=1`
+      : `/api/pets/${slug.value}/bgpic/check`;
+
+    // 带 45s 超时：移动端长连接可能被网关静默掐断，Promise 永不返回
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), BGPIC_CHECK_TIMEOUT_MS);
+
+    try {
+      const res = await $api<{ tempUrl?: string; expiresAt?: string; generating?: boolean }>(checkUrl, {
+        method: "GET",
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      if (res?.tempUrl) {
+        tempUrl = res.tempUrl;
+      } else if (res?.generating) {
+        await startBgpicPolling(checkUrl);
+        return;
+      } else {
+        bgpicLoading.value = false;
+        try { await refreshPet(); } catch { /* ignore */ }
+        return;
+      }
+    } catch (err) {
+      clearTimeout(timeoutId);
+      // 超时(abort)不报错：后端仍在生成，改轮询 check 直到拿到结果
+      if (controller.signal.aborted) {
+        await startBgpicPolling(checkUrl);
+      } else {
+        console.error("合成背景图失败:", err);
+        bgpicLoading.value = false;
+        bgpicIsError.value = true;
+        setTimeout(() => (bgpicIsError.value = false), 1000);
+      }
+      return;
+    }
+  }
 
   try {
-    // 2) 管理员重新生成（已有 bgpic）：跳过本地临时图复用，强制后端全新合成
-    const isRegen = isAdmin.value && !!pet.value.bgpic;
-    let tempUrl = pet.value.bgpicTempUrl || "";
-    const expiresAt = pet.value.bgpicTempExpiresAt;
-    const hasValidTemp =
-      !isRegen &&
-      tempUrl &&
-      expiresAt &&
-      new Date(expiresAt).getTime() > Date.now();
-
-    if (!hasValidTemp) {
-      // 3) 没有有效临时 URL → 调后端合成（管理员带 force=1 触发覆盖式重合成）
-      const checkUrl = isRegen
-        ? `/api/pets/${slug.value}/bgpic/check?force=1`
-        : `/api/pets/${slug.value}/bgpic/check`;
-      const res = await $api<{ tempUrl: string; expiresAt: string }>(checkUrl, {
-        method: "GET",
-      });
-      tempUrl = res.tempUrl;
-      if (!tempUrl) throw new Error("后端未返回临时图片地址");
-    }
-
-    // 4) 下载临时图片
-    const response = await fetch(tempUrl);
-    if (!response.ok) throw new Error(`下载失败: ${response.status}`);
-    const rawBlob = await response.blob();
-
-    // 5) 转 webp
-    const webpBlob = await blobToWebpBlob(rawBlob);
-
-    // 6) 上传到 OSS pet_pbgs 目录
-    const filename = buildFilename("webp");
-    const { url: ossUrl } = await uploadToOss(webpBlob, filename, {
-      fdir: "pet_pbgs",
-    });
-
-    // 7) 通知后端更新 bgpic
-    await $api(`/api/pets/${slug.value}/bgpic`, {
-      method: "POST",
-      body: { bgpicUrl: ossUrl },
-    });
-
-    // 8) 先手动更新让 UI 立即响应（按钮消失、背景生效）
-    if (pet.value) {
-      pet.value.bgpic = ossUrl;
-    }
-    // 9) 再从服务器拉取完整最新数据，确保所有字段同步
-    await refreshPet();
-    bgpicLoading.value = false;
+    await runBgpicPipeline(tempUrl);
   } catch (err) {
     console.error("合成背景图失败:", err);
     bgpicLoading.value = false;
+    bgpicTimedOut.value = false;
     bgpicIsError.value = true;
-    // 1 秒后关闭错误提示
     setTimeout(() => (bgpicIsError.value = false), 1000);
   }
 }
@@ -940,6 +1020,7 @@ const moodEmoji = computed(() => {
 
 onBeforeUnmount(() => {
   removeGlobalEvents();
+  clearBgpicPolling();
   if (audio.value) {
     audio.value.pause();
     audio.value.src = "";
@@ -2707,6 +2788,15 @@ useHead(() => {
         </span>
       </div>
     </van-overlay>
+
+    <van-notice-bar
+      v-if="bgpicTimedOut"
+      :text="t('bg_generating_background')"
+      mode="close"
+      background="#FFF8F0"
+      color="#A85A1A"
+      @close="bgpicTimedOut = false"
+    />
 
     <!-- 编辑弹窗 -->
     <EditPetModal

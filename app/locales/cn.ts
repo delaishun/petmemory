@@ -716,6 +716,7 @@ export default {
 
     // --- 宠物合成背景图 ---
   bg_generating: '图片生成...',
+  bg_generating_background: '背景图正在后台生成中（约1-2分钟），生成完成后会自动出现，您可以先浏览其他内容。',
   bg_error: '发生错误',
   rainbow_bg_btn: '生成彩虹图',
   rainbow_bg_btn_regen: '重新生成彩虹图',

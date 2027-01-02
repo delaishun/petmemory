@@ -714,6 +714,7 @@ export default {
 
     // --- Pet background generation ---
   bg_generating: 'Generating...',
+  bg_generating_background: 'The background is being generated in the background (~1-2 min). It will appear automatically when ready. Feel free to keep browsing.',
   bg_error: 'Error',
   rainbow_bg_btn: 'Rainbow Background',
   rainbow_bg_btn_regen: 'Regenerate Background',

@@ -703,6 +703,7 @@ export default {
 
     // --- Fondo de mascota ---
   bg_generating: 'Generando...',
+  bg_generating_background: 'El fondo se está generando en segundo plano (~1-2 min). Aparecerá automáticamente cuando esté listo. Puedes seguir explorando.',
   bg_error: 'Error',
   rainbow_bg_btn: 'Fondo Arcoíris',
   rainbow_bg_btn_regen: 'Regenerar Fondo',
