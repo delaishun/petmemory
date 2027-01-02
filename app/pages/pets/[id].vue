@@ -1302,6 +1302,10 @@ async function onBuyGiftSuccess() {
 
 async function onGiftsSent(summary: PetGiftSummary[]) {
   giftSummary.value = summary;
+  // 提前缓存宠物快照：弱网下 refreshPet 失败时 Nuxt 会置 error/清空 pet，
+  // 导致内容区被切走（白屏）、弹窗文案缺名字
+  const petSnapshot = pet.value;
+  const petName = pet.value?.name || "";
   await Promise.allSettled([
     refreshGiftRecords(),
     refreshPet(),
@@ -1309,6 +1313,9 @@ async function onGiftsSent(summary: PetGiftSummary[]) {
     refreshMessages(),
     refreshPublicChat(),
   ]);
+  // 礼物已送达，刷新失败不应踢出页面：清掉 refresh 产生的 error，必要时恢复旧数据
+  error.value = null;
+  if (!pet.value && petSnapshot) pet.value = petSnapshot;
   showToast({ type: "success", message: t("gift_bonus_points") });
 
   // 播放宠物叫声
@@ -1338,7 +1345,7 @@ async function onGiftsSent(summary: PetGiftSummary[]) {
     const title = t("gift_received_title");
     let msgHtml = `<div style="text-align:center; font-size: 15px; line-height: 1.6; padding: 10px 0;">`;
 
-    msgHtml += `<p>${t("gift_received_msg", { name: pet.value?.name || '' })}</p>`;
+    msgHtml += `<p>${t("gift_received_msg", { name: petName })}</p>`;
     if (isOwner.value) {
       msgHtml += `<p style="margin-top:12px; font-size:13px; color:#7A6C61;">${t("gift_received_hint")}</p>`;
     }
