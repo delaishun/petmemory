@@ -1314,7 +1314,7 @@ async function onGiftsSent(summary: PetGiftSummary[]) {
     refreshPublicChat(),
   ]);
   // 礼物已送达，刷新失败不应踢出页面：清掉 refresh 产生的 error，必要时恢复旧数据
-  error.value = null;
+  error.value = undefined;
   if (!pet.value && petSnapshot) pet.value = petSnapshot;
   showToast({ type: "success", message: t("gift_bonus_points") });
 
