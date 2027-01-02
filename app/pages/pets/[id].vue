@@ -1370,6 +1370,9 @@ async function onGiftsSent(summary: PetGiftSummary[]) {
         // 👇 只有主人点击了“去生成视频”，才打开生成弹窗
         if (isOwner.value) {
           generateVideoModalVisible.value = true;
+        } else {
+          // 非主人：点 "I got it" 后强制刷新页面，兜底恢复手机端白屏
+          window.location.reload();
         }
       })
       .catch(() => {
