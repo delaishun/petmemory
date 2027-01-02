@@ -681,7 +681,10 @@ const isLiking = ref(false);
 
 const memoirModalVisible = ref(false);
 
+const clientReady = ref(false);
+
 onMounted(() => {
+  clientReady.value = true;
   if (import.meta.client && slug.value) {
     const liked = localStorage.getItem(`liked_pet_${slug.value}`);
     if (liked === "true") {
@@ -1299,7 +1302,7 @@ async function onBuyGiftSuccess() {
 
 async function onGiftsSent(summary: PetGiftSummary[]) {
   giftSummary.value = summary;
-  await Promise.all([
+  await Promise.allSettled([
     refreshGiftRecords(),
     refreshPet(),
     refreshMe(),
@@ -2124,6 +2127,7 @@ useHead(() => {
               </NuxtLink>
               <div
                 v-if="
+                  clientReady &&
                   pet.owner.vipExpiresAt &&
                   new Date(pet.owner.vipExpiresAt) > new Date()
                 "
@@ -2305,7 +2309,7 @@ useHead(() => {
               type="button"
               class="gift-cell"
               :title="item.giftName"
-              :style="{ opacity: getGiftOpacity(item) }"
+              :style="{ opacity: clientReady ? getGiftOpacity(item) : 1 }"
               @click="handleGiftClick(item)"
             >
               <OssImg

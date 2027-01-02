@@ -34,6 +34,11 @@ const visible = computed({
   set: (v) => emit('update:modelValue', v),
 })
 
+const aspectRatioStyle = computed(() => {
+  const r = props.aspectRatio || '9/16'
+  return r.replace(':', '/')
+})
+
 // 获取当前全局登录用户
 const me = useState<any>("auth:user", () => null)
 
@@ -121,7 +126,7 @@ const defaultPetAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
           autoplay
           playsinline
           class="native-video"
-          :style="{ aspectRatio: aspectRatio.replace(':', '/') }"
+          :style="{ aspectRatio: aspectRatioStyle }"
         ></video>
       </div>
 
