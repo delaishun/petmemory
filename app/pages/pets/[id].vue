@@ -1,4 +1,4 @@
-﻿<!-- app/pages/pets/[id].vue -->
+<!-- app/pages/pets/[id].vue -->
 <script setup lang="ts">
 import type { AuthUser, MeResponse } from "~/types/auth";
 import type { EditablePet } from "~/components/EditPetModal.vue";
@@ -2792,7 +2792,7 @@ useHead(() => {
     <van-notice-bar
       v-if="bgpicTimedOut"
       :text="t('bg_generating_background')"
-      mode="close"
+      mode="closeable"
       background="#FFF8F0"
       color="#A85A1A"
       @close="bgpicTimedOut = false"
