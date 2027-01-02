@@ -1330,8 +1330,11 @@ async function onGiftsSent(summary: PetGiftSummary[]) {
 
   // 👇 新增：判断是否有视频
   const hasVideos = petVideos.value && petVideos.value.length > 0;
+  // 手机端不自动播放视频（iOS autoplay 限制 + 避免媒体叠加白屏），统一弹窗感谢
+  const isMobileDevice =
+    import.meta.client && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
-  if (hasVideos) {
+  if (hasVideos && !isMobileDevice) {
     // 如果有视频，走之前的逻辑：弹出并播放视频
     const videoToPlay = targetGiftVideo.value;
     if (videoToPlay) {
